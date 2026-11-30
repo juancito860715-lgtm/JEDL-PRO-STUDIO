@@ -35,3 +35,8 @@ Include: task ID, Skills consulted (paths + hashes), instructions applied, chang
 - Prefer small, reviewable branches and PRs.
 - Do not claim production readiness from static inspection alone.
 - Document reproducible steps and evidence. Do not fabricate assets, tests, benchmark results, or CI status.
+
+## Animation and media-production domains
+The local Skill library covers the full animation workflow: narrative and shot planning; video-reference breakdown and ethical visual reverse engineering; general FFmpeg/video engineering; 2D and 2.5D animation; procedural motion graphics; Three.js and other render engines; character design/rigging/skin deformation; MediaPipe pose, hand and face landmarks; motion-capture cleanup and retargeting; facial animation and lip sync; Blender; compositing/VFX; photogrammetry and depth reconstruction; AI video workflows; audio post-production; asset/version management; and render QA/delivery.
+
+For reference-video analysis, work only with user-provided, public-domain or appropriately licensed material. Analyze shot structure, timing, camera, movement, lighting, color and sound to produce an original shot plan. Do not bypass DRM, remove watermarks, or reproduce protected footage, dialogue, music or distinctive designs.
