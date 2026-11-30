@@ -1,0 +1,33 @@
+name: Discover and vendor relevant Skills
+on:
+  workflow_dispatch:
+    inputs:
+      max_per_source:
+        description: Maximum matching Skill documents copied per upstream repository
+        required: true
+        default: "20"
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Discover and copy candidate Skill documents
+        run: python scripts/vendor_skills.py --max-per-source "${{ inputs.max_per_source }}"
+      - name: Commit pending-review Skills
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add skills/pending-review
+            git commit -m "chore(skills): vendor candidate Skills for review"
+            git push
+          else
+            echo "No new candidate Skills found."
+          fi
