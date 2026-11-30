@@ -34,7 +34,7 @@ TERMS = re.compile(
 )
 LICENSE_NAMES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING")
 MAX_FILE_BYTES = 250_000
-MAX_FILES_PER_SKILL = 40
+MAX_FILES_PER_SKILL = 8
 
 
 def get(url: str) -> bytes:
@@ -62,10 +62,10 @@ def sha256(data: bytes) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-per-source", type=int, default=20)
+    parser.add_argument("--max-per-source", type=int, default=12)
     args = parser.parse_args()
-    if not 1 <= args.max_per_source <= 100:
-        parser.error("--max-per-source must be between 1 and 100")
+    if not 1 <= args.max_per_source <= 40:
+        parser.error("--max-per-source must be between 1 and 40")
 
     destination = ROOT / "skills" / "pending-review"
     destination.mkdir(parents=True, exist_ok=True)
