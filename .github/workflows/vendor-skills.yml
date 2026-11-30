@@ -6,6 +6,11 @@ on:
         description: Maximum matching Skill documents copied per upstream repository
         required: true
         default: "20"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/vendor_skills.py"
+      - ".github/workflows/vendor-skills.yml"
 permissions:
   contents: write
 jobs:
@@ -18,8 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Discover and copy candidate Skill documents
-        run: python scripts/vendor_skills.py --max-per-source "${{ inputs.max_per_source }}"
+      - name: Discover and copy candidate Skill folders
+        run: python scripts/vendor_skills.py --max-per-source "${{ inputs.max_per_source || '20' }}"
       - name: Commit pending-review Skills
         run: |
           if [ -n "$(git status --porcelain)" ]; then
