@@ -79,6 +79,53 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+# Spread each import batch across production disciplines instead of taking the
+# first alphabetic paths from a large upstream repository.
+DISCOVERY_BUCKETS = [
+    ("reverse-video", re.compile(r"(reverse|teardown|shot-detection|scene-detection|contact-sheet|transcript|ocr|camera-analysis|video-analysis)", re.I)),
+    ("story-and-direction", re.compile(r"(story|screenplay|script|storyboard|preprod|cinematography|film-direction|shotcraft)", re.I)),
+    ("audio", re.compile(r"(audio|music|sound|voice|speech|tts|asr|foley|sfx|mix|master|lipsync)", re.I)),
+    ("mocap-and-character", re.compile(r"(mocap|mediapipe|pose|hand|face|retarget|rig|character-animation)", re.I)),
+    ("3d-and-dcc", re.compile(r"(three.?js|threejs|blender|unreal|unity|godot|3d|modeling|sculpt|retopo|pbr|photogrammetry|gaussian|nerf)", re.I)),
+    ("2d-and-motion-design", re.compile(r"(2d|motion-graphics|motion-canvas|manim|remotion|gsap|typography|infographic|diagram-animation)", re.I)),
+    ("editing-and-vfx", re.compile(r"(editing|editorial|cut|composit|vfx|color-grade|color-grading|rotoscop|keying|caption|subtitle|localization)", re.I)),
+    ("generative-media", re.compile(r"(generative|diffusion|comfyui|image-generation|video-generation|image-to-video|text-to-video|avatar)", re.I)),
+    ("render-and-delivery-qa", re.compile(r"(render|encode|ffmpeg|export|delivery|quality|\bqa\b|validation|codec)", re.I)),
+    ("software-and-pipeline", re.compile(r"(python|typescript|javascript|json|schema|testing|security|architecture|pipeline|asset-management)", re.I)),
+]
+
+
+def select_candidates(candidates: list[dict], limit: int) -> list[dict]:
+    buckets = {name: [] for name, _ in DISCOVERY_BUCKETS}
+    unclassified = []
+    for item in sorted(candidates, key=lambda value: value.get("path", "")):
+        path = item.get("path", "")
+        category = next(
+            (name for name, pattern in DISCOVERY_BUCKETS if pattern.search(path)),
+            None,
+        )
+        if category is None:
+            unclassified.append(item)
+        else:
+            buckets[category].append(item)
+
+    selected = []
+    while len(selected) < limit:
+        progressed = False
+        for name, _ in DISCOVERY_BUCKETS:
+            if buckets[name]:
+                selected.append(buckets[name].pop(0))
+                progressed = True
+                if len(selected) >= limit:
+                    break
+        if not progressed:
+            break
+
+    if len(selected) < limit:
+        selected.extend(unclassified[: limit - len(selected)])
+    return selected
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-per-source", type=int, default=12)
@@ -134,7 +181,8 @@ def main() -> int:
                 and TERMS.search(item.get("path", ""))
             ]
             copied = 0
-            for item in candidates[:args.max_per_source]:
+            selected_candidates = select_candidates(candidates, args.max_per_source)
+            for item in selected_candidates:
                 skill_file = safe_path(item["path"])
                 skill_dir = skill_file.parent
                 folder_slug = re.sub(
