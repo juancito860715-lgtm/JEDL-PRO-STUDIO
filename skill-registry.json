@@ -406,6 +406,317 @@
       "status": "candidate",
       "license_review": "MIT license reported upstream; retain and verify license with pinned commit",
       "note": "Strong broad animation-studio reference collection; individual Skills and nested dependencies still require review."
+    },
+    {
+      "id": "generative-media-skills",
+      "repository": "calesthio/generative-media-skills",
+      "branch": "main",
+      "role": "broad production suite across image, video, audio, voice, music, 3D, avatars, creative direction, post-production, runtime assembly, QA and delivery",
+      "status": "candidate",
+      "license_review": "MIT root license verified; verify per-skill assets, model terms, provider dependencies and dated pricing/API claims",
+      "note": "153-skill index across 25 categories; provider-specific workflows may require paid services or remote APIs and must not be treated as offline by default."
+    },
+    {
+      "id": "reverse-engineer-any-video",
+      "repository": "lisn0/reverse-engineer-any-video",
+      "branch": "main",
+      "role": "local video reverse analysis: shot boundaries, contact sheets, camera motion, pans/zooms, timed transcript, OCR, audio readings and evidence-based teardown",
+      "status": "candidate",
+      "license_review": "MIT root license verified; inspect script dependencies and use only media the user owns or is authorized to analyze",
+      "note": "Strong direct fit for reverse-video engineering; FFmpeg/ffprobe required, OCR/transcription optional; remote URL handling is not permission to bypass access controls."
+    },
+    {
+      "id": "video-editing-skills",
+      "repository": "gitethanwoo/video-editing",
+      "branch": "main",
+      "role": "video editing and editorial analysis, B-roll provenance, deterministic FFmpeg render plans, Remotion graphics and final media QA",
+      "status": "candidate",
+      "license_review": "MIT root license verified; optional Gemini/ElevenLabs dependencies and Remotion license terms must be isolated",
+      "note": "Includes measurable quality gates for codec, duration, frame rate, audio, loudness, full decode and checksums."
+    },
+    {
+      "id": "video-production-skills",
+      "repository": "konradre/video-production-skills",
+      "branch": "main",
+      "role": "end-to-end production from pre-production and reference teardown through continuity, editing, audio mastering, finishing, color and delivery QA",
+      "status": "candidate",
+      "license_review": "MIT root license verified; NOTICE.md and every tool/model/plugin license must be retained and checked",
+      "note": "Some optional finishing paths depend on proprietary tools such as Topaz, DaVinci Resolve Studio and Dehancer; not a free/offline guarantee."
+    },
+    {
+      "id": "scenario-agent-skills",
+      "repository": "scenario-labs/skills",
+      "branch": "main",
+      "role": "broad image, video, audio, 3D, animation, asset analysis, consistency, editing, color grading and delivery workflows",
+      "status": "candidate",
+      "license_review": "MIT root license verified; separate Scenario MCP/service terms, model rights, tool-family licenses and external dependencies",
+      "note": "Useful as a broad capability catalog; Scenario MCP workflows are provider-dependent and must be separated from local/offline skills."
+    },
+    {
+      "id": "animation-skills",
+      "repository": "Hmzbo/animation-skills",
+      "branch": "main",
+      "role": "code-driven animation engines including Manim, Motion Canvas, Three.js, wgpu, Remotion and GSAP",
+      "status": "catalog-only",
+      "license_review": "Root MIT scaffold verified, but README states individual skill folders carry their own LICENSE or LICENSE.note; do not bulk-vendor until per-skill license capture is implemented",
+      "note": "Useful engine breadth beyond Three.js; each engine skill needs its own license and runtime audit."
+    },
+    {
+      "id": "awesome-video-skills-index",
+      "repository": "ella-wang-opus/awesome-video-skills",
+      "branch": "main",
+      "role": "curated discovery index of agent Skills spanning scripting, direction, motion, audio, rendering and QA",
+      "status": "catalog-only",
+      "license_review": "No root license verified; use as a discovery index only and audit each linked repository independently",
+      "note": "Index rather than a single installable Skill package."
+    },
+    {
+      "id": "awesome-video-editing-index",
+      "repository": "devanasolver/awesome-video-editing",
+      "branch": "main",
+      "role": "discovery index for open-source editing tools, agent Skills, assets and licensing notes",
+      "status": "catalog-only",
+      "license_review": "No root license verified; do not mirror its content, inspect upstream projects individually",
+      "note": "Useful for finding tools and assets; not itself a Skill source."
+    },
+    {
+      "id": "remotion-official-skills",
+      "repository": "remotion-dev/skills",
+      "branch": "main",
+      "role": "official Remotion composition, markup, render, captions, maps, multimedia and project integration guidance",
+      "status": "catalog-only",
+      "license_review": "No root LICENSE file verified; retain as documentation reference and review Remotion's current licensing before commercial use",
+      "note": "Engine-specific skills are useful, but Remotion has separate licensing conditions for some organizational/commercial uses."
+    },
+    {
+      "id": "video-motion-production-skills",
+      "repository": "zeroslove-ai/video-motion-production-skills",
+      "branch": "main",
+      "role": "code-driven motion design, kinetic typography, charts, diagrams, collage, 2D/2.5D explainers and deterministic MP4 QA",
+      "status": "catalog-only",
+      "license_review": "No recognized root license file verified; do not vendor until license is supplied",
+      "note": "Describes a zero-paid-generation pipeline, but repository license is unresolved."
+    },
+    {
+      "id": "short-film-pipeline-skill",
+      "repository": "michaelweber/short-film-pipeline-skill",
+      "branch": "main",
+      "role": "script-to-short-film workflow with ComfyUI, keyframes, voice, sound, lip sync, QA and DaVinci Resolve timeline assembly",
+      "status": "catalog-only",
+      "license_review": "No recognized root license file verified; do not vendor until license is supplied",
+      "note": "Requires high-end GPU and proprietary or separately licensed models/plugins; not compatible with an assumed phone-only/offline pipeline."
+    }
+  ],
+  "audiovisual_coverage": [
+    {
+      "domain": "development-and-preproduction",
+      "includes": [
+        "brief",
+        "research",
+        "narrative",
+        "screenplay",
+        "script",
+        "storyboard",
+        "shot-list",
+        "budget-and-schedule"
+      ]
+    },
+    {
+      "domain": "directing-and-cinematography",
+      "includes": [
+        "shot-size",
+        "composition",
+        "lens",
+        "camera-motion",
+        "blocking",
+        "lighting",
+        "continuity",
+        "art-direction"
+      ]
+    },
+    {
+      "domain": "reference-video-reverse-engineering",
+      "includes": [
+        "metadata",
+        "frame-sampling",
+        "contact-sheets",
+        "shot-and-scene-detection",
+        "camera-and-subject-motion",
+        "editing-rhythm",
+        "color",
+        "titles",
+        "transcript",
+        "OCR",
+        "audio-analysis",
+        "evidence-based-style-study",
+        "original-reconstruction"
+      ]
+    },
+    {
+      "domain": "visual-development-and-assets",
+      "includes": [
+        "character-design",
+        "environment-design",
+        "props",
+        "2D-art",
+        "image-generation",
+        "photogrammetry",
+        "depth",
+        "NeRF",
+        "Gaussian-splatting",
+        "asset-provenance",
+        "rights-and-consent"
+      ]
+    },
+    {
+      "domain": "2D-and-motion-design",
+      "includes": [
+        "frame-by-frame",
+        "cutout",
+        "2.5D",
+        "kinetic-typography",
+        "infographics",
+        "charts",
+        "maps",
+        "motion-graphics",
+        "compositing"
+      ]
+    },
+    {
+      "domain": "3D-production",
+      "includes": [
+        "modeling",
+        "sculpting",
+        "retopology",
+        "UV",
+        "PBR",
+        "materials",
+        "rigging",
+        "skinning",
+        "IK",
+        "facial-blendshapes",
+        "animation",
+        "lighting",
+        "rendering",
+        "LOD",
+        "export"
+      ]
+    },
+    {
+      "domain": "engines-and-renderers",
+      "includes": [
+        "Three.js",
+        "React-Three-Fiber",
+        "WebGL",
+        "WebGPU",
+        "Blender",
+        "Unreal",
+        "Unity",
+        "Godot",
+        "Manim",
+        "Motion-Canvas",
+        "Remotion",
+        "GSAP",
+        "HyperFrames",
+        "ComfyUI",
+        "TouchDesigner"
+      ]
+    },
+    {
+      "domain": "character-motion-and-mocap",
+      "includes": [
+        "MediaPipe-Pose",
+        "hands",
+        "face-landmarks",
+        "tracking",
+        "motion-capture",
+        "retargeting",
+        "keyframes",
+        "lip-sync",
+        "visemes"
+      ]
+    },
+    {
+      "domain": "editing-and-postproduction",
+      "includes": [
+        "timeline",
+        "EDL",
+        "OpenTimelineIO",
+        "cuts",
+        "transitions",
+        "compositing",
+        "VFX",
+        "rotoscoping",
+        "keying",
+        "color-grading",
+        "captions",
+        "localization"
+      ]
+    },
+    {
+      "domain": "audio-production",
+      "includes": [
+        "dialogue",
+        "voiceover",
+        "TTS",
+        "ASR",
+        "transcription",
+        "music",
+        "sound-design",
+        "foley",
+        "SFX",
+        "stem-separation",
+        "beat-detection",
+        "mixing",
+        "mastering",
+        "loudness",
+        "audio-sync"
+      ]
+    },
+    {
+      "domain": "AI-and-generative-media",
+      "includes": [
+        "image-models",
+        "video-models",
+        "audio-models",
+        "local-inference",
+        "ComfyUI-graphs",
+        "model-evaluation",
+        "provider-adapters",
+        "cost-and-license-gates"
+      ]
+    },
+    {
+      "domain": "delivery-and-quality-assurance",
+      "includes": [
+        "codec",
+        "container",
+        "resolution",
+        "frame-rate",
+        "timebase",
+        "color-space",
+        "subtitle-sync",
+        "audio-levels",
+        "full-decode",
+        "checksums",
+        "metadata",
+        "platform-formats",
+        "regression"
+      ]
+    },
+    {
+      "domain": "mobile-and-runtime-engineering",
+      "includes": [
+        "memory",
+        "GPU-budget",
+        "thermal-budget",
+        "offline-mode",
+        "browser-runtime",
+        "iOS",
+        "Android",
+        "responsive-preview",
+        "local-export"
+      ]
     }
   ]
 }
