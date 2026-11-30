@@ -85,6 +85,251 @@
         "ci",
         "supply-chain"
       ]
+    },
+    {
+      "id": "video-reference-analysis",
+      "path": "skills/core/video-reference-analysis/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "video-analysis",
+        "reverse-video",
+        "film-analysis",
+        "shot-detection",
+        "reference-study"
+      ]
+    },
+    {
+      "id": "video-engineering",
+      "path": "skills/core/video-engineering/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "video",
+        "ffmpeg",
+        "encoding",
+        "transcoding",
+        "rendering",
+        "export"
+      ]
+    },
+    {
+      "id": "mediapipe-motion-capture",
+      "path": "skills/core/mediapipe-motion-capture/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "mediapipe",
+        "pose",
+        "hand-tracking",
+        "face-landmarks",
+        "motion-capture",
+        "computer-vision"
+      ]
+    },
+    {
+      "id": "mocap-retargeting",
+      "path": "skills/core/mocap-retargeting/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "motion-capture",
+        "retargeting",
+        "skeleton",
+        "rigging",
+        "animation",
+        "keyframes"
+      ]
+    },
+    {
+      "id": "character-rigging-animation",
+      "path": "skills/core/character-rigging-animation/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "character",
+        "rigging",
+        "skinning",
+        "ik",
+        "animation",
+        "blendshapes",
+        "gltf"
+      ]
+    },
+    {
+      "id": "blender-production",
+      "path": "skills/core/blender-production/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "blender",
+        "modeling",
+        "sculpting",
+        "uv",
+        "materials",
+        "rigging",
+        "rendering"
+      ]
+    },
+    {
+      "id": "compositing-vfx",
+      "path": "skills/core/compositing-vfx/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "compositing",
+        "vfx",
+        "keying",
+        "rotoscoping",
+        "tracking",
+        "particles",
+        "color"
+      ]
+    },
+    {
+      "id": "cinematography-editing",
+      "path": "skills/core/cinematography-editing/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "cinematography",
+        "editing",
+        "storyboard",
+        "shotcraft",
+        "pacing",
+        "transitions"
+      ]
+    },
+    {
+      "id": "audio-postproduction",
+      "path": "skills/core/audio-postproduction/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "audio",
+        "dialogue",
+        "voice",
+        "music",
+        "sfx",
+        "mixing",
+        "subtitles",
+        "lipsync"
+      ]
+    },
+    {
+      "id": "photogrammetry-depth",
+      "path": "skills/core/photogrammetry-depth/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "photogrammetry",
+        "depth",
+        "reconstruction",
+        "gaussian-splatting",
+        "nerf",
+        "mesh",
+        "texture"
+      ]
+    },
+    {
+      "id": "facial-animation-lipsync",
+      "path": "skills/core/facial-animation-lipsync/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "facial-animation",
+        "lipsync",
+        "visemes",
+        "blendshapes",
+        "face-landmarks",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "ai-video-workflows",
+      "path": "skills/core/ai-video-workflows/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "ai-video",
+        "generative-video",
+        "comfyui",
+        "diffusion",
+        "image-to-video",
+        "video-to-video"
+      ]
+    },
+    {
+      "id": "2d-animation",
+      "path": "skills/core/2d-animation/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "2d-animation",
+        "cutout",
+        "sprites",
+        "rigged-2d",
+        "frame-by-frame",
+        "compositing"
+      ]
+    },
+    {
+      "id": "procedural-animation",
+      "path": "skills/core/procedural-animation/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "procedural-animation",
+        "motion-graphics",
+        "simulation",
+        "particles",
+        "shaders",
+        "realtime"
+      ]
+    },
+    {
+      "id": "production-pipeline-asset-management",
+      "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "production-pipeline",
+        "asset-management",
+        "dailies",
+        "versioning",
+        "provenance",
+        "pipeline"
+      ]
+    },
+    {
+      "id": "render-qa-delivery",
+      "path": "skills/core/render-qa-delivery/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "render-qa",
+        "quality-assurance",
+        "delivery",
+        "validation",
+        "playback",
+        "regression"
+      ]
     }
   ],
   "external_sources": [
@@ -152,6 +397,15 @@
       "role": "code quality and testing guardrails",
       "status": "candidate",
       "license_review": "required"
+    },
+    {
+      "id": "motion-tools-and-skills",
+      "repository": "VisualxIntelligence/motion-tools-and-skills",
+      "branch": "main",
+      "role": "cross-engine video production, shotcraft, reference-video analysis, Blender, VFX, audio, editing, captions and render QA",
+      "status": "candidate",
+      "license_review": "MIT license reported upstream; retain and verify license with pinned commit",
+      "note": "Strong broad animation-studio reference collection; individual Skills and nested dependencies still require review."
     }
   ]
 }

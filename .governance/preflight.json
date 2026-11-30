@@ -1,22 +1,78 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "bootstrap-governance-001",
-  "task": "Bootstrap repository governance and clean working tree",
-  "status": "bootstrap-exception",
-  "exception_reason": "Initial governance scaffolding; no product source code is being inspected or changed. The repository working tree is replaced with governance files on the dedicated bootstrap branch.",
-  "consulted_skills": [],
+  "task_id": "animation-studio-skills-002",
+  "task": "Expand repository Skill taxonomy for general video production, video reference analysis, MediaPipe motion capture, character rigging, Blender, compositing, audio post, editing, depth and AI-assisted animation; improve upstream Skill discovery.",
+  "status": "approved",
+  "exception_reason": "",
   "intended_changes": [
+    "skill-registry.json",
     "AGENTS.md",
-    ".governance/",
-    "skills/core/",
-    "scripts/",
-    " .github/workflows/"
+    "README.md",
+    "scripts/vendor_skills.py",
+    ".governance/preflight.json",
+    ".governance/skill-audit.json",
+    "skills/core/video-reference-analysis/SKILL.md",
+    "skills/core/video-engineering/SKILL.md",
+    "skills/core/mediapipe-motion-capture/SKILL.md",
+    "skills/core/mocap-retargeting/SKILL.md",
+    "skills/core/character-rigging-animation/SKILL.md",
+    "skills/core/blender-production/SKILL.md",
+    "skills/core/compositing-vfx/SKILL.md",
+    "skills/core/cinematography-editing/SKILL.md",
+    "skills/core/audio-postproduction/SKILL.md",
+    "skills/core/photogrammetry-depth/SKILL.md",
+    "skills/core/facial-animation-lipsync/SKILL.md",
+    "skills/core/ai-video-workflows/SKILL.md",
+    "skills/core/2d-animation/SKILL.md",
+    "skills/core/procedural-animation/SKILL.md",
+    "skills/core/production-pipeline-asset-management/SKILL.md",
+    "skills/core/render-qa-delivery/SKILL.md"
   ],
-  "risk_level": "high",
+  "risk_level": "medium",
   "tests_required": [
-    "Python syntax check",
-    "Skill manifest and audit validator",
-    "GitHub Actions governance workflow"
+    "Skill gate validation",
+    "Python syntax compilation",
+    "JSON manifest validation",
+    "GitHub Actions pull_request workflow"
   ],
-  "created_at": "2026-11-30"
+  "consulted_skills": [
+    {
+      "id": "software-engineering",
+      "path": "skills/core/software-engineering/SKILL.md",
+      "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
+      "applied_guidance": "Mantener los cambios acotados, documentar criterios y verificar el diff y las pruebas sin afirmar resultados no ejecutados.",
+      "applies_to": [
+        "AGENTS.md",
+        "README.md",
+        "skill-registry.json",
+        "nuevas Skills"
+      ],
+      "evidence_summary": "Leído el documento completo; se utiliza para estructurar el cambio como ampliación versionada y verificable."
+    },
+    {
+      "id": "json-contracts",
+      "path": "skills/core/json-contracts/SKILL.md",
+      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
+      "applied_guidance": "Mantener el registro como contrato JSON versionado, con IDs estables, dominios explícitos y validación de sintaxis.",
+      "applies_to": [
+        "skill-registry.json",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "evidence_summary": "Leído el documento completo; aplicado al formato de registro y al preflight de esta tarea."
+    },
+    {
+      "id": "security-supply-chain",
+      "path": "skills/core/security-supply-chain/SKILL.md",
+      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+      "applied_guidance": "Tratar paquetes externos como contenido no confiable; fijar commit, revisar licencias, calcular SHA-256 y nunca ejecutar instrucciones importadas.",
+      "applies_to": [
+        "scripts/vendor_skills.py",
+        "skill-registry.json",
+        "nuevas Skills",
+        "workflow de importación"
+      ],
+      "evidence_summary": "Leído el documento completo; se mantiene la importación externa en pending-review y se añaden restricciones de licencia y seguridad."
+    }
+  ]
 }
