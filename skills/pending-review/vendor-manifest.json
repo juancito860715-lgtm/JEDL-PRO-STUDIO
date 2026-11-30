@@ -1,0 +1,578 @@
+[
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-accessibility-inclusive-ux-skills-screen-reader-testing",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-accessibility-inclusive-ux/skills/screen-reader-testing/SKILL.md",
+    "sha": "6d1d35224ed91f9ea187270873ed4476131bcbbb",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-accessibility-inclusive-ux-skills-screen-reader-testing/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-accessibility-inclusive-ux-skills-webapp-testing",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-accessibility-inclusive-ux/skills/webapp-testing/SKILL.md",
+    "sha": "f0a298b8b4be8476d37ad9648cac20eb6a3ae2e6",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-accessibility-inclusive-ux-skills-webapp-testing/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-evaluation-reporting",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/agent-evaluation-reporting/SKILL.md",
+    "sha": "1ef74afc40d0d48eb30480b539d87ab966a0cc5b",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-evaluation-reporting/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-evaluation",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/agent-evaluation/SKILL.md",
+    "sha": "c33ac1fab97788a6c9e7dea5a0a566e9427376aa",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-evaluation/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-harness-fault-injection",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/agent-harness-fault-injection/SKILL.md",
+    "sha": "9ceb99b8a7f743414844cf7190d047b5429203f8",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-harness-fault-injection/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-memory-systems",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/agent-memory-systems/SKILL.md",
+    "sha": "1d706830c0c1342f3bdedc032c9aa75222101745",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-agent-memory-systems/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-ai-agents-architect",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/ai-agents-architect/SKILL.md",
+    "sha": "3005f2b288870744d6e48883fff1e2526b33a652",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-ai-agents-architect/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-context-window-management",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/context-window-management/SKILL.md",
+    "sha": "10474be20085c9a6423aa37c1753b21f55fc3fe9",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-context-window-management/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-langfuse",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/langfuse/SKILL.md",
+    "sha": "ba6af19cd8fa8e467f0b921727de57883052b054",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-langfuse/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-langgraph",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/langgraph/SKILL.md",
+    "sha": "e7b218702df42da8c3204de8cc481f779f195659",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-langgraph/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-llm-app-patterns",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/llm-app-patterns/SKILL.md",
+    "sha": "ba3cb45f86392c64d8ff9af2d1b906f166f77c17",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-llm-app-patterns/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-llm-evaluation",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/llm-evaluation/SKILL.md",
+    "sha": "426420d02669c2760a3938be30d35753d5c73788",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-llm-evaluation/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-mcp-builder",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/mcp-builder/SKILL.md",
+    "sha": "5fa3f61cee26ca9fd2b739d020f500f392467822",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-mcp-builder/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-mcp-tool-developer",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/mcp-tool-developer/SKILL.md",
+    "sha": "cb76b1248821c37074e037682495ada93e6d7710",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-mcp-tool-developer/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-prompt-caching",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/prompt-caching/SKILL.md",
+    "sha": "e678e14eb82221069cc7fcac2ba13fbfaa2c77bd",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-prompt-caching/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-prompt-engineering",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/prompt-engineering/SKILL.md",
+    "sha": "a074d18d680ee74b11aebf2277dcf2f303c2a8c8",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-prompt-engineering/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-rag-engineer",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/rag-engineer/SKILL.md",
+    "sha": "4f3847fd0b2d3e021f51b39cffef71dab8dce815",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-rag-engineer/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-rag-implementation",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/rag-implementation/SKILL.md",
+    "sha": "69150e0dd248bd1baa33040b68888ac86404e188",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-rag-implementation/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-skill-security-audit",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-agent-mcp-builder/skills/skill-security-audit/SKILL.md",
+    "sha": "2cdabd5dbc468f596e0eb07fa600cd7388363106",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-agent-mcp-builder-skills-skill-security-audit/SKILL.md"
+  },
+  {
+    "id": "sickn33-agentic-awesome-skills-plugins-aasb-aas-ai-product-evaluation-ops-skills-agent-evaluation-reporting",
+    "repository": "sickn33/agentic-awesome-skills",
+    "branch": "main",
+    "source_path": "plugins/aasb-aas-ai-product-evaluation-ops/skills/agent-evaluation-reporting/SKILL.md",
+    "sha": "1ef74afc40d0d48eb30480b539d87ab966a0cc5b",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/sickn33-agentic-awesome-skills-plugins-aasb-aas-ai-product-evaluation-ops-skills-agent-evaluation-reporting/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-accessibility-compliance-skills-screen-reader-testing",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
+    "sha": "8d6c003befb793a0fc298fd96e42cc60f175b7e8",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-accessibility-compliance-skills-screen-reader-testing/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-agent-teams-skills-multi-reviewer-patterns",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md",
+    "sha": "282bd5d9fe81d801346c461ce262a4b407944c2f",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-agent-teams-skills-multi-reviewer-patterns/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-agent-teams-skills-parallel-debugging",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/agent-teams/skills/parallel-debugging/SKILL.md",
+    "sha": "8c84fa3b1ea65e09b606839a124885bdd3d19843",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-agent-teams-skills-parallel-debugging/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-agent-teams-skills-parallel-feature-development",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/agent-teams/skills/parallel-feature-development/SKILL.md",
+    "sha": "4593fbbda78673dbbda554d969a1ef8e87a15e79",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-agent-teams-skills-parallel-feature-development/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-agent-teams-skills-task-coordination-strategies",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/agent-teams/skills/task-coordination-strategies/SKILL.md",
+    "sha": "d1bb370779a10c6177f58453d67bb318c8b3705d",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-agent-teams-skills-task-coordination-strategies/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-agent-teams-skills-team-communication-protocols",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/agent-teams/skills/team-communication-protocols/SKILL.md",
+    "sha": "3616a5ca6f935e900d0ac1ad6a82c96021c6d9fb",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-agent-teams-skills-team-communication-protocols/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-agent-teams-skills-team-composition-patterns",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/agent-teams/skills/team-composition-patterns/SKILL.md",
+    "sha": "fc9ae1c523630d9ac00c692d17c0a101c0523d85",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-agent-teams-skills-team-composition-patterns/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-api-design-principles",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/api-design-principles/SKILL.md",
+    "sha": "e914fb423af914a6213a72ea537df179a7768233",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-api-design-principles/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-architecture-patterns",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+    "sha": "d893cabeab6a84c17bd0dd4ea9f56b3c4d02c0f5",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-architecture-patterns/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-cqrs-implementation",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/cqrs-implementation/SKILL.md",
+    "sha": "e4ba57b1aa75511102ff7cdf902f59768a9c7d15",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-cqrs-implementation/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-event-store-design",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/event-store-design/SKILL.md",
+    "sha": "2f09764c1b38ab15dd069d6836a66f580e7884e8",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-event-store-design/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-microservices-patterns",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/microservices-patterns/SKILL.md",
+    "sha": "75a6a593db94fa00ea0601e385ea839180ebc2a7",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-microservices-patterns/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-projection-patterns",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/projection-patterns/SKILL.md",
+    "sha": "8b1f1e42c95666f6436d4fb95ac1aa8c51934556",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-projection-patterns/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-saga-orchestration",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/saga-orchestration/SKILL.md",
+    "sha": "831ae993509bda63e0b720f2d464b7db29dbb398",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-saga-orchestration/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-temporal-python-testing",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/temporal-python-testing/SKILL.md",
+    "sha": "7be1f999c64e184a5786c50b8c2a643003e0fde3",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-temporal-python-testing/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-backend-development-skills-workflow-orchestration-patterns",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/backend-development/skills/workflow-orchestration-patterns/SKILL.md",
+    "sha": "3d4a8d2866995af4417120d6310b7430e7fcdc0a",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-backend-development-skills-workflow-orchestration-patterns/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-blockchain-web3-skills-solidity-security",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/blockchain-web3/skills/solidity-security/SKILL.md",
+    "sha": "9a33b7b4bbdd2a848d69a312f024102b9467a3e6",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-blockchain-web3-skills-solidity-security/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-blockchain-web3-skills-web3-testing",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/blockchain-web3/skills/web3-testing/SKILL.md",
+    "sha": "3f4bee6470847de524f8f4bf042de772b3bd0306",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-blockchain-web3-skills-web3-testing/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-cloud-infrastructure-skills-multi-cloud-architecture",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/cloud-infrastructure/skills/multi-cloud-architecture/SKILL.md",
+    "sha": "e472a03eae9110170a40b789ba0f4d9ab46b10be",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-cloud-infrastructure-skills-multi-cloud-architecture/SKILL.md"
+  },
+  {
+    "id": "wshobson-agents-plugins-developer-essentials-skills-code-review-excellence",
+    "repository": "wshobson/agents",
+    "branch": "main",
+    "source_path": "plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
+    "sha": "7ffef3d96996eaaa6ee7e1d17dd5ed7681969bb1",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/wshobson-agents-plugins-developer-essentials-skills-code-review-excellence/SKILL.md"
+  },
+  {
+    "id": "addyosmani-agent-skills-skills-browser-testing-with-devtools",
+    "repository": "addyosmani/agent-skills",
+    "branch": "main",
+    "source_path": "skills/browser-testing-with-devtools/SKILL.md",
+    "sha": "ca0044e859e5637c33250dbba1fc1a24540b7ad3",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/addyosmani-agent-skills-skills-browser-testing-with-devtools/SKILL.md"
+  },
+  {
+    "id": "addyosmani-agent-skills-skills-code-review-and-quality",
+    "repository": "addyosmani/agent-skills",
+    "branch": "main",
+    "source_path": "skills/code-review-and-quality/SKILL.md",
+    "sha": "1c5ab78da82fc6965c0b57b295560327b19c6098",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/addyosmani-agent-skills-skills-code-review-and-quality/SKILL.md"
+  },
+  {
+    "id": "addyosmani-agent-skills-skills-debugging-and-error-recovery",
+    "repository": "addyosmani/agent-skills",
+    "branch": "main",
+    "source_path": "skills/debugging-and-error-recovery/SKILL.md",
+    "sha": "a078674507959e787e0bc031aaf65fa919382375",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/addyosmani-agent-skills-skills-debugging-and-error-recovery/SKILL.md"
+  },
+  {
+    "id": "addyosmani-agent-skills-skills-frontend-ui-engineering",
+    "repository": "addyosmani/agent-skills",
+    "branch": "main",
+    "source_path": "skills/frontend-ui-engineering/SKILL.md",
+    "sha": "cdb6a19a02b75761dc535a16b3b741fb4bd2d1fb",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/addyosmani-agent-skills-skills-frontend-ui-engineering/SKILL.md"
+  },
+  {
+    "id": "addyosmani-agent-skills-skills-security-and-hardening",
+    "repository": "addyosmani/agent-skills",
+    "branch": "main",
+    "source_path": "skills/security-and-hardening/SKILL.md",
+    "sha": "03e427de05f2780d7b4618542be9ed1c03ea84a9",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/addyosmani-agent-skills-skills-security-and-hardening/SKILL.md"
+  },
+  {
+    "id": "addyosmani-agent-skills-skills-test-driven-development",
+    "repository": "addyosmani/agent-skills",
+    "branch": "main",
+    "source_path": "skills/test-driven-development/SKILL.md",
+    "sha": "aa28050a4533a06fdd02e50102649705878e0b24",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/addyosmani-agent-skills-skills-test-driven-development/SKILL.md"
+  },
+  {
+    "id": "addyosmani-agent-skills-skills-using-agent-skills",
+    "repository": "addyosmani/agent-skills",
+    "branch": "main",
+    "source_path": "skills/using-agent-skills/SKILL.md",
+    "sha": "30e644445003bb0a73cd38965ca8f11166333734",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/addyosmani-agent-skills-skills-using-agent-skills/SKILL.md"
+  },
+  {
+    "id": "huggingface-skills-skills-hf-cloud-python-env-setup",
+    "repository": "huggingface/skills",
+    "branch": "main",
+    "source_path": "skills/hf-cloud-python-env-setup/SKILL.md",
+    "sha": "462a6b99e7767576e1ba6c39c1456873d020de92",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/huggingface-skills-skills-hf-cloud-python-env-setup/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-animation",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-animation/SKILL.md",
+    "sha": "88fed204523e82cebf2953b9c14944001d43cc31",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-animation/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-asset-pipeline",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-asset-pipeline/SKILL.md",
+    "sha": "9515e85dac0dd16a3d8fac9b00263af8c217517f",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-asset-pipeline/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-fundamentals",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-fundamentals/SKILL.md",
+    "sha": "85c223750c222dc91edd2c08383a6b3f7e7b85fe",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-fundamentals/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-geometry",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-geometry/SKILL.md",
+    "sha": "7c1f17b11aa345f94face1ec7033c45b560dc8b2",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-geometry/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-interaction",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-interaction/SKILL.md",
+    "sha": "bdd56b384eb0df0cc883057dd456136ec2c5d768",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-interaction/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-lighting",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-lighting/SKILL.md",
+    "sha": "49370e6e1c9a73096e3089c78246b826fb572cdf",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-lighting/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-loaders",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-loaders/SKILL.md",
+    "sha": "ce7100526666340c37a3996e5e3ab3ff7cb7893e",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-loaders/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-materials",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-materials/SKILL.md",
+    "sha": "550a83cd4febc2ee458962deb0da4d67da3b9d13",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-materials/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-performance",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-performance/SKILL.md",
+    "sha": "fcc6a5f992030449736b2a83702a4f79229e9ff2",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-performance/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-postprocessing",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-postprocessing/SKILL.md",
+    "sha": "9e45adb56a967090d3a83a13e1e6b8b2a824cd28",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-postprocessing/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-react-three-fiber",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-react-three-fiber/SKILL.md",
+    "sha": "75fdf7ec3a2e67bbe7541863790058d68e20d5cd",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-react-three-fiber/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-shaders",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-shaders/SKILL.md",
+    "sha": "6659866c82ce64cf8b3d8d739aef4b1e25556d1c",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-shaders/SKILL.md"
+  },
+  {
+    "id": "cloudai-x-threejs-skills-skills-threejs-textures",
+    "repository": "CloudAI-X/threejs-skills",
+    "branch": "main",
+    "source_path": "skills/threejs-textures/SKILL.md",
+    "sha": "dd12ee9f94300c6674bae586288e5d7c030b8ef0",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/cloudai-x-threejs-skills-skills-threejs-textures/SKILL.md"
+  },
+  {
+    "id": "mattpocock-skills-skills-engineering-code-review",
+    "repository": "mattpocock/skills",
+    "branch": "main",
+    "source_path": "skills/engineering/code-review/SKILL.md",
+    "sha": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/mattpocock-skills-skills-engineering-code-review/SKILL.md"
+  },
+  {
+    "id": "mattpocock-skills-skills-engineering-improve-codebase-architecture",
+    "repository": "mattpocock/skills",
+    "branch": "main",
+    "source_path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "sha": "f1eabb568464f03ae79a3346fc1918fdde6d8285",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/mattpocock-skills-skills-engineering-improve-codebase-architecture/SKILL.md"
+  },
+  {
+    "id": "mattpocock-skills-skills-productivity-writing-for-agents",
+    "repository": "mattpocock/skills",
+    "branch": "main",
+    "source_path": "skills/productivity/writing-for-agents/SKILL.md",
+    "sha": "a37608daf6e835e767deecfb498facecaaba82ba",
+    "status": "pending-license-and-security-review",
+    "local_path": "skills/pending-review/mattpocock-skills-skills-productivity-writing-for-agents/SKILL.md"
+  }
+]
