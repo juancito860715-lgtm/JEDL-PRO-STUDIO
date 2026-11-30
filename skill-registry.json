@@ -270,6 +270,66 @@
         "image-to-video",
         "video-to-video"
       ]
+    },
+    {
+      "id": "2d-animation",
+      "path": "skills/core/2d-animation/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "2d-animation",
+        "cutout",
+        "sprites",
+        "rigged-2d",
+        "frame-by-frame",
+        "compositing"
+      ]
+    },
+    {
+      "id": "procedural-animation",
+      "path": "skills/core/procedural-animation/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "procedural-animation",
+        "motion-graphics",
+        "simulation",
+        "particles",
+        "shaders",
+        "realtime"
+      ]
+    },
+    {
+      "id": "production-pipeline-asset-management",
+      "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "production-pipeline",
+        "asset-management",
+        "dailies",
+        "versioning",
+        "provenance",
+        "pipeline"
+      ]
+    },
+    {
+      "id": "render-qa-delivery",
+      "path": "skills/core/render-qa-delivery/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "local-original",
+      "domains": [
+        "render-qa",
+        "quality-assurance",
+        "delivery",
+        "validation",
+        "playback",
+        "regression"
+      ]
     }
   ],
   "external_sources": [
