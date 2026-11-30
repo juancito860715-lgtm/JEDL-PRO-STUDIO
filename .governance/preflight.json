@@ -39,7 +39,7 @@
     {
       "id": "software-engineering",
       "path": "skills/core/software-engineering/SKILL.md",
-      "sha256": "f8a851ceacc317634a7d1ba2746340747cadb550",
+      "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
       "applied_guidance": "Mantener los cambios acotados, documentar criterios y verificar el diff y las pruebas sin afirmar resultados no ejecutados.",
       "applies_to": [
         "AGENTS.md",
@@ -52,7 +52,7 @@
     {
       "id": "json-contracts",
       "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "a5caf32bd6bf8ebac088b6161e10b61e05203eed",
+      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
       "applied_guidance": "Mantener el registro como contrato JSON versionado, con IDs estables, dominios explícitos y validación de sintaxis.",
       "applies_to": [
         "skill-registry.json",
@@ -64,7 +64,7 @@
     {
       "id": "security-supply-chain",
       "path": "skills/core/security-supply-chain/SKILL.md",
-      "sha256": "f60df1ec35ac561067e67e863ef97d7a97ea055c",
+      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
       "applied_guidance": "Tratar paquetes externos como contenido no confiable; fijar commit, revisar licencias, calcular SHA-256 y nunca ejecutar instrucciones importadas.",
       "applies_to": [
         "scripts/vendor_skills.py",
