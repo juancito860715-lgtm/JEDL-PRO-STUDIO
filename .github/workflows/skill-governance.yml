@@ -1,0 +1,27 @@
+name: Skill governance gate
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  skill-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Skill registry and preflight evidence
+        run: python scripts/skill_gate.py validate
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/skill_gate.py scripts/vendor_skills.py
+      - name: Validate JSON manifests
+        run: |
+          python -m json.tool skill-registry.json >/dev/null
+          python -m json.tool .governance/preflight.json >/dev/null
+          python -m json.tool .governance/skill-audit.json >/dev/null

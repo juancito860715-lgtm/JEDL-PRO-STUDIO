@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0.0",
+  "completed_tasks": [],
+  "note": "Append a completed task summary after implementation; do not store secrets or private reasoning."
+}
