@@ -26,21 +26,30 @@ jobs:
           python-version: "3.12"
       - name: Discover and copy candidate Skill folders
         run: python scripts/vendor_skills.py --max-per-source "${{ inputs.max_per_source || '12' }}"
-      - name: Open a review pull request (never push vendor files to main)
+      - name: Create a review pull request or publish a manual review link
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            branch="automation/vendor-skills-${GITHUB_RUN_ID}"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git checkout -b "$branch"
-            git add skills/pending-review
-            git commit -m "chore(skills): vendor candidate Skills for review"
-            git push origin "$branch"
-            gh pr create --base main --head "$branch" \
-              --title "chore(skills): import candidate Skills for review" \
-              --body "Automated upstream Skill discovery. All imported content remains untrusted in skills/pending-review until license, provenance, security and compatibility review."
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new candidate Skills found." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="automation/vendor-skills-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add skills/pending-review
+          git commit -m "chore(skills): vendor candidate Skills for review"
+          git push origin "$branch"
+          if gh pr create --base main --head "$branch" \
+            --title "chore(skills): import candidate Skills for review" \
+            --body "Automated pinned Skill import. All imported content remains untrusted in skills/pending-review until license, provenance, security and compatibility review."; then
+            echo "Pull request created for $branch" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "No new candidate Skills found."
+            url="https://github.com/${GITHUB_REPOSITORY}/pull/new/$branch"
+            echo "::warning::GitHub Actions cannot create PRs until the repository setting is enabled."
+            echo "## Manual PR creation required" >> "$GITHUB_STEP_SUMMARY"
+            echo "The Skill import branch was pushed successfully: `$branch`" >> "$GITHUB_STEP_SUMMARY"
+            echo "Open this link to create its review PR: $url" >> "$GITHUB_STEP_SUMMARY"
+            echo "Enable Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests for full automation." >> "$GITHUB_STEP_SUMMARY"
           fi
