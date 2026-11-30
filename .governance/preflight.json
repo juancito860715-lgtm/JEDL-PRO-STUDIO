@@ -22,7 +22,11 @@
     "skills/core/audio-postproduction/SKILL.md",
     "skills/core/photogrammetry-depth/SKILL.md",
     "skills/core/facial-animation-lipsync/SKILL.md",
-    "skills/core/ai-video-workflows/SKILL.md"
+    "skills/core/ai-video-workflows/SKILL.md",
+    "skills/core/2d-animation/SKILL.md",
+    "skills/core/procedural-animation/SKILL.md",
+    "skills/core/production-pipeline-asset-management/SKILL.md",
+    "skills/core/render-qa-delivery/SKILL.md"
   ],
   "risk_level": "medium",
   "tests_required": [
