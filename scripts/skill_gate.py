@@ -44,7 +44,8 @@ def validate():
         path=ROOT/skill["path"]
         if not path.is_file(): errors.append(f"missing Skill file: {skill['path']}"); continue
         if item.get("path")!=skill["path"]: errors.append(f"path mismatch for {item.get('id')}")
-        if item.get("sha256")!=digest(path): errors.append(f"stale SHA-256 for {item.get('id')}")
+        actual_hash=digest(path)
+        if item.get("sha256")!=actual_hash: errors.append(f"stale SHA-256 for {item.get('id')}: expected={item.get('sha256')} actual={actual_hash}")
         if not bootstrap:
             for field in ("applied_guidance","evidence_summary"):
                 if not item.get(field): errors.append(f"missing {field} for {item.get('id')}")
