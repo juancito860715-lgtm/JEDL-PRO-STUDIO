@@ -5,7 +5,7 @@ on:
       max_per_source:
         description: Maximum matching Skill documents copied per upstream repository
         required: true
-        default: "20"
+        default: "12"
   push:
     branches: [main]
     paths:
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Discover and copy candidate Skill folders
-        run: python scripts/vendor_skills.py --max-per-source "${{ inputs.max_per_source || '20' }}"
+        run: python scripts/vendor_skills.py --max-per-source "${{ inputs.max_per_source || '12' }}"
       - name: Open a review pull request (never push vendor files to main)
         env:
           GH_TOKEN: ${{ github.token }}
