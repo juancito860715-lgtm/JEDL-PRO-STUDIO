@@ -1,47 +1,189 @@
 #!/usr/bin/env python3
-"""Discover and copy selected upstream SKILL.md files into pending review.
+"""Vendor selected upstream SKILL.md folders into pending review.
 
-Uses GitHub's public REST API. It does not execute imported content. Imported files
-remain untrusted until license/security review and explicit registry promotion.
+Pins every source to an exact commit, copies only relevant Skill folders plus the
+upstream root license, records SHA-256 digests, and never executes imported content.
 """
 from __future__ import annotations
-import argparse, json, pathlib, re, urllib.request, urllib.error
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import urllib.request
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCES = [
- ("sickn33/agentic-awesome-skills","main"),
- ("wshobson/agents","main"),
- ("vercel-labs/agent-skills","main"),
- ("addyosmani/agent-skills","main"),
- ("huggingface/skills","main"),
- ("CloudAI-X/threejs-skills","main"),
- ("mattpocock/skills","main"),
- ("amElnagdy/guard-skills","master"),
+    ("sickn33/agentic-awesome-skills", "main"),
+    ("wshobson/agents", "main"),
+    ("vercel-labs/agent-skills", "main"),
+    ("addyosmani/agent-skills", "main"),
+    ("huggingface/skills", "main"),
+    ("CloudAI-X/threejs-skills", "main"),
+    ("mattpocock/skills", "main"),
+    ("amElnagdy/guard-skills", "master"),
+    ("VisualxIntelligence/motion-tools-and-skills", "main"),
 ]
-TERMS = re.compile(r"(python|typescript|javascript|json|schema|testing|test-driven|debug|code-review|security|agent|machine-learning|hugging.face|three.?js|webgl|animation|video|audio|render|frontend|backend|architecture)", re.I)
-def get(url):
-    req = urllib.request.Request(url, headers={"Accept":"application/vnd.github+json","User-Agent":"JEDL-Skill-Vendor/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as response: return response.read()
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--max-per-source", type=int, default=20)
-    args = ap.parse_args()
-    dest = ROOT / "skills" / "pending-review"
-    dest.mkdir(parents=True, exist_ok=True)
+TERMS = re.compile(
+    r"(python|typescript|javascript|json|schema|testing|test-driven|debug|"
+    r"code-review|security|agent|machine-learning|hugging.face|three.?js|"
+    r"webgl|animation|video|audio|render|frontend|backend|architecture|"
+    r"blender|mediapipe|motion|mocap|composit|vfx|film|shot|camera|"
+    r"photogrammetry|depth|rig|retarget|whisper|ffmpeg|remotion|hyperframes)",
+    re.I,
+)
+LICENSE_NAMES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING")
+MAX_FILE_BYTES = 250_000
+MAX_FILES_PER_SKILL = 40
+
+
+def get(url: str) -> bytes:
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "JEDL-PRO-STUDIO-Skill-Vendor/1.0",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read()
+
+
+def safe_path(raw: str) -> pathlib.PurePosixPath:
+    path = pathlib.PurePosixPath(raw)
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"unsafe upstream path: {raw}")
+    return path
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-per-source", type=int, default=20)
+    args = parser.parse_args()
+    if not 1 <= args.max_per_source <= 100:
+        parser.error("--max-per-source must be between 1 and 100")
+
+    destination = ROOT / "skills" / "pending-review"
+    destination.mkdir(parents=True, exist_ok=True)
     manifest = []
-    for repo, branch in SOURCES:
+
+    for repository, branch in SOURCES:
         try:
-            tree = json.loads(get(f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"))
-            candidates = [x for x in tree.get("tree",[]) if x.get("type")=="blob" and x["path"].endswith("SKILL.md") and TERMS.search(x["path"])]
+            commit_data = json.loads(
+                get(f"https://api.github.com/repos/{repository}/commits/{branch}")
+            )
+            commit = commit_data["sha"]
+            tree_data = json.loads(
+                get(f"https://api.github.com/repos/{repository}/git/trees/{commit}?recursive=1")
+            )
+            if tree_data.get("truncated"):
+                print(f"WARNING {repository}: upstream tree truncated; results incomplete")
+
+            license_bytes = None
+            license_name = None
+            for name in LICENSE_NAMES:
+                try:
+                    license_bytes = get(
+                        f"https://raw.githubusercontent.com/{repository}/{commit}/{name}"
+                    )
+                    license_name = name
+                    break
+                except Exception:
+                    continue
+            if not license_bytes:
+                manifest.append({
+                    "repository": repository,
+                    "commit": commit,
+                    "status": "blocked-missing-root-license",
+                    "note": "No recognized root license file found; no Skill content copied.",
+                })
+                print(f"BLOCKED {repository}: no recognized root license")
+                continue
+
+            license_slug = re.sub(r"[^a-z0-9-]+", "-", repository.lower()).strip("-")
+            license_path = destination / f"{license_slug}-LICENSE-{commit[:12]}.txt"
+            license_path.write_bytes(license_bytes)
+            candidates = [
+                item for item in tree_data.get("tree", [])
+                if item.get("type") == "blob"
+                and item.get("mode") == "100644"
+                and item.get("path", "").endswith("SKILL.md")
+                and TERMS.search(item.get("path", ""))
+            ]
+            copied = 0
             for item in candidates[:args.max_per_source]:
-                raw = get(f"https://raw.githubusercontent.com/{repo}/{branch}/{item['path']}")
-                slug = re.sub(r"[^a-z0-9-]+","-",f"{repo}-{pathlib.PurePosixPath(item['path']).parent}".lower()).strip("-")
-                target = dest / slug
-                target.mkdir(parents=True, exist_ok=True)
-                (target / "SKILL.md").write_bytes(raw)
-                manifest.append({"id":slug,"repository":repo,"branch":branch,"source_path":item["path"],"sha":item.get("sha"),"status":"pending-license-and-security-review","local_path":str((target/"SKILL.md").relative_to(ROOT))})
-            print(f"DISCOVERED {repo}: {len(candidates)} candidates; copied {min(len(candidates),args.max_per_source)} SKILL.md files")
-        except Exception as exc:
-            print(f"WARNING {repo}: {type(exc).__name__}: {exc}")
-    (dest / "vendor-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
-    print(f"VENDOR_PENDING_REVIEW total={len(manifest)}; nothing is approved or executable")
-if __name__ == "__main__": main()
+                skill_file = safe_path(item["path"])
+                skill_dir = skill_file.parent
+                folder_slug = re.sub(
+                    r"[^a-z0-9-]+", "-",
+                    f"{repository}-{skill_dir}".lower()
+                ).strip("-")
+                target = destination / folder_slug
+                related = [
+                    entry for entry in tree_data.get("tree", [])
+                    if entry.get("type") == "blob"
+                    and entry.get("mode") == "100644"
+                    and (entry["path"] == item["path"]
+                         or entry["path"].startswith(str(skill_dir) + "/"))
+                ][:MAX_FILES_PER_SKILL]
+                copied_files = []
+                for entry in related:
+                    relative = safe_path(entry["path"]).relative_to(skill_dir)
+                    data = get(
+                        f"https://raw.githubusercontent.com/{repository}/{commit}/{entry['path']}"
+                    )
+                    if len(data) > MAX_FILE_BYTES:
+                        continue
+                    output = target / relative
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    output.write_bytes(data)
+                    copied_files.append({
+                        "path": str(output.relative_to(ROOT)),
+                        "sha256": sha256(data),
+                        "source_path": entry["path"],
+                        "source_blob_sha": entry.get("sha"),
+                    })
+                local_skill = target / "SKILL.md"
+                if not local_skill.is_file():
+                    continue
+                manifest.append({
+                    "id": folder_slug,
+                    "repository": repository,
+                    "branch": branch,
+                    "commit": commit,
+                    "source_path": item["path"],
+                    "source_blob_sha": item.get("sha"),
+                    "local_path": str(local_skill.relative_to(ROOT)),
+                    "sha256": sha256(local_skill.read_bytes()),
+                    "license": license_name,
+                    "license_local_path": str(license_path.relative_to(ROOT)),
+                    "license_sha256": sha256(license_bytes),
+                    "copied_files": copied_files,
+                    "status": "pending-license-security-and-compatibility-review",
+                })
+                copied += 1
+            print(
+                f"VENDORED {repository}: candidates={len(candidates)} "
+                f"copied={copied} commit={commit[:12]} license={license_name}"
+            )
+        except Exception as error:
+            print(f"WARNING {repository}: {type(error).__name__}: {error}")
+
+    manifest_path = destination / "vendor-manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
+    print(
+        f"VENDOR_PENDING_REVIEW total={sum(1 for x in manifest if x.get('local_path'))}; "
+        f"blocked={sum(1 for x in manifest if x.get('status','').startswith('blocked'))}; "
+        "nothing imported is approved or executable"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
