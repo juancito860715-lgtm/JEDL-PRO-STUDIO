@@ -23,13 +23,32 @@ SOURCES = [
     ("mattpocock/skills", "main"),
     ("amElnagdy/guard-skills", "master"),
     ("VisualxIntelligence/motion-tools-and-skills", "main"),
+    # Broad audiovisual production and analysis collections; all remain pending review.
+    ("calesthio/generative-media-skills", "main"),
+    ("lisn0/reverse-engineer-any-video", "main"),
+    ("gitethanwoo/video-editing", "main"),
+    ("konradre/video-production-skills", "main"),
+    ("scenario-labs/skills", "main"),
 ]
 TERMS = re.compile(
     r"(python|typescript|javascript|json|schema|testing|test-driven|debug|"
-    r"code-review|security|agent|machine-learning|hugging.face|three.?js|"
-    r"webgl|animation|video|audio|render|frontend|backend|architecture|"
-    r"blender|mediapipe|motion|mocap|composit|vfx|film|shot|camera|"
-    r"photogrammetry|depth|rig|retarget|whisper|ffmpeg|remotion|hyperframes)",
+    r"code-review|security|agent|machine-learning|hugging.face|"
+    r"three.?js|react-three|webgl|webgpu|wgpu|animation|video|image|audio|"
+    r"music|sound|voice|speech|tts|asr|whisper|transcript|transcription|"
+    r"caption|subtitle|story|script|screenplay|storyboard|preprod|production|"
+    r"postprod|edit|editorial|cut|scene|shot|camera|cinema|cinematography|"
+    r"lighting|color|grade|composit|vfx|visual-effects|foley|sfx|"
+    r"asset|model|sculpt|retopo|uv|pbr|texture|rig|skinning|blendshape|"
+    r"lipsync|lip-sync|mocap|motion|pose|hand|face|photogrammetry|depth|"
+    r"nerf|splat|gaussian|render|encode|ffmpeg|remotion|hyperframes|"
+    r"blender|unreal|unity|godot|comfyui|manim|motion-canvas|gsap|"
+    r"touchdesigner|resolve|davinci|nuke|fusion|after-effects|premiere|"
+    r"opentimeline|otio|color-management|sound-design|music-gen|"
+    r"voice-over|narration|b-roll|reverse|analysis|reference|continuity|"
+    r"quality|export|delivery|localization|ocr|detect|scene-detection|"
+    r"shot-detection|beat|sync|mix|master|camera-control|shader|"
+    r"generative|diffusion|ai-video|video-generation|audio-post|"
+    r"3d|2d|frontend|backend|architecture)",
     re.I,
 )
 LICENSE_NAMES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING")
