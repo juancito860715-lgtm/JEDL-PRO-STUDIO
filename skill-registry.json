@@ -403,8 +403,8 @@
       "repository": "VisualxIntelligence/motion-tools-and-skills",
       "branch": "main",
       "role": "cross-engine video production, shotcraft, reference-video analysis, Blender, VFX, audio, editing, captions and render QA",
-      "status": "candidate",
-      "license_review": "MIT license reported upstream; retain and verify license with pinned commit",
+      "status": "partially-imported",
+      "license_review": "Selected art-direction guidance distilled into one local reference Skill; upstream root MIT license verified at pinned commit ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4. Other individual Skills remain unreviewed and are not imported.",
       "note": "Strong broad animation-studio reference collection; individual Skills and nested dependencies still require review."
     },
     {
@@ -717,6 +717,26 @@
         "responsive-preview",
         "local-export"
       ]
+    }
+  ],
+  "imported_skills": [
+    {
+      "id": "visual-style-and-camera-direction",
+      "path": "skills/imported/art-direction/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "VisualxIntelligence/motion-tools-and-skills@ecd79a9ddb42c3ddf2de4a5a124f146a4d6d66a4",
+      "license": "MIT",
+      "domains": [
+        "art-direction",
+        "visual-style",
+        "cinematography",
+        "camera-animation",
+        "composition",
+        "materials",
+        "continuity"
+      ],
+      "sha256": "c56324e74abf065bfb051bb48ae44d72014a7bc50564747c8a06a9865fcec3b9"
     }
   ]
 }
