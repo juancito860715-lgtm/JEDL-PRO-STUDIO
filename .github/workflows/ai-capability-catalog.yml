@@ -1,0 +1,28 @@
+name: AI capability catalog validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/ai-capability-catalog.json"
+      - "docs/AI-CAPABILITY-CATALOG.md"
+      - "scripts/validate_ai_capability_catalog.py"
+      - ".github/workflows/ai-capability-catalog.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate catalog schema and governance
+        run: python scripts/validate_ai_capability_catalog.py
+      - name: Preserve machine-readable catalog
+        uses: actions/upload-artifact@v4
+        with:
+          name: jedl-ai-capability-catalog
+          path: docs/ai-capability-catalog.json
+          if-no-files-found: error
