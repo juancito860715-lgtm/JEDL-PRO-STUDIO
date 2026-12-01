@@ -44,7 +44,7 @@ test("FFmpeg argv selects platform H.264 hardware encoder and excludes GPL libx2
   assert.throws(() => buildFfmpegTranscodeArgs({
     inputUri: "x", outputUri: "y", profile: { ...profile, licenseProfile: "gpl" }
   }), /LGPL\/no-GPL/);
-  assert.throws(() => buildFfprobeArgs("bad\\0path"), /safe string/);
+  assert.throws(() => buildFfprobeArgs("bad" + String.fromCharCode(0) + "path"), /safe string/);
 });
 
 test("media adapter transcodes, probes CFR frame count and performs a strict decode scan", async () => {
