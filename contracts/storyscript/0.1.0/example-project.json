@@ -41,6 +41,26 @@
       }
     },
     {
+      "id": "river-environment",
+      "kind": "scene3d",
+      "uri": "asset://environments/river.glb",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified",
+        "notes": "Placeholder: verify rights before production."
+      }
+    },
+    {
+      "id": "fire-environment",
+      "kind": "scene3d",
+      "uri": "asset://environments/fire.glb",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified",
+        "notes": "Placeholder: verify rights before production."
+      }
+    },
+    {
       "id": "river-ambience",
       "kind": "audio",
       "uri": "asset://audio/river-ambience.wav",
