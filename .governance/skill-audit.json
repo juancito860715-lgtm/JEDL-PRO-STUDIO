@@ -718,6 +718,116 @@
         "No actual render, material implementation, camera runtime, mobile benchmark or export has been produced.",
         "Schema and semantic validation cannot prove visual quality or device performance."
       ]
+    },
+    {
+      "task_id": "hito-4-vetted-engine-skills-and-candidates",
+      "status": "implementation-awaiting-ci",
+      "summary": "Audited current engine candidates using official documentation and two independent benchmark projects. Added curated, pinned, MIT-attributed reference Skills for PixiJS v8 (2D/2.5D) and PlayCanvas Engine (3D). Added source SHA-256 manifests and CI verification. PlayCanvas is added to the 3D comparison shortlist; no renderer or runtime dependency is selected or integrated.",
+      "consulted_skills": [
+        {
+          "id": "video-engineering",
+          "path": "skills/core/video-engineering/SKILL.md",
+          "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a"
+        },
+        {
+          "id": "security-supply-chain",
+          "path": "skills/core/security-supply-chain/SKILL.md",
+          "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750"
+        },
+        {
+          "id": "2d-animation",
+          "path": "skills/core/2d-animation/SKILL.md",
+          "sha256": "ae1f051f53e3ea397a47b18c46110cd2eb3fb80e897cf4dfe2b785ee70c52adc"
+        },
+        {
+          "id": "character-rigging-animation",
+          "path": "skills/core/character-rigging-animation/SKILL.md",
+          "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f"
+        },
+        {
+          "id": "render-qa-delivery",
+          "path": "skills/core/render-qa-delivery/SKILL.md",
+          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459"
+        }
+      ],
+      "imported_skills": [
+        {
+          "id": "pixijs-engine-reference",
+          "repository": "pixijs/pixijs-skills",
+          "commit": "93784384269b1d8677fb2ae166c81d750cba4281",
+          "license": "MIT",
+          "skill_path": "skills/imported/pixijs/SKILL.md",
+          "skill_sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
+          "source_manifest": "skills/imported/pixijs/SOURCE-MANIFEST.json",
+          "source_manifest_sha256": "80d0184089d2688a5e067aa86197e558c52d30b8a430f7377e09effd3b046759",
+          "license_path": "skills/imported/pixijs/LICENSE",
+          "license_sha256": "961b0367f62e572fecc10d7738f40c3422f42a34d834dc60fffd0d2c99b7ac63"
+        },
+        {
+          "id": "playcanvas-engine-reference",
+          "repository": "playcanvas/skills",
+          "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+          "license": "MIT",
+          "skill_path": "skills/imported/playcanvas-engine/SKILL.md",
+          "skill_sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
+          "source_manifest": "skills/imported/playcanvas-engine/SOURCE-MANIFEST.json",
+          "source_manifest_sha256": "7cc24645d53df7d66872839033ca88921fcde21a0b0c80223cc66b832d927017",
+          "license_path": "skills/imported/playcanvas-engine/LICENSE",
+          "license_sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34"
+        }
+      ],
+      "decisions": [
+        "PixiJS is scoped to 2D/2.5D; its WebGL/WebGL2 renderer is the production baseline, while WebGPU remains experimental/maturing in official documentation.",
+        "PlayCanvas is added as a 3D candidate because official Engine docs cover WebGL2/WebGPU, glTF 2.0, animation and optimized asset paths; its official Skills include GLB inspection, animation validation, lighting, draw-call optimization and pixel QA.",
+        "Three.js and Babylon.js remain comparison candidates; WebGL2 is the required baseline for the iPhone iOS 18.4.1 target.",
+        "Motion Canvas remains limited to procedural 2D motion graphics; its official FFmpeg exporter documentation describes the exporter as relatively new.",
+        "Babylon Toolkit agent skills are excluded because the toolkit is not the Babylon.js engine itself and its workflow introduces Unity/Blender toolchain assumptions outside the current engine-neutral scope.",
+        "PixiJS 3D 0.1.0 is not adopted as a primary 3D engine.",
+        "No runtime engine, npm package, renderer, paid API, remote model, MCP server or cloud GPU is installed."
+      ],
+      "benchmark_evidence": [
+        "endel/webgpu-webgl-benchmarks: three.js r187, PlayCanvas 2.24.1, Babylon.js 9.36.0, Babylon Lite 1.39.3 and PixiJS 3D 0.1.0 tested on Apple M1 Pro using Chrome 155/Safari 26; approximately 3,400 runs, three timing repeats per cell. It reports PlayCanvas strong on load time and lit/shadowed scenes, but explicitly warns results are from one machine.",
+        "mvaligursky/web-engines-compare: PlayCanvas 2.23.0, Three.js r186 and Babylon.js 9.29 tested on macOS M4 Max, Windows RTX 2070 and Android Pixel 8 Pro (Chrome 154); PlayCanvas has the lowest CPU draw-call time in the listed WebGL2 and WebGPU columns. This measures CPU submission cost, not final cinematic visual quality."
+      ],
+      "changed_files": [
+        "skills/imported/pixijs/SKILL.md",
+        "skills/imported/pixijs/README.md",
+        "skills/imported/pixijs/LICENSE",
+        "skills/imported/pixijs/SOURCE-MANIFEST.json",
+        "skills/imported/playcanvas-engine/SKILL.md",
+        "skills/imported/playcanvas-engine/README.md",
+        "skills/imported/playcanvas-engine/LICENSE",
+        "skills/imported/playcanvas-engine/SOURCE-MANIFEST.json",
+        "scripts/verify_imported_skills.py",
+        ".github/workflows/skill-audit.yml",
+        "skill-registry.json",
+        "docs/architecture/ENGINE_CANDIDATE_AUDIT.md",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+        "README.md",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "validation": {
+        "status": "pending-github-actions",
+        "required": [
+          "Skill gate: registry paths and exact SHA-256",
+          "Imported Skill provenance/license/source manifest verifier",
+          "Third-party Skill audit",
+          "JSON/Python syntax and existing project CI"
+        ],
+        "note": "No engine runtime or device performance result is claimed by this documentation and Skill-import milestone."
+      },
+      "limitations": [
+        "Independent benchmarks do not include iPhone 11 Pro Max / iOS 18.4.1 and do not establish thermal or battery behavior.",
+        "Benchmark draw-call metrics do not prove cinematic visual quality, rig fidelity, lipsync, camera continuity or MP4 export.",
+        "No identical JEDL GLB fixture has yet been run through PlayCanvas, Three.js and Babylon.js.",
+        "PixiJS and PlayCanvas Skills are curated reference material only; they do not execute or install runtime packages."
+      ],
+      "ci": {
+        "status": "pending",
+        "note": "GitHub Actions will verify the imported Skill manifests, licenses, registry hashes and existing project checks on the PR head."
+      }
     }
   ]
 }
