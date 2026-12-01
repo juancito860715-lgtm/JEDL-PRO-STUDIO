@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "playcanvas/skills",
+  "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+  "license": "MIT",
+  "license_file": {
+    "path": "LICENSE",
+    "sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34"
+  },
+  "reviewed_skill_sources": [
+    {
+      "path": "plugins/playcanvas/skills/build-app/SKILL.md",
+      "sha256": "2640dfa77d359368a42960065b2645a97837ade5e82a4b8b3003b986912cc759"
+    },
+    {
+      "path": "plugins/playcanvas/skills/apply-conventions/SKILL.md",
+      "sha256": "7e00be4c6177e8579a102d38bd4f60551a067debb39b37c1c643846d824aff0d"
+    },
+    {
+      "path": "plugins/playcanvas/skills/inspect-glb/SKILL.md",
+      "sha256": "292e52150d8dd60ec10e302201d184e9c32e638dcc3dd13eb2fad46f881f3b13"
+    },
+    {
+      "path": "plugins/playcanvas/skills/load-assets/SKILL.md",
+      "sha256": "0e8fc68f9a6a2e912d6fc248e86924c0de08cbe70e5238803a162b956c9c4ff2"
+    },
+    {
+      "path": "plugins/playcanvas/skills/configure-animation/SKILL.md",
+      "sha256": "0b445373295d15ecc465f7ca9b19c1c1aa5134cd4e8ec0e83c4e1cc5b1d84f98"
+    },
+    {
+      "path": "plugins/playcanvas/skills/light-scene/SKILL.md",
+      "sha256": "4f433f339ba75782899335a56c764a39f78b40368a523d9cf7d0f5e7e301d386"
+    },
+    {
+      "path": "plugins/playcanvas/skills/reduce-draw-calls/SKILL.md",
+      "sha256": "2ee86e20d5c24f0177157996541b861f67e84a7a4a2afc0cb3d7b5d2a738c04c"
+    },
+    {
+      "path": "plugins/playcanvas/skills/verify-pixels/SKILL.md",
+      "sha256": "1b02b1ce87e1caf3ff836ed27cce604a2c10da76a88f760a330b3f47646715d8"
+    }
+  ],
+  "reviewed_references": [
+    {
+      "path": "plugins/playcanvas/skills/build-app/references/direct-engine.md",
+      "sha256": "8fb706a40417edbe5a4c08f6e529f05ca919df9f35a031452238cefb0b05ca42"
+    },
+    {
+      "path": "plugins/playcanvas/skills/configure-animation/references/direct-engine.md",
+      "sha256": "a2210c661267f34dc40c43ee1812f7d9b67f9a0c16dbb7f38952432589899a76"
+    }
+  ],
+  "import_policy": "Curated paraphrase only; no executable scripts, hooks, MCP servers, React/Web Components workflows, or editor/cloud services imported. Upstream commit and MIT notice retained."
+}

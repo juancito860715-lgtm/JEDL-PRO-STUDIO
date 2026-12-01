@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - "skills/pending-review/**"
+      - "skills/imported/**"
+      - "skill-registry.json"
+      - "scripts/verify_imported_skills.py"
       - "scripts/audit_skills.py"
       - "scripts/audit_ai_providers.py"
       - ".governance/ai-model-provider-review.json"
@@ -22,6 +25,8 @@ jobs:
           python-version: "3.12"
       - name: Run read-only license, duplicate, security and compatibility triage
         run: python scripts/audit_skills.py
+      - name: Verify curated imported Skill provenance, license and hashes
+        run: python scripts/verify_imported_skills.py
       - name: Validate AI model and provider review
         run: python scripts/audit_ai_providers.py
       - name: Upload machine-readable audit reports

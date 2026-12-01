@@ -1,7 +1,8 @@
 # Engine and technology inventory — Hito 3
 
 **Review date:** 2026-11-30  
-**Status:** evidence-based candidate assessment; no renderer or production dependency is selected or integrated.  
+**Detailed audit:** [Engine candidate audit and benchmark evidence](ENGINE_CANDIDATE_AUDIT.md)  
+**Status:** evidence-based candidate assessment updated with independent 2026 benchmarks and official engine Skills; no renderer or production dependency is selected or integrated.  
 **Policy:** baseline must work without subscriptions, paid APIs, credits or hosted GPU services. A free source license does not prove that every codec, model, asset, exporter or commercial use is free.
 
 ## 1. Decision summary
@@ -9,7 +10,7 @@
 JEDL should remain **engine-neutral and multi-adapter**. No single candidate covers all disciplines well. The evidence supports a shortlist for controlled prototypes, not a final engine choice:
 
 1. **2D / layered motion:** PixiJS is a strong browser candidate; keep Canvas/SVG as simple fallbacks.
-2. **3D preview:** compare Three.js and Babylon.js with the same authored GLB character and scene. Do not choose based on demo primitives.
+2. **3D preview:** compare PlayCanvas, Three.js and Babylon.js with the same authored GLB character and scene. Do not choose based on demo primitives. PlayCanvas is added to the shortlist after official Skill review and independent benchmark evidence; it is not yet selected.
 3. **3D authoring:** Blender is a desktop content-authoring/DCC candidate, not a phone renderer.
 4. **Procedural graphics:** Motion Canvas is a focused candidate for diagrams, typography and motion design; its FFmpeg exporter adds a separate dependency and its actual iPhone workflow is unproven.
 5. **Native multi-discipline alternative:** Godot remains an optional candidate, not the default. iOS export requires macOS and Xcode; this does not provide an iPhone-native editor workflow.
@@ -40,7 +41,8 @@ A candidate cannot pass because it runs on a desktop browser or because a reposi
 | 2D primitives | Canvas 2D / SVG | UI-like animation, diagrams, typography, simple compositing and fallbacks | Browser APIs; no engine package license | Not a replacement for a full puppet/character authoring tool. Use as a low-dependency fallback. |
 | 2D/2.5D native engine | **Godot** | 2D animation, scene composition, camera and 3D/2D hybrid scenes | MIT | Can export iOS/Android apps, but exporting to iOS requires a Mac with Xcode. Web export is constrained to WebGL 2 Compatibility; not an assumed iPhone authoring solution. **Keep as optional candidate only.** |
 | 2.5D | PixiJS layers, Three.js planes, Godot scene layers | Parallax, depth cards, cutout characters, shadows, camera moves and layered effects | Inherits each selected renderer's license | 2.5D is a composition technique, not a standalone engine. Requires explicit depth, occlusion, camera bounds and transparency tests. |
-| Browser 3D | **Three.js** | Custom scene graph, cameras, materials, GLB playback, procedural animation and visual effects | MIT in upstream project | WebGLRenderer uses WebGL 2. WebGPURenderer supports a WebGL 2 fallback but remains in active/experimental transition; not every material/post-process path is interchangeable. **Shortlist.** |
+| Browser 3D | **PlayCanvas** | Full web 3D runtime, glTF 2.0, PBR, cameras, animation, particles, physics and compressed asset loading | MIT in upstream Engine | WebGL 2 is the compatibility baseline; WebGPU is optional. Official Skills cover GLB inspection, animation, lighting, draw-call reduction and pixel verification. Independent benchmarks show strong CPU/render submission results, but no iPhone 11 Pro Max proof exists. **New shortlist candidate.** |
+| Browser 3D | **Three.js** | Custom scene graph, cameras, materials, GLB playback, procedural animation and visual effects | MIT in upstream project | WebGLRenderer uses WebGL 2 and remains the recommended choice for pure WebGL 2; WebGPURenderer is still described as experimental and has non-interchangeable material/post-processing paths. **Shortlist.** |
 | Browser 3D | **Babylon.js** | Full-featured 3D runtime, glTF, cameras, materials, animation and WebGL/WebGPU | Apache-2.0 in upstream repository | Maintains WebGL and WebGPU side by side. Larger framework surface than a minimal renderer; test bundle size, memory and mobile parity. **Shortlist alongside Three.js.** |
 | 3D authoring / DCC | **Blender** | Modeling, sculpting, retopology, UV, PBR, rigging, animation, scene layout and offline production | GPL project | Excellent source-authoring role; desktop-class DCC and render workloads are not assumed to run on iPhone. Export reusable GLB assets and validate in a separate runtime. **Specialist tool, not mobile core.** |
 | Procedural motion | **Motion Canvas** | Code-driven 2D motion graphics, diagrams, explanatory sequences, timing and frame rendering | License must be checked at pinned upstream revision before adoption | Official renderer exports image sequences; FFmpeg video exporter is described as relatively new and adds FFmpeg/dependency setup. iPhone authoring/export not proven. **Prototype candidate.** |
@@ -55,7 +57,16 @@ A candidate cannot pass because it runs on a desktop browser or because a reposi
 | Browser encoding | **WebCodecs** | Low-level audio/video encode/decode when browser and codec support exist | Web platform API | Safari on iOS 16.4–18.7 is listed as partial; iOS 18.4.1 is therefore not a safe baseline. Must feature-detect codec support and have a non-WebCodecs route. |
 | AI generation | Local model runtimes; optional remote providers | Optional image/video/audio generation | Every model, weights file, dataset, runtime and service has separate terms/costs | No verified offline, high-quality text/image-to-video runtime for iPhone is established here. Hosted GPU/API paths violate the default no-paid-service requirement and stay disabled. |
 
-## 4. Mobile runtime assessment
+## 4. Independent benchmark evidence (not device acceptance)
+
+Two independent benchmark projects now provide useful evidence for candidate prioritization:
+
+- [endel/webgpu-webgl-benchmarks](https://github.com/endel/webgpu-webgl-benchmarks): three.js r187, PlayCanvas 2.24.1, Babylon.js 9.36.0, Babylon Lite 1.39.3 and PixiJS 3D 0.1.0 were compared on an Apple M1 Pro using Chrome 155 and Safari 26, with roughly 3,400 runs and three timing repeats per cell. PlayCanvas performed strongly in first-frame and lit/shadowed scene tests; the benchmark itself warns that results come from one machine. The report's own conclusion distinguishes PlayCanvas, Three.js, Babylon.js and the limited PixiJS 3D 0.1 feature set. [Method and results](https://github.com/endel/webgpu-webgl-benchmarks/blob/main/README.md#results).
+- [mvaligursky/web-engines-compare](https://github.com/mvaligursky/web-engines-compare): PlayCanvas 2.23.0, Three.js r186 and Babylon.js 9.29 were compared on M4 Max, Windows RTX 2070 and Android Pixel 8 Pro using Chrome 154. In the published CPU draw-call test, PlayCanvas has the lowest per-draw CPU time in the listed WebGL2/WebGPU columns. This is a CPU submission test, not a full cinematic or GPU/thermal benchmark. [Method and results](https://github.com/mvaligursky/web-engines-compare#results).
+
+These results justify adding PlayCanvas to the shortlist, not declaring it the winner. Neither project tests the user's iPhone 11 Pro Max / iOS 18.4.1 target, JEDL's complete StoryScript, the 22-style catalog, lipsync, or final MP4 export.
+
+## 5. Mobile runtime assessment
 
 The user's known test target is **iPhone 11 Pro Max, iOS 18.4.1**. This is a target for validation, not proof that the app has already been tested there.
 
@@ -77,12 +88,12 @@ The user's known test target is **iPhone 11 Pro Max, iOS 18.4.1**. This is a tar
 
 The application must never infer that a phone capable of preview can also render a complete 1080p/4K project. Quality tiers, cancellation, proxy workflows and safe failure are mandatory.
 
-## 5. Recommended adapter portfolio (not engine selection)
+## 6. Recommended adapter portfolio (not engine selection)
 
 | Adapter boundary | Candidate(s) for first proof | Acceptance fixture |
 |---|---|---|
 | 2D / 2.5D | PixiJS; Canvas/SVG fallback | Cutout character, multiple depth layers, parallax, masks, alpha and camera move |
-| 3D preview | Three.js vs Babylon.js | Same authored GLB, two characters, environment, camera cut, materials, animation and facial morph |
+| 3D preview | PlayCanvas vs Three.js vs Babylon.js | Same authored GLB, two characters, environment, camera cut, materials, animation and facial morph |
 | DCC import | Blender → GLB | Verify skeleton, clips, morph targets, textures, units, orientation and license manifest in both preview engines |
 | Procedural graphics | Motion Canvas | Timed typography/diagram, deterministic frame seek, image sequence and audio offset; verify FFmpeg exporter separately |
 | Mocap | MediaPipe Tasks + normalized retarget contract | Consented capture with timestamps, occlusion flags, calibrated skeleton and reviewable retarget result |
@@ -133,3 +144,11 @@ Official or primary sources reviewed on 2026-11-30:
 - [WebCodecs browser support](https://caniuse.com/webcodecs), [WebGPU browser support](https://caniuse.com/webgpu) and [Web Audio browser support](https://caniuse.com/audio-api).
 
 **Evidence limitation:** this is a documentation and licensing review, not a benchmark. License claims must be rechecked against pinned revisions before dependencies are added; physical-device spikes are still required.
+
+
+## 8. Engine-specific Skills imported
+
+- [PixiJS v8 reference Skill](../../skills/imported/pixijs/SKILL.md): official PixiJS agent Skill, curated for 2D/2.5D only; upstream commit and MIT license are pinned in its source manifest.
+- [PlayCanvas Engine reference Skill](../../skills/imported/playcanvas-engine/SKILL.md): selected official Engine Skills curated for direct Engine integration, GLB inspection, animation, lighting, performance and pixel QA; upstream commit and MIT license are pinned.
+- Existing core Skills remain authoritative for engine-neutral video engineering, rigging, audio, cinematography, asset rights and delivery QA.
+- No Babylon-specific third-party Skill was installed: the discovered Babylon Toolkit package is not the Babylon.js Engine Skill and brings Unity/Blender assumptions. Babylon remains supported by its official documentation and the existing core Skills until a suitable first-party Skill is verified.

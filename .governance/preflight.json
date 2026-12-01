@@ -1,85 +1,97 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-4-stylepackage-cameratrack-contracts",
-  "task": "Define engine-neutral StylePackage 0.1.0 and CameraTrack 0.1.0 contracts with examples, semantic validators, positive/negative tests and timeline synchronization; preserve 22 visual style families as the catalog target; do not select or integrate a renderer, model, paid service or runtime dependency.",
+  "task_id": "hito-4-vetted-engine-skills-and-candidates",
+  "task": "Audit proven engine candidates and vendor only relevant official engine-specific Skills for PixiJS 2D and PlayCanvas 3D as pinned reference material; update the technology matrix with independent benchmark evidence and explicit limits; do not add runtime dependencies or select/integrate an engine.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
-    "contracts/style-package/0.1.0/schema.json",
-    "contracts/style-package/0.1.0/example-style-package.json",
-    "contracts/style-package/0.1.0/catalog-plan.json",
-    "contracts/camera-track/0.1.0/schema.json",
-    "contracts/camera-track/0.1.0/example-camera-track.json",
-    "scripts/validate_style_package.py",
-    "scripts/validate_camera_track.py",
-    "tests/test_style_package.py",
-    "tests/test_camera_track.py",
-    ".github/workflows/project-core.yml",
-    "docs/architecture/HITO4_STYLE_CAMERA_CONTRACTS.md",
-    "README.md",
+    "skills/imported/pixijs/SKILL.md",
+    "skills/imported/pixijs/README.md",
+    "skills/imported/pixijs/LICENSE",
+    "skills/imported/playcanvas-engine/SKILL.md",
+    "skills/imported/playcanvas-engine/README.md",
+    "skills/imported/playcanvas-engine/LICENSE",
+    "skill-registry.json",
     ".governance/preflight.json",
     ".governance/skill-audit.json",
-    "contracts/storyscript/0.1.0/example-project.json"
+    "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+    "README.md",
+    "skills/imported/pixijs/SOURCE-MANIFEST.json",
+    "skills/imported/playcanvas-engine/SOURCE-MANIFEST.json",
+    "scripts/verify_imported_skills.py",
+    ".github/workflows/skill-audit.yml",
+    "docs/architecture/ENGINE_CANDIDATE_AUDIT.md"
   ],
   "risk_level": "medium",
   "tests_required": [
-    "Run task-specific Skill gate prepare and validate in GitHub Actions.",
-    "Validate JSON Schema Draft 2020-12 and semantic constraints for both contracts.",
-    "Run positive and negative tests for missing fields, invalid enums, units, ranges, references, overlaps and timing boundaries.",
-    "Verify deterministic absolute-time camera evaluation semantics and shared timeline clock with StoryScript.",
-    "Run existing StoryScript and Visual Bible validators, Python tests, npm check and npm test.",
-    "Confirm no renderer, model, paid API, MCP service or runtime dependency is introduced."
+    "Run task-specific Skill gate prepare/validate in GitHub Actions.",
+    "Verify every imported Skill path and SHA-256 against the registry and pinned upstream source commits.",
+    "Verify MIT license notices and provenance for both upstream Skill repositories.",
+    "Run third-party Skill audit and confirm imported files contain no executable scripts, hooks, MCP servers or automatic dependency installation.",
+    "Validate JSON manifests, Python syntax and existing project checks.",
+    "Confirm no runtime engine, npm package, renderer, model, paid API or external service is added.",
+    "Confirm technology matrix distinguishes independent benchmark evidence from target-device validation.",
+    "Run scripts/verify_imported_skills.py to check curated Skill SHA-256, source-manifest SHA-256, upstream MIT notice and pinned commit."
   ],
   "consulted_skills": [
     {
-      "id": "json-contracts",
-      "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Publish versioned JSON contracts with explicit required/optional fields, enums, units, defaults and timing; reject ambiguous units and invalid references; include boundary and negative fixtures.",
+      "id": "video-engineering",
+      "path": "skills/core/video-engineering/SKILL.md",
+      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
+      "applied_guidance": "Keep the media pipeline engine-independent; separate preview, render, encode, mux and independent file validation; pin versions and measure mobile memory/thermal budgets.",
       "applies_to": [
-        "contracts/style-package/0.1.0/schema.json",
-        "contracts/camera-track/0.1.0/schema.json",
-        "scripts/validate_style_package.py",
-        "scripts/validate_camera_track.py",
-        "tests/"
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
       ],
-      "evidence_summary": "Complete approved core Skill read; applied as the contract and validation design baseline."
+      "evidence_summary": "Complete local Skill read; used to separate renderer candidates from encoding and final delivery."
     },
     {
-      "id": "procedural-animation",
-      "path": "skills/core/procedural-animation/SKILL.md",
-      "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
-      "applied_guidance": "Separate motion intent, timeline and renderer; evaluate camera state deterministically from absolute time; define units and validate easing, acceleration and motion readability.",
+      "id": "security-supply-chain",
+      "path": "skills/core/security-supply-chain/SKILL.md",
+      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+      "applied_guidance": "Pin exact upstream commits, verify root licenses and hashes, review all imported instructions, and treat Skills as untrusted reference-only material.",
       "applies_to": [
-        "contracts/camera-track/0.1.0/",
-        "scripts/validate_camera_track.py",
-        "tests/test_camera_track.py"
+        "skills/imported/pixijs/",
+        "skills/imported/playcanvas-engine/",
+        "skill-registry.json",
+        ".governance/skill-audit.json"
       ],
-      "evidence_summary": "Complete approved core Skill read; applied to renderer-independent camera interpolation and repeatable timing semantics."
+      "evidence_summary": "Complete local Skill read; governed source pinning, license retention and import scope."
     },
     {
-      "id": "cinematography-editing",
-      "path": "skills/core/cinematography-editing/SKILL.md",
-      "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
-      "applied_guidance": "Represent purposeful shot coverage, lens intent, framing, motivated camera motion, easing, focus, transitions and spatial continuity as explicit data.",
+      "id": "2d-animation",
+      "path": "skills/core/2d-animation/SKILL.md",
+      "sha256": "ae1f051f53e3ea397a47b18c46110cd2eb3fb80e897cf4dfe2b785ee70c52adc",
+      "applied_guidance": "Select sprite/cutout/puppet and 2.5D workflows by art needs; preserve depth, occlusion, parallax and frame timing; validate visual continuity.",
       "applies_to": [
-        "contracts/camera-track/0.1.0/",
-        "docs/architecture/HITO4_STYLE_CAMERA_CONTRACTS.md",
-        "tests/test_camera_track.py"
+        "skills/imported/pixijs/SKILL.md",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
       ],
-      "evidence_summary": "Complete approved core Skill read; applied to shot and camera vocabulary and continuity constraints."
+      "evidence_summary": "Complete local Skill read; informed PixiJS's limited role as a 2D/2.5D renderer, not a general 3D character engine."
+    },
+    {
+      "id": "character-rigging-animation",
+      "path": "skills/core/character-rigging-animation/SKILL.md",
+      "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+      "applied_guidance": "Require real rig, skin, clips, morph targets and validated glTF paths; never infer animated character quality from primitive demos or a model filename.",
+      "applies_to": [
+        "skills/imported/playcanvas-engine/SKILL.md",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
+      ],
+      "evidence_summary": "Complete local Skill read; governs PlayCanvas character suitability and GLB acceptance."
     },
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
       "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Define acceptance checks and review requirements before rendering; do not mark a style/camera profile production-supported without representative output and independent QA.",
+      "applied_guidance": "Define measurable render acceptance, capture representative frames, inspect temporal defects and independently decode final exports; CI alone is not visual proof.",
       "applies_to": [
-        "contracts/style-package/0.1.0/",
-        "contracts/camera-track/0.1.0/",
-        "docs/architecture/HITO4_STYLE_CAMERA_CONTRACTS.md"
+        "skills/imported/pixijs/SKILL.md",
+        "skills/imported/playcanvas-engine/SKILL.md",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
       ],
-      "evidence_summary": "Complete approved core Skill read; applied to distinguish schema-valid profiles from renderer-verified production support."
+      "evidence_summary": "Complete local Skill read; used to define evidence gates and avoid claims of device support without real captures."
     }
   ]
 }

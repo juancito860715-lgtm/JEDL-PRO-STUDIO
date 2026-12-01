@@ -505,6 +505,24 @@
       "status": "catalog-only",
       "license_review": "No recognized root license file verified; do not vendor until license is supplied",
       "note": "Requires high-end GPU and proprietary or separately licensed models/plugins; not compatible with an assumed phone-only/offline pipeline."
+    },
+    {
+      "id": "pixijs-official-skills",
+      "repository": "pixijs/pixijs-skills",
+      "branch": "main",
+      "role": "Official PixiJS v8 2D rendering Skill; curated and pinned for JEDL 2D/2.5D adapter evaluation.",
+      "status": "partially-imported",
+      "license_review": "Root MIT license verified; selected Skills and source references pinned by commit and SHA-256. Curated references only; no executable code or runtime dependencies imported.",
+      "pinned_commit": "93784384269b1d8677fb2ae166c81d750cba4281"
+    },
+    {
+      "id": "playcanvas-official-skills",
+      "repository": "playcanvas/skills",
+      "branch": "main",
+      "role": "Official PlayCanvas Engine Skills; curated and pinned for JEDL 3D adapter evaluation.",
+      "status": "partially-imported",
+      "license_review": "Root MIT license verified; selected Skills and source references pinned by commit and SHA-256. Curated references only; no executable code or runtime dependencies imported.",
+      "pinned_commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560"
     }
   ],
   "audiovisual_coverage": [
@@ -737,6 +755,56 @@
         "continuity"
       ],
       "sha256": "c56324e74abf065bfb051bb48ae44d72014a7bc50564747c8a06a9865fcec3b9"
+    },
+    {
+      "id": "pixijs-engine-reference",
+      "path": "skills/imported/pixijs/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "pixijs/pixijs-skills@93784384269b1d8677fb2ae166c81d750cba4281",
+      "source_repository": "pixijs/pixijs-skills",
+      "source_commit": "93784384269b1d8677fb2ae166c81d750cba4281",
+      "license": "MIT",
+      "license_path": "skills/imported/pixijs/LICENSE",
+      "license_sha256": "961b0367f62e572fecc10d7738f40c3422f42a34d834dc60fffd0d2c99b7ac63",
+      "upstream_license_sha256": "961b0367f62e572fecc10d7738f40c3422f42a34d834dc60fffd0d2c99b7ac63",
+      "source_manifest_path": "skills/imported/pixijs/SOURCE-MANIFEST.json",
+      "source_manifest_sha256": "8be009c921fcdf843e6b7369248f07d82b412d15a62a65f2dccf1af495740f1a",
+      "sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
+      "domains": [
+        "pixijs",
+        "2d-rendering",
+        "2.5d",
+        "sprites",
+        "animation",
+        "webgl",
+        "performance"
+      ]
+    },
+    {
+      "id": "playcanvas-engine-reference",
+      "path": "skills/imported/playcanvas-engine/SKILL.md",
+      "version": "1.0.0",
+      "status": "approved",
+      "source": "playcanvas/skills@252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "source_repository": "playcanvas/skills",
+      "source_commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "license": "MIT",
+      "license_path": "skills/imported/playcanvas-engine/LICENSE",
+      "license_sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
+      "upstream_license_sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
+      "source_manifest_path": "skills/imported/playcanvas-engine/SOURCE-MANIFEST.json",
+      "source_manifest_sha256": "bef93874231f21a92d6983cb0b4b690bc63289256704b0f465bfa58f3eeb2f9d",
+      "sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
+      "domains": [
+        "playcanvas",
+        "3d-rendering",
+        "gltf",
+        "character-animation",
+        "pbr",
+        "optimization",
+        "visual-qa"
+      ]
     }
   ]
 }
