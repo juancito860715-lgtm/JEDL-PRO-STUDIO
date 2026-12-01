@@ -19,7 +19,8 @@
     "docs/architecture/HITO4_STYLE_CAMERA_CONTRACTS.md",
     "README.md",
     ".governance/preflight.json",
-    ".governance/skill-audit.json"
+    ".governance/skill-audit.json",
+    "contracts/storyscript/0.1.0/example-project.json"
   ],
   "risk_level": "medium",
   "tests_required": [
