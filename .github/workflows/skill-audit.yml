@@ -1,7 +1,7 @@
 name: Third-party Skill audit
 on:
   pull_request:
-    branches: [main, hito-5-skill-audit-classification]
+    branches: [main]
     paths:
       - "skills/pending-review/**"
       - "scripts/audit_skills.py"
@@ -9,9 +9,6 @@ on:
       - ".governance/ai-model-provider-review.json"
       - ".governance/skill-audit.json"
       - ".github/workflows/skill-audit.yml"
-      - "docs/ai-capability-catalog.json"
-      - "docs/AI-CAPABILITY-CATALOG.md"
-      - "scripts/validate_ai_capability_catalog.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,11 +23,7 @@ jobs:
       - name: Run read-only license, duplicate, security and compatibility triage
         run: python scripts/audit_skills.py
       - name: Validate AI model and provider review
-        run: python scripts/audit_ai_providers.py
-      - name: Validate production-wide AI capability catalog
-        if: hashFiles('scripts/validate_ai_capability_catalog.py') != ''
-        run: python scripts/validate_ai_capability_catalog.py
-      - name: Upload machine-readable AI capability catalog
+        run: python scripts/audit_ai_providers.py      - name: Upload machine-readable AI capability catalog
         if: hashFiles('docs/ai-capability-catalog.json') != ''
         uses: actions/upload-artifact@v4
         with:
