@@ -1,6 +1,8 @@
 name: Character GLB export and PlayCanvas validation
 
 on:
+  push:
+    branches: [charactercreator-cc0-glb-export]
   pull_request:
     branches: [main]
     paths:
