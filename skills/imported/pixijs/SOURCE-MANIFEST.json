@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "pixijs/pixijs-skills",
+  "commit": "93784384269b1d8677fb2ae166c81d750cba4281",
+  "license": "MIT",
+  "license_file": {
+    "path": "LICENSE",
+    "sha256": "9e8d9a09ae11df0d74aeec41c87c3c36568dcf971ee931c0e6f6a1ff04f0612a"
+  },
+  "curated_skill_source": {
+    "path": "skills/pixijs/SKILL.md",
+    "sha256": "321e4f77ae0fc7c4cbb332f95b9d730066d40f36bc64de8f3d2f626f5972d495"
+  },
+  "reviewed_references": [
+    {
+      "path": "skills/pixijs/references/performance.md",
+      "sha256": "16e2679243a2329273bb45f272648ce63eb583b23b562a52bf450500be367aa3"
+    },
+    {
+      "path": "skills/pixijs/references/core-concepts/renderers.md",
+      "sha256": "05b9a8919043bffd34b935caf8c0d49d588db765cb0e9ca2e047c93b68cc772a"
+    },
+    {
+      "path": "skills/pixijs/references/assets/spritesheet.md",
+      "sha256": "679ee09b53ddada1807c281ebe57598650c9f35f7e1e98a5951b908dae0f3ffe"
+    },
+    {
+      "path": "skills/pixijs/references/scene-sprite/animated-sprite.md",
+      "sha256": "c156e64f4d2e62b5cd8867517efdf9659432dce1c7edb8dbbdcd20effa35dd48"
+    },
+    {
+      "path": "skills/pixijs/references/application.md",
+      "sha256": "a1cfa7d122112c2496c5f2aafb5c7e4c1510a3eea93f74c76596d26fefb5ff6b"
+    },
+    {
+      "path": "skills/pixijs/references/assets.md",
+      "sha256": "3a101818cfe2db5f9ef0304a523698854934a73020f4f80472f98251e95558c4"
+    },
+    {
+      "path": "skills/pixijs/references/scene-sprite.md",
+      "sha256": "c303491620cad0f97861f36e6bc251503da08bbeb4aebc456d503fafe72bde01"
+    }
+  ],
+  "import_policy": "Curated paraphrase only; no upstream scripts, hooks, MCP servers, package dependencies, or PixiJS 3D skill imported. Upstream commit and MIT notice retained."
+}
