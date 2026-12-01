@@ -51,7 +51,11 @@ export function createFfmpegAdapter({ runProcess }) {
     const audio = streams.find((stream) => stream.codec_type === "audio");
     if (!video) throw new Error("Output has no video stream.");
     if (video.width !== profile.width || video.height !== profile.height) throw new Error("Output dimensions do not match the selected profile.");
+    if (video.codec_name && video.codec_name !== "h264") throw new Error("Output video codec is not H.264.");
+    const expectedRate = `${profile.frameRate.numerator}/${profile.frameRate.denominator}`;
+    if (video.r_frame_rate && video.r_frame_rate !== expectedRate) throw new Error("Output frame rate does not match the selected profile.");
     if (requireAudio && !audio) throw new Error("Output is missing its required audio stream.");
+    if (audio?.codec_name && audio.codec_name !== "aac") throw new Error("Output audio codec is not AAC.");
     if (expectedDurationUs !== undefined) {
       const duration = Number(metadata.format?.duration);
       const expected = expectedDurationUs / 1_000_000;
