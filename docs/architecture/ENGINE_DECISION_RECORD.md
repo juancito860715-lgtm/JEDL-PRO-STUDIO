@@ -27,6 +27,13 @@ Indicative configure policy (not a build command or proof of an actual build):
 - Preserve license texts and notices, provide corresponding source and build configuration where required, and record source tag/commit, configure flags, compiler, linked libraries, binary checksums and provenance.
 - A BSD license on a codec library does not by itself settle patent, distribution or platform-store obligations. Obtain a release-specific legal review before shipping binaries.
 
+Official references reviewed:
+- FFmpeg legal/compliance guidance: https://www.ffmpeg.org/legal.html
+- FFmpeg license and external-library compatibility (including the GPL status of libx264): https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md
+- FFmpeg codec registry declarations for the H.264 MediaCodec and VideoToolbox encoder implementations: https://github.com/FFmpeg/FFmpeg/blob/master/libavcodec/allcodecs.c
+
+The precise encoder availability and build flags must still be checked against the pinned FFmpeg source revision actually selected for a release.
+
 This is a target profile only. No FFmpeg build, codec pack, native library or WASM artifact is included or claimed as tested.
 
 ## Host integration boundary
