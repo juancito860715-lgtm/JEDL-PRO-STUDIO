@@ -18,6 +18,10 @@ Three.js is one candidate, not the exclusive engine. Polytale remains excluded. 
 - [Hito 4 prototype plan](docs/architecture/HITO4_PROTOTYPE_PLAN.md)
 - [Visual Bible schema](contracts/visual-consistency/0.1.0/schema.json)
 - [Visual Bible example](contracts/visual-consistency/0.1.0/example-project.json)
+- [StylePackage 0.1.0 schema](contracts/style-package/0.1.0/schema.json)
+- [Style family catalog plan](contracts/style-package/0.1.0/catalog-plan.json)
+- [CameraTrack 0.1.0 schema](contracts/camera-track/0.1.0/schema.json)
+- [Style and camera contract design](docs/architecture/HITO4_STYLE_CAMERA_CONTRACTS.md)
 - [StoryScript schema](contracts/storyscript/0.1.0/schema.json)
 
 ## Governance
@@ -27,6 +31,6 @@ Three.js is one candidate, not the exclusive engine. Polytale remains excluded. 
 - Hito 1: architecture and StoryScript contract merged.
 - Hito 2: project core, parser, semantic validator, deterministic timeline, scene graph and asset registry merged.
 - Hito 3: audiovisual technology inventory and adapter contract merged.
-- Hito 4: Visual Bible contract, persistent reference-image anchors, code/reference/hybrid modes and semantic tests in progress. No renderer, generative model, paid provider or exporter is selected or integrated.
+- Hito 4: Visual Bible, StylePackage 0.1.0 and CameraTrack 0.1.0 contracts with semantic cross-validation are under review. The 22-family style catalog remains the target (7 initial references defined; 15 still to curate). No renderer, generative model, paid provider or exporter is selected or integrated.
 
 CI validates schemas, semantic references, continuity inheritance, approved overrides, syntax and tests. CI does not prove device rendering or generative identity consistency.
