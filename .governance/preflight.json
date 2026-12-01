@@ -155,6 +155,18 @@
         "docs/architecture/IMPLEMENTATION_ROADMAP.md"
       ],
       "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "mediapipe-motion-capture",
+      "path": "skills/core/mediapipe-motion-capture/SKILL.md",
+      "sha256": "2303b1bc49c7dbc154d7d13dc9d90ba8e1cc57df46e1a86a4905c09b83c19720",
+      "applied_guidance": "Treat landmark extraction as capture input, not finished animation; define timestamps, camera orientation, calibration, confidence, occlusion handling, retargeting, consent and mobile thermal/latency budgets.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
     }
   ]
 }
