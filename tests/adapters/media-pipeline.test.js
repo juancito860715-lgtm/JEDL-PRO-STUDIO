@@ -6,7 +6,7 @@ const profile = {
   width: 1280, height: 720, container: "mp4", videoCodec: "h264", audioCodec: "aac",
   licenseProfile: "lgpl-no-gpl", platform: "ios", frameRate: { numerator: 30, denominator: 1 }
 };
-const frameList = (count = 300, timestampAt = (index) => index / 30) =>
+const frameList = (count = 900, timestampAt = (index) => index / 30) =>
   Array.from({ length: count }, (_, index) => ({
     media_type: "video",
     best_effort_timestamp_time: timestampAt(index).toFixed(6)
@@ -14,11 +14,11 @@ const frameList = (count = 300, timestampAt = (index) => index / 30) =>
 const metadata = ({ video = {}, audio = { codec_type: "audio", codec_name: "aac" }, frames = frameList() } = {}) => ({
   streams: [
     { codec_type: "video", codec_name: "h264", width: 1280, height: 720,
-      r_frame_rate: "30/1", avg_frame_rate: "30/1", nb_read_frames: "300", ...video },
+      r_frame_rate: "30/1", avg_frame_rate: "30/1", nb_read_frames: "900", ...video },
     ...(audio ? [audio] : [])
   ],
   frames,
-  format: { duration: "10.0" }
+  format: { duration: "30.0" }
 });
 const adapterFor = (meta, ffmpegResult = { exitCode: 0, stdout: "", stderr: "" }) =>
   createFfmpegAdapter({ runTool: async (tool) => tool === "ffprobe"
@@ -56,10 +56,10 @@ test("media adapter transcodes, probes CFR frame count and performs a strict dec
   }});
   const result = await adapter.transcode({
     inputUri: "/tmp/in.mov", outputUri: "/tmp/out.mp4", profile,
-    expectedDurationUs: 10_000_000, requireAudio: true
+    expectedDurationUs: 30_000_000, requireAudio: true
   });
   assert.equal(result.report.valid, true);
-  assert.equal(result.report.frameCount, 300);
+  assert.equal(result.report.frameCount, 900);
   assert.equal(result.report.decodeScan, "passed");
   assert.deepEqual(invocations.map((item) => item.tool), ["ffmpeg", "ffprobe", "ffmpeg"]);
   assert.ok(invocations[2].args.includes("-xerror"));
@@ -89,20 +89,20 @@ test("validation rejects missing or incorrect codec and frame-rate metadata", as
   }
 });
 
-test("validation rejects a frame count different from the expected 300 frames", async (t) => {
+test("validation rejects a frame count different from the expected 900 frames", async (t) => {
   await t.test("ffprobe decoded-frame count is short", async () => {
-    const meta = metadata({ video: { nb_read_frames: "299" } });
+    const meta = metadata({ video: { nb_read_frames: "899" } });
     await assert.rejects(adapterFor(meta).validate("/tmp/out.mp4", profile), /frame count is missing or does not match/);
   });
   await t.test("per-frame list is short", async () => {
-    const meta = metadata({ frames: frameList(299) });
+    const meta = metadata({ frames: frameList(899) });
     await assert.rejects(adapterFor(meta).validate("/tmp/out.mp4", profile), /timestamp list is missing/);
   });
 });
 
 test("validation rejects variable or invalid frame timestamps", async (t) => {
   await t.test("variable frame cadence", async () => {
-    const meta = metadata({ frames: frameList(300, (index) => index === 150 ? index / 30 + 0.01 : index / 30) });
+    const meta = metadata({ frames: frameList(900, (index) => index === 450 ? index / 30 + 0.01 : index / 30) });
     await assert.rejects(adapterFor(meta).validate("/tmp/out.mp4", profile), /cadence is not constant/);
   });
   await t.test("missing frame timestamp", async () => {

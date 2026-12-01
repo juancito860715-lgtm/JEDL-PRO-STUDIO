@@ -28,7 +28,7 @@
     {
       "id": "security-supply-chain",
       "path": "skills/core/security-supply-chain/SKILL.md",
-      "sha256": "f60df1ec35ac561067e67e863ef97d7a97ea055c",
+      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
       "applied_guidance": "Conservar el perfil de dependencias mínimo, revisar los límites de seguridad del proceso multimedia y no introducir binarios ni componentes sin verificar.",
       "applies_to": [
         "src/adapters/media/ffmpeg.js",
@@ -40,7 +40,7 @@
     {
       "id": "video-engineering",
       "path": "skills/core/video-engineering/SKILL.md",
-      "sha256": "26eb19cc3fd05506f999c235a6c0c853e7848426",
+      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
       "applied_guidance": "Usar timebase racional, comprobar tasa media, recuento de cuadros y timestamps reales, y exigir un escaneo de decodificación completo con errores tratados como fallo.",
       "applies_to": [
         "src/adapters/media/ffmpeg.js",
@@ -52,7 +52,7 @@
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
-      "sha256": "a158c20397fbd5a2bcbaf0372fccd39a2fa0f391",
+      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
       "applied_guidance": "No declarar integridad de entrega sin comprobar metadatos, número de cuadros, timestamps, decodificación y evidencia reproducible.",
       "applies_to": [
         "src/adapters/media/ffmpeg.js",
