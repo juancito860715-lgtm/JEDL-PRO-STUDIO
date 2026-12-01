@@ -759,7 +759,7 @@
           "skill_path": "skills/imported/pixijs/SKILL.md",
           "skill_sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
           "source_manifest": "skills/imported/pixijs/SOURCE-MANIFEST.json",
-          "source_manifest_sha256": "80d0184089d2688a5e067aa86197e558c52d30b8a430f7377e09effd3b046759",
+          "source_manifest_sha256": "8be009c921fcdf843e6b7369248f07d82b412d15a62a65f2dccf1af495740f1a",
           "license_path": "skills/imported/pixijs/LICENSE",
           "license_sha256": "961b0367f62e572fecc10d7738f40c3422f42a34d834dc60fffd0d2c99b7ac63",
           "upstream_license_sha256": "961b0367f62e572fecc10d7738f40c3422f42a34d834dc60fffd0d2c99b7ac63"
@@ -772,7 +772,7 @@
           "skill_path": "skills/imported/playcanvas-engine/SKILL.md",
           "skill_sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
           "source_manifest": "skills/imported/playcanvas-engine/SOURCE-MANIFEST.json",
-          "source_manifest_sha256": "7cc24645d53df7d66872839033ca88921fcde21a0b0c80223cc66b832d927017",
+          "source_manifest_sha256": "bef93874231f21a92d6983cb0b4b690bc63289256704b0f465bfa58f3eeb2f9d",
           "license_path": "skills/imported/playcanvas-engine/LICENSE",
           "license_sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
           "upstream_license_sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34"
