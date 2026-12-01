@@ -86,6 +86,46 @@
       "rights": {
         "status": "unverified"
       }
+    },
+    {
+      "id": "reference-ochun-front",
+      "kind": "image",
+      "uri": "asset://references/ochun-front.png",
+      "source": "user-reference-placeholder",
+      "rights": {
+        "status": "unverified",
+        "notes": "Replace with user-provided reference and record provenance/hash before production."
+      }
+    },
+    {
+      "id": "reference-shango-front",
+      "kind": "image",
+      "uri": "asset://references/shango-front.png",
+      "source": "user-reference-placeholder",
+      "rights": {
+        "status": "unverified",
+        "notes": "Replace with user-provided reference and record provenance/hash before production."
+      }
+    },
+    {
+      "id": "reference-river-style",
+      "kind": "image",
+      "uri": "asset://references/river-style.png",
+      "source": "user-reference-placeholder",
+      "rights": {
+        "status": "unverified",
+        "notes": "Replace with user-provided reference and record provenance/hash before production."
+      }
+    },
+    {
+      "id": "reference-fire-style",
+      "kind": "image",
+      "uri": "asset://references/fire-style.png",
+      "source": "user-reference-placeholder",
+      "rights": {
+        "status": "unverified",
+        "notes": "Replace with user-provided reference and record provenance/hash before production."
+      }
     }
   ],
   "characters": [
