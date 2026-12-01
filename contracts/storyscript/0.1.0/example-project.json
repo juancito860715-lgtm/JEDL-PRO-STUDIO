@@ -269,6 +269,16 @@
           "text": "El río recuerda lo que el fuego promete.",
           "language": "es",
           "speakerId": "ochun"
+        },
+        {
+          "id": "shot-dialogue",
+          "atUs": 4000000,
+          "durationUs": 4000000,
+          "type": "camera.shot",
+          "cameraId": "cam-main",
+          "shotSize": "medium",
+          "movement": "tracking",
+          "lensMm": 50
         }
       ]
     },
