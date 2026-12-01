@@ -3,8 +3,8 @@
   "completed_tasks": [
     {
       "task_id": "hito-5-skill-audit-classification",
-      "status": "ci-passed-draft-pr-open",
-      "summary": "Implemented and CI-validated a read-only audit of the full pending-review manifest. 116 Skills were scanned and one source was blocked for missing root license. The report classifies production utility, checks all copied-file hashes and root-license hashes, detects exact and normalized duplicates plus same-name overlaps, and flags security and compatibility signals. No third-party Skill is approved or executed.",
+      "status": "ci-passed-awaiting-review",
+      "summary": "Read-only audit of the full pending-review manifest plus a separate documented review of 22 AI/model/provider-related Skills. The AI review distinguishes discovery, prompting, local inference, hosted inference, training, serving and orchestration; classifies paid/cloud/token/data risks; and records admission decisions. No third-party Skill is approved, installed, executed or promoted.",
       "results": {
         "manifest_entries": 117,
         "audited_skills": 116,
@@ -37,7 +37,9 @@
         "scripts/audit_skills.py",
         ".github/workflows/skill-audit.yml",
         ".governance/preflight.json",
-        ".governance/skill-audit.json"
+        ".governance/skill-audit.json",
+        ".governance/ai-model-provider-review.json",
+        "scripts/audit_ai_providers.py"
       ],
       "ci": {
         "skill_governance_run_id": 46548975569,
@@ -53,7 +55,29 @@
         "Compatibility is inferred from declared tool/runtime requirements and still needs environment-specific testing.",
         "The five same-name overlap groups are not byte-identical duplicates; compare scope and quality before selecting a single canonical operational entry.",
         "All third-party Skills remain pending human approval."
-      ]
+      ],
+      "ai_review": {
+        "file": ".governance/ai-model-provider-review.json",
+        "reviewed_skills": 22,
+        "admission": {
+          "keep_as_reference": 9,
+          "conditional_external_only": 8,
+          "excluded_from_default_mobile_free_pipeline": 5
+        },
+        "critical_findings": [
+          "Beatra AI Image Generation Studio is marked critical-risk and is paid-only, uses an OAuth token with wallet:spend scope, and forwards prompts/reference media to Beatra and upstream providers.",
+          "AssemblyAI is a hosted, metered transcription provider; it requires API credentials and uploads audio.",
+          "Hugging Face model training, Spaces and ZeroGPU are cloud workflows with quotas or paid GPU/hosting paths; SageMaker endpoints are AWS-billed.",
+          "The video generation skills describe hosted paid venues; the local MiniMax H3 route documented in the Skill requires a 24 GB Ampere GPU and is not phone-native.",
+          "The LoRA Space Builder mentions Wan generically but does not establish a first-class WAN 2.2 recipe; the imported references cover Qwen-Image, LTX and Krea 2."
+        ],
+        "portfolio_gaps": [
+          "No verified offline AI video generation runtime for iPhone/Android is supplied.",
+          "No dedicated WAN 2.2 end-to-end execution Skill is established.",
+          "No dedicated OpenAI API, Google Gemini API or ElevenLabs TTS integration Skill was identified in the AI subset reviewed; model mentions are not working integrations."
+        ],
+        "ci_validation": "pending-new-run"
+      }
     }
   ]
 }
