@@ -127,7 +127,7 @@
       "weight_status": "downloadable_weights",
       "execution": [
         "local_offline",
-        "hosted_paid_via_third_parties"
+        "hosted_paid"
       ],
       "hardware_tier": [
         "phone_edge",
