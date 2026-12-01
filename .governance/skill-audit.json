@@ -225,7 +225,7 @@
     },
     {
       "task_id": "hito-2-nucleo-proyecto",
-      "status": "ci-passed-pr-open",
+      "status": "merged",
       "summary": "Implement the first engine-neutral application core: project create/open/save with optimistic revision checks and explicit migration boundary; strict StoryScript 0.1.0 parsing and semantic validation; deterministic absolute-time event scheduling; scene graph construction; asset registry with IDs, provenance, rights, hashes and dependency integrity; positive/negative fixtures and actionable diagnostics. Use dependency-free JavaScript modules. Do not integrate or install rendering engines, UI frameworks, AI models, API providers or external services. Skills remain design references only.",
       "consulted_skills": [
         {
@@ -319,6 +319,125 @@
           "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
         }
       }
+    },
+    {
+      "task_id": "hito-3-inventario-tecnologias",
+      "status": "ci-passed-pr-open",
+      "summary": "Evidence-based comparison of production technologies across 2D, 2.5D, 3D, procedural animation, DCC, character rigging, motion capture, audio, editing, compositing, video export, mobile runtime and optional AI. No engine, runtime dependency, model, provider or paid service selected or integrated.",
+      "consulted_skills": [
+        {
+          "id": "2d-animation",
+          "path": "skills/core/2d-animation/SKILL.md",
+          "sha256": "ae1f051f53e3ea397a47b18c46110cd2eb3fb80e897cf4dfe2b785ee70c52adc"
+        },
+        {
+          "id": "procedural-animation",
+          "path": "skills/core/procedural-animation/SKILL.md",
+          "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b"
+        },
+        {
+          "id": "audiovisual-threejs",
+          "path": "skills/core/audiovisual-threejs/SKILL.md",
+          "sha256": "05b4f0dc43c505db958d7317beec7576fe86e3032c4cc9dad5f9095e3dba3fda"
+        },
+        {
+          "id": "blender-production",
+          "path": "skills/core/blender-production/SKILL.md",
+          "sha256": "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8"
+        },
+        {
+          "id": "character-rigging-animation",
+          "path": "skills/core/character-rigging-animation/SKILL.md",
+          "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f"
+        },
+        {
+          "id": "video-engineering",
+          "path": "skills/core/video-engineering/SKILL.md",
+          "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a"
+        },
+        {
+          "id": "audio-postproduction",
+          "path": "skills/core/audio-postproduction/SKILL.md",
+          "sha256": "05662d197908c91901f15d9f37532374280373b36bea4deb96f97f633431c461"
+        },
+        {
+          "id": "compositing-vfx",
+          "path": "skills/core/compositing-vfx/SKILL.md",
+          "sha256": "4750f97ae73703fb940a4fbc21d88c347422192601bd4a55863c85267ad665eb"
+        },
+        {
+          "id": "render-qa-delivery",
+          "path": "skills/core/render-qa-delivery/SKILL.md",
+          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459"
+        },
+        {
+          "id": "production-pipeline-asset-management",
+          "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+          "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492"
+        },
+        {
+          "id": "security-supply-chain",
+          "path": "skills/core/security-supply-chain/SKILL.md",
+          "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750"
+        },
+        {
+          "id": "cinematography-editing",
+          "path": "skills/core/cinematography-editing/SKILL.md",
+          "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06"
+        },
+        {
+          "id": "mediapipe-motion-capture",
+          "path": "skills/core/mediapipe-motion-capture/SKILL.md",
+          "sha256": "2303b1bc49c7dbc154d7d13dc9d90ba8e1cc57df46e1a86a4905c09b83c19720"
+        }
+      ],
+      "applied_guidance": [
+        "Compared tools by role, license scope, offline/free suitability, mobile authoring/preview/capture/render separation, deterministic timeline, media export and validation.",
+        "Kept StoryScript and project core independent from renderers; adapters must publish capabilities, resource budgets, license evidence and structured outputs.",
+        "Required authored GLB character fixtures and explicit rig, camera, depth, audio and subtitle checks; primitive-only samples do not prove production quality.",
+        "Treat MediaPipe landmarks as capture input requiring calibration, confidence/occlusion review, retargeting and consent.",
+        "Distinguished FFmpeg build/license configuration, WebCodecs browser support, Remotion company/automation terms and AI model/service costs.",
+        "Skills remain reference-only; no Skill execution, dependency installation or engine/provider integration."
+      ],
+      "changed_files": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+        "README.md",
+        ".github/workflows/project-core.yml",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "validation": {
+        "preflight": "Approved task-specific evidence; CI will execute prepare then restore and validate the approved record.",
+        "scope": "Architecture/governance documentation only; no application source or runtime dependency changes.",
+        "required": "StoryScript schema/semantic validation, Python/JSON checks, npm syntax checks and unit tests; official-source links reviewed; physical-device performance remains untested.",
+        "ci_pre_audit_record_update": {
+          "validated_sha": "d10974bd4fd61f0bcc60df6fdf8a9e88c1c41c51",
+          "project_core": {
+            "run_id": 46563628442,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46563628442",
+            "conclusion": "success"
+          },
+          "skill_governance": {
+            "run_id": 46563628347,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46563628347",
+            "conclusion": "success"
+          },
+          "third_party_skill_audit": {
+            "run_id": 46563628324,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46563628324",
+            "conclusion": "success"
+          }
+        },
+        "note": "The audit evidence is included in this PR. GitHub Actions on the resulting PR head is the final gate; the earlier recorded runs validate the pre-audit-update head."
+      },
+      "limitations": [
+        "This is a documentation and licensing review, not a benchmark or legal opinion.",
+        "License claims must be rechecked against pinned upstream revisions and complete transitive dependency/codec/model/asset terms before integration.",
+        "No physical iPhone or Android test was performed; iPhone 11 Pro Max on iOS 18.4.1 remains a target for Hito 4.",
+        "No final renderer, video encoder, DCC workflow, mocap pipeline or AI model is selected."
+      ]
     }
   ]
 }

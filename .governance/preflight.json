@@ -1,95 +1,172 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-2-nucleo-proyecto",
-  "task": "Implement the first engine-neutral application core: project create/open/save with optimistic revision checks and explicit migration boundary; strict StoryScript 0.1.0 parsing and semantic validation; deterministic absolute-time event scheduling; scene graph construction; asset registry with IDs, provenance, rights, hashes and dependency integrity; positive/negative fixtures and actionable diagnostics. Use dependency-free JavaScript modules. Do not integrate or install rendering engines, UI frameworks, AI models, API providers or external services. Skills remain design references only.",
+  "task_id": "hito-3-inventario-tecnologias",
+  "task": "Build an evidence-based, engine-neutral technology inventory for the complete audiovisual production pipeline: 2D, 2.5D, 3D, procedural animation, character rigging and motion capture, audio/dialogue/lip-sync, editing, compositing/VFX, rendering/export, mobile runtime and optional AI candidates. Compare maturity, role, license, free/offline suitability, integration effort, browser/native/mobile constraints and validation gaps. Do not select or integrate an engine, install dependencies, run Skills, or enable paid services/providers.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
-    "src/core/diagnostics.js",
-    "src/core/storyscript/parser.js",
-    "src/core/storyscript/semantic-validator.js",
-    "src/core/timeline/scheduler.js",
-    "src/core/scenes/scene-graph.js",
-    "src/core/assets/asset-registry.js",
-    "src/core/projects/project-store.js",
-    "src/core/projects/migrations.js",
-    "tests/core/storyscript.test.js",
-    "tests/core/timeline.test.js",
-    "tests/core/scene-graph.test.js",
-    "tests/core/asset-registry.test.js",
-    "tests/core/project-store.test.js",
-    "tests/fixtures/storyscript/invalid-missing-asset.json",
-    "tests/fixtures/storyscript/invalid-time-range.json",
-    "tests/fixtures/storyscript/invalid-duplicate-id.json",
-    "package.json",
-    ".github/workflows/project-core.yml",
-    "scripts/validate_storyscript.py",
-    "contracts/storyscript/0.1.0/schema.json",
+    "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+    "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md",
     "README.md",
+    ".github/workflows/project-core.yml",
     ".governance/preflight.json",
     ".governance/skill-audit.json"
   ],
   "risk_level": "medium",
   "tests_required": [
-    "Run dependency-free Node.js unit tests for parser, semantic references, duplicate IDs, event bounds/conflicts, scene graph, asset dependency integrity, project lifecycle, optimistic concurrency and migration rejection.",
-    "Validate all JSON fixtures against StoryScript Draft 2020-12 schema and existing semantic validator.",
-    "Run python scripts/skill_gate.py prepare for this task in CI, then validate the approved preflight evidence.",
-    "Run Python syntax and JSON manifest checks plus JavaScript syntax checks in GitHub Actions.",
-    "Confirm no third-party runtime dependency, engine/provider integration, arbitrary JSON code execution or direct main write."
+    "Run python scripts/skill_gate.py prepare --task-id hito-3-inventario-tecnologias --task '<task summary>' in GitHub Actions, then validate the approved preflight evidence.",
+    "Run the existing StoryScript Draft 2020-12 schema and semantic contract validation.",
+    "Run Python syntax and tracked JSON validation.",
+    "Run npm run check and npm test to ensure the architecture-only milestone does not regress the project core.",
+    "Review all technology claims against linked official project documentation/license sources; mark unverified mobile/device claims as requiring prototype evidence.",
+    "Confirm no engine, runtime dependency, model, API provider, paid service or Skill executable is installed or integrated; no writes to main."
   ],
   "consulted_skills": [
     {
-      "id": "software-engineering",
-      "path": "skills/core/software-engineering/SKILL.md",
-      "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
-      "applied_guidance": "Small cohesive modules, explicit interfaces, error-path and regression tests, and honest separation of static review from CI evidence.",
+      "id": "2d-animation",
+      "path": "skills/core/2d-animation/SKILL.md",
+      "sha256": "ae1f051f53e3ea397a47b18c46110cd2eb3fb80e897cf4dfe2b785ee70c52adc",
+      "applied_guidance": "Separate frame-by-frame, cutout, puppet and sprite approaches; specify timing, pivots, layers, parallax and occlusion before choosing a 2D/2.5D runtime.",
       "applies_to": [
-        "src/core/**",
-        "tests/core/**",
-        "package.json",
-        ".github/workflows/project-core.yml"
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
       ],
-      "evidence_summary": "Complete Skill contents read from main before implementation; its lifecycle and testing guidance governs the core module boundaries, tests and final review. Skill is reference-only and was not executed or installed."
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
     },
     {
-      "id": "json-contracts",
-      "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Keep StoryScript versioned and declarative; reject malformed types, unresolved references and ambiguous time; use negative fixtures and deterministic ordering.",
+      "id": "procedural-animation",
+      "path": "skills/core/procedural-animation/SKILL.md",
+      "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
+      "applied_guidance": "Require deterministic absolute-time evaluation, seeded randomness, art-directable parameters and target-device profiling for procedural systems.",
       "applies_to": [
-        "src/core/storyscript/**",
-        "src/core/timeline/**",
-        "tests/core/storyscript.test.js",
-        "tests/fixtures/storyscript/**",
-        "contracts/storyscript/0.1.0/schema.json"
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
       ],
-      "evidence_summary": "Complete Skill contents read from main before implementation; guidance governs parsing, semantic validation, stable event ordering and malformed-project fixtures. Skill remains reference-only."
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "audiovisual-threejs",
+      "path": "skills/core/audiovisual-threejs/SKILL.md",
+      "sha256": "05b4f0dc43c505db958d7317beec7576fe86e3032c4cc9dad5f9095e3dba3fda",
+      "applied_guidance": "Keep narrative data independent from renderers; require GLB-ready character assets, deterministic time, explicit GPU resource disposal, audio/subtitle sync and real export evidence.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "blender-production",
+      "path": "skills/core/blender-production/SKILL.md",
+      "sha256": "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8",
+      "applied_guidance": "Treat Blender as a desktop content-authoring and interchange candidate; validate topology, PBR, rig/actions and GLB exports, without assuming mobile desktop-class rendering.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "character-rigging-animation",
+      "path": "skills/core/character-rigging-animation/SKILL.md",
+      "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+      "applied_guidance": "Require explicit skeleton axes/rest pose, skin-weight quality, IK contacts, clip/root-motion ownership and facial morph/viseme naming, plus GLB validation.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "video-engineering",
+      "path": "skills/core/video-engineering/SKILL.md",
+      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
+      "applied_guidance": "Compare complete ingest-to-package workflows, rational frame/sample timebases, codecs and device decode support; validate actual files and budget mobile thermal/storage constraints.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "audio-postproduction",
+      "path": "skills/core/audio-postproduction/SKILL.md",
+      "sha256": "05662d197908c91901f15d9f37532374280373b36bea4deb96f97f633431c461",
+      "applied_guidance": "Use one master timeline for dialogue, music, SFX, captions and visemes; record sample format, rights, cue timing, loudness and mux synchronization.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "compositing-vfx",
+      "path": "skills/core/compositing-vfx/SKILL.md",
+      "sha256": "4750f97ae73703fb940a4fbc21d88c347422192601bd4a55863c85267ad665eb",
+      "applied_guidance": "Compare compositing options with explicit plate/matte/color assumptions, temporal consistency, tracking, alpha handling and integration of shadows/reflections.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "render-qa-delivery",
+      "path": "skills/core/render-qa-delivery/SKILL.md",
+      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
+      "applied_guidance": "Define acceptance checks before rendering and independently inspect final media for streams, duration, frame count, decode integrity, sync and delivery metadata.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
     },
     {
       "id": "production-pipeline-asset-management",
       "path": "skills/core/production-pipeline-asset-management/SKILL.md",
       "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
-      "applied_guidance": "Use stable asset IDs, track source/hash/license/version/dependencies, detect missing or cyclic references, and keep large media outside Git by default.",
+      "applied_guidance": "Track IDs, source, versions, hashes, licenses, dependencies and review states; avoid committing large media and caches.",
       "applies_to": [
-        "src/core/assets/asset-registry.js",
-        "src/core/projects/project-store.js",
-        "tests/core/asset-registry.test.js"
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
       ],
-      "evidence_summary": "Complete Skill contents read from main before implementation; guidance governs asset identity, provenance, dependency resolution and repository storage boundaries. Skill remains reference-only."
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
     },
     {
       "id": "security-supply-chain",
       "path": "skills/core/security-supply-chain/SKILL.md",
       "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-      "applied_guidance": "Treat project JSON as untrusted, do not execute embedded code, minimize dependencies, use least-privilege CI and validate IDs/references before use.",
+      "applied_guidance": "Verify upstream identity, pinned versions and exact license scope; separate optional services and dependencies; treat third-party material as untrusted until reviewed.",
       "applies_to": [
-        "src/core/storyscript/**",
-        "src/core/assets/**",
-        "src/core/projects/**",
-        "package.json",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
         ".github/workflows/project-core.yml"
       ],
-      "evidence_summary": "Complete Skill contents read from main before implementation; guidance governs untrusted input handling, dependency minimization, asset identifiers and CI permissions. Skill remains reference-only."
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "cinematography-editing",
+      "path": "skills/core/cinematography-editing/SKILL.md",
+      "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
+      "applied_guidance": "Compare shot-list/animatic and editorial tools by continuity, camera motivation, pacing, framing and multi-aspect-ratio delivery.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
+    },
+    {
+      "id": "mediapipe-motion-capture",
+      "path": "skills/core/mediapipe-motion-capture/SKILL.md",
+      "sha256": "2303b1bc49c7dbc154d7d13dc9d90ba8e1cc57df46e1a86a4905c09b83c19720",
+      "applied_guidance": "Treat landmark extraction as capture input, not finished animation; define timestamps, camera orientation, calibration, confidence, occlusion handling, retargeting, consent and mobile thermal/latency budgets.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read in this task before architecture edits. Used as reference guidance only; no commands, tools or dependencies from the Skill were executed."
     }
   ]
 }
