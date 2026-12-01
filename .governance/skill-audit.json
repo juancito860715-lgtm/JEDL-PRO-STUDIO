@@ -2,6 +2,68 @@
   "schema_version": "1.0.0",
   "completed_tasks": [
     {
+      "task_id": "character-sourcing-route-a-python-dns-manual",
+      "status": "blocked-awaiting-manual-assets",
+      "summary": "Repetida la prueba de red solicitada mediante Python socket.getaddrinfo para www.innerscene.com, files.innerscene.com y github.com. Los tres fallaron con gaierror(-3, 'Temporary failure in name resolution'). Se detuvo la red y la Ruta A pasa a carga manual; no se obtuvieron HTML, enlaces href ni binarios.",
+      "consulted_skills": [
+        {
+          "id": "character-rigging-animation",
+          "path": "skills/core/character-rigging-animation/SKILL.md",
+          "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+          "applied_guidance": "Validar armature de deformación, jerarquía, skin weights, inverse bind matrices y clips en los bytes GLB exportados; no inferir rigging por descripciones.",
+          "applies_to": [
+            "reports/character-sourcing-failure.json"
+          ],
+          "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna los criterios de inspección de rig, skinning y clips."
+        },
+        {
+          "id": "production-pipeline-asset-management",
+          "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+          "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
+          "applied_guidance": "Registrar fuentes, derivados, licencias, hashes y dependencias; mantener ingest y publicación reproducibles.",
+          "applies_to": [
+            "reports/character-sourcing-failure.json"
+          ],
+          "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna procedencia y registro de los archivos recibidos manualmente."
+        },
+        {
+          "id": "security-supply-chain",
+          "path": "skills/core/security-supply-chain/SKILL.md",
+          "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+          "applied_guidance": "Verificar fuente canónica, licencia y SHA-256 antes de incorporar assets de terceros; rechazar licencias ambiguas y conservar avisos.",
+          "applies_to": [
+            "reports/character-sourcing-failure.json"
+          ],
+          "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna el control de licencia y la prohibición de importar activos no verificados."
+        }
+      ],
+      "decisions": [
+        "No se usó curl para la prueba DNS y no se intentó eludir la resolución con IPs, espejos ni otros hosts.",
+        "La afirmación anterior sobre CC0 no se acepta como licencia comprobada porque no se conservó la declaración literal ni el permiso de uso comercial.",
+        "No se inventaron URL de descarga, textos de licencia, hashes ni resultados de inspección GLB.",
+        "Se requiere carga manual de ambos archivos originales y evidencia literal de licencia; los criterios técnicos permanecen intactos.",
+        "No se fusionó el PR ni se inició el render."
+      ],
+      "changed_files": [
+        ".governance/preflight.json",
+        ".governance/skill-audit.json",
+        "reports/character-sourcing-failure.json"
+      ],
+      "validation": {
+        "status": "pending-github-actions",
+        "required": [
+          "Skill governance gate",
+          "Project core JSON validation"
+        ],
+        "note": "No se afirma CI aprobado antes de la ejecución sobre el SHA final."
+      },
+      "limitations": [
+        "DNS no resolvió ninguno de los tres hosts requeridos.",
+        "No se recuperó el HTML original; licencia literal, uso comercial y enlace href siguen sin verificar.",
+        "No hay bytes GLB, por lo que no se calcularon SHA-256 ni se validaron armature, skin weights, clips, PlayCanvas 2.24.2 o reconocibilidad."
+      ]
+    },
+    {
       "task_id": "character-sourcing-route-a-b",
       "status": "failed-with-environment-blockers",
       "summary": "Evaluación de las rutas A y B para obtener dos GLB que satisfagan AUDIOVISUAL_ACCEPTANCE.md sin modificar criterios. La Ruta A identificó dos candidatos CC0 originales, pero falló al descargar los binarios por DNS no resoluble; la Ruta B quedó not_attempted porque Blender headless no está instalado. Se registró el informe de bloqueo.",
