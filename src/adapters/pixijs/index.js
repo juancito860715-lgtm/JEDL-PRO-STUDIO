@@ -58,15 +58,17 @@ export function createPixiAdapter({ PIXI, resolveAsset, applyStyle, container, w
     const plan = compileRenderPlan({ ...session.input, timeUs, renderer: "2d" });
     const cameraX = plan.camera.position[0];
     const cameraY = plan.camera.position[1];
+    const transformByTarget = new Map(plan.activeTransforms.map((event) => [event.targetId, event]));
     for (const item of plan.entities) {
       const sprite = session.sprites.get(item.id);
       const resource = session.resources.get(item.id);
-      const position = item.transform.position ?? [0, 0, 0];
+      const position = transformByTarget.get(item.refId)?.position ?? item.transform.position ?? [0, 0, 0];
       const parallax = Number.isFinite(item.asset.metadata?.parallax) ? Math.max(0, Math.min(2, item.asset.metadata.parallax)) : 1;
       sprite.x = position[0] - cameraX * parallax;
       sprite.y = position[1] - cameraY * parallax;
       sprite.zIndex = item.layer + position[2];
-      sprite.rotation = item.transform.rotationRadians ?? 0;
+      const quaternion = item.transform.rotationQuaternion;
+      sprite.rotation = item.transform.rotationRadians ?? (quaternion ? 2 * Math.atan2(quaternion[2], quaternion[3]) : 0);
       const animation = plan.activeAnimations.find((event) => event.targetId === item.refId);
       if (animation) {
         const frames = resource?.animations?.[animation.clip];
