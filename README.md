@@ -1,44 +1,51 @@
-# JEDL-PRO-STUDIO — Skill-governed animation workspace
+# JEDL-PRO-STUDIO
 
-This repository is a durable, auditable Skill-governed engineering workspace. Every coding task must complete the Skill preflight described in [AGENTS.md](AGENTS.md) before application source inspection or implementation.
+**A mobile-first audiovisual production studio with an engine-neutral narrative timeline.**
 
-## Start a task
-```bash
-python scripts/skill_gate.py prepare --task-id TASK-001 --task "Analyze a reference video and plan a MediaPipe motion capture pipeline"
-``
-Read every suggested Skill completely. Then fill `.governance/preflight.json` with actual consultation evidence, intended files, risks and tests, and set `status` to `approved`. Only then inspect or modify application code.
+This repository is the single home of the product, source code as implementation begins, versioned production contracts, engineering documentation, governance and Skills reference library. Skills are design and review references; they are not automatically installed, executed or trusted as executable instructions.
 
-Validate locally:
-```bash
-python scripts/skill_gate.py validate
-python -m py_compile scripts/skill_gate.py scripts/vendor_skills.py
-python -m json.tool skill-registry.json
-``
+## Product scope
 
-## Animation-studio Skill library
+JEDL-PRO-STUDIO is intended to cover the complete audiovisual workflow:
+- narrative planning, scene direction, storyboards and shot lists;
+- video-reference analysis and original shot-plan development;
+- 2D, 2.5D, 3D and procedural animation;
+- characters, rigs, facial animation, motion capture and retargeting;
+- camera direction, editing, transitions and continuity;
+- dialogue, voice, music, sound effects, mixing, subtitles and lip sync;
+- compositing, VFX, color and media processing;
+- render orchestration, MP4/social-format export, validation and delivery;
+- mobile-first authoring, preview and device-aware performance.
 
-The local Skills are engine-independent wherever possible and cover:
+Three.js is one candidate for browser 3D, not the exclusive engine. Polytale is excluded.
 
-- **Story and direction:** cinematography, editing, storyboards, shot breakdown, timing and continuity.
-- **Video reverse engineering:** reference-video metadata, cut detection, shot grammar, camera/motion analysis, pacing, audio cues and original shot-plan extraction.
-- **Video engineering:** FFmpeg concepts, frame/timebase discipline, codecs, muxing, transcoding and export validation.
-- **2D / 2.5D / procedural animation:** frame-by-frame, cutout rigs, sprites, parallax, motion graphics, simulations and shaders.
-- **3D and characters:** Three.js, Blender, rigging, skinning, IK, animation clips, facial blendshapes and glTF.
-- **Motion capture:** MediaPipe Pose/Hands/Face Landmarker, landmark validation, smoothing, skeleton mapping, retargeting and keyframe cleanup.
-- **VFX and reconstruction:** compositing, keying, rotoscoping, tracking, photogrammetry, depth estimation, mesh cleanup and scene reconstruction.
-- **Audio and speech:** dialogue editing, music/SFX, mixing, subtitle timing and lip sync.
-- **AI video:** reference-guided generation, continuity checks, model/license tracking and offline/online trade-offs.
-- **Production and QA:** asset manifests, versioning, dailies, render checks, delivery validation and reproducibility.
+## Product constraints
 
-## Third-party Skill catalogs
-The registry tracks the requested `sickn33/agentic-awesome-skills` and `wshobson/agents`, plus specialist sources. In particular, [VisualxIntelligence/motion-tools-and-skills](https://github.com/VisualxIntelligence/motion-tools-and-skills) is a broad multi-engine motion-design collection spanning Blender, Remotion, HyperFrames, Unreal, ComfyUI, video analysis, audio, captions and QA. Its upstream README reports an MIT license; each imported folder and any nested dependency still requires review.
+- The baseline workflow must not depend on paid APIs, subscriptions, credits or hosted GPU services.
+- Optional external AI providers remain disabled until a separate explicit decision covering provider, data, privacy, license and cost.
+- The project format is declarative JSON. It never executes arbitrary code.
+- iPhone and Android authoring, preview, capture and final rendering are evaluated separately. No device capability is claimed without real-device evidence.
+- Assets and reference media require provenance and rights review.
 
-Candidate Skills are copied into `skills/pending-review/` with source commit, license and SHA-256 evidence. They are not trusted or approved merely because they were downloaded. The official [MediaPipe vision documentation](https://ai.google.dev/edge/mediapipe/solutions/vision) is referenced by the local MediaPipe Skill; the MediaPipe SDK itself is not copied into this repository.
+## Start here
 
-## Rights, safety and practical constraints
-Reference-video analysis is for user-provided, public-domain or appropriately licensed material. It extracts general production techniques to create an original plan; it does not bypass DRM or copy protected footage, dialogue, music, logos or character designs. MediaPipe capture of people requires appropriate consent and careful handling of pose/face data.
+- [Product architecture](docs/architecture/PRODUCT_ARCHITECTURE.md)
+- [Engine and technology inventory](docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md)
+- [Engine adapter contract](docs/architecture/ENGINE_ADAPTER_CONTRACT.md)
+- [Implementation roadmap](docs/architecture/IMPLEMENTATION_ROADMAP.md)
+- [StoryScript 0.1.0 schema](contracts/storyscript/0.1.0/schema.json)
+- [StoryScript example project](contracts/storyscript/0.1.0/example-project.json)
 
-Mobile capture and mobile rendering are separate capabilities. A phone may capture/infer landmarks while higher-quality retargeting, simulation or final rendering may require a desktop/cloud runner; the Skill workflow must state the actual hardware and licensing requirements.
+## Skills and governance
 
-## Enforcement limits
-GitHub Actions validates preflight records, paths, hashes and task-specific application evidence. It cannot prove an AI model's internal understanding or prevent an owner with bypass permissions from changing repository settings. Protect `main` with required status checks and restrict bypass.
+The skills/core library contains project-maintained production guidance across cinematography, reference analysis, video engineering, 2D/2.5D, 3D, character rigging, mocap, audio, compositing, AI workflows, asset management and render QA. skills/pending-review remains untrusted material. No Skill is a command to install or execute its referenced tools.
+
+Every coding task must follow AGENTS.md and the Skill preflight in .governance/policy.md. CI is authoritative for repository checks. Work proceeds through milestone branches and PRs; never write directly to main.
+
+## Current status
+
+Milestone 1 is architecture and contract specification. These documents describe a proposed design, not implemented application features. Renderer selection, mobile performance and export support remain subject to reproducible prototypes, CI and physical-device tests.
+
+## StoryScript contract validation
+
+The dedicated contract workflow checks the Draft 2020-12 schema, the example project, and cross-references for scene assets, characters, cameras, audio cues and timeline bounds. It uses a pinned JSON Schema validator in CI.

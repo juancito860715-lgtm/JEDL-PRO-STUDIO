@@ -1,57 +1,224 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-5-skill-audit-classification",
-  "task": "Implement a read-only audit pipeline for all vendored third-party Skills: classify production usefulness across disciplines, detect exact/normalized duplicates, verify copied-file and root-license hashes, flag security-sensitive instructions and runtime dependencies, and keep all third-party Skills pending human review.",
+  "task_id": "hito-1-arquitectura-general",
+  "task": "Define the engine-independent architecture, module boundaries, initial StoryScript JSON contract and scene timeline, technology evaluation inventory, mobile runtime constraints and phased product roadmap for the audiovisual studio in this same repository. Documentation and contract specification only; no engine/provider integration.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
-    "scripts/audit_skills.py",
-    ".github/workflows/skill-audit.yml",
+    "README.md",
+    "docs/architecture/PRODUCT_ARCHITECTURE.md",
+    "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+    "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+    "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+    "contracts/storyscript/0.1.0/schema.json",
+    "contracts/storyscript/0.1.0/example-project.json",
     ".governance/preflight.json",
-    ".governance/skill-audit.json"
+    ".governance/skill-audit.json",
+    "scripts/validate_storyscript.py",
+    ".github/workflows/storyscript-contract.yml"
   ],
-  "risk_level": "high",
+  "risk_level": "medium",
   "tests_required": [
-    "Skill governance gate",
-    "Python syntax compilation",
-    "JSON manifest validation",
-    "Run read-only audit against all pending-review Skills",
-    "GitHub Actions PR workflow and uploaded audit artifact"
+    "Validate all new JSON files with Python json.tool",
+    "Validate StoryScript example against JSON Schema Draft 2020-12 using a standards-compliant validator",
+    "Run python scripts/skill_gate.py validate in GitHub Actions",
+    "Run existing Python syntax and manifest checks in GitHub Actions",
+    "Review module boundaries, rights, deterministic timeline semantics and mobile constraints",
+    "Run Draft 2020-12 schema validation and semantic StoryScript reference/time checks in the dedicated contract workflow"
   ],
   "consulted_skills": [
     {
-      "id": "software-engineering",
-      "path": "skills/core/software-engineering/SKILL.md",
-      "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
-      "applied_guidance": "Keep the change scoped, make audit signals explicit, and report actual CI evidence without treating static checks as production proof.",
+      "id": "video-engineering",
+      "path": "skills/core/video-engineering/SKILL.md",
+      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
+      "applied_guidance": "Engine-independent media pipeline, rational frame rates, integer time, synchronized A/V and independent output validation.",
       "applies_to": [
-        "scripts/audit_skills.py",
-        ".github/workflows/skill-audit.yml"
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+        "contracts/storyscript/0.1.0/schema.json"
       ],
-      "evidence_summary": "Read the complete Skill. Applied its guidance to a deterministic read-only audit script and an isolated pull_request workflow."
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
     },
     {
       "id": "json-contracts",
       "path": "skills/core/json-contracts/SKILL.md",
       "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Use a versioned machine-readable audit report with stable IDs and explicit decision/status fields; do not execute code embedded in JSON or Skills.",
+      "applied_guidance": "Versioned strict JSON Schema, explicit types and units, stable IDs, semantic validation and no executable JSON.",
       "applies_to": [
-        "scripts/audit_skills.py",
-        "artifacts/skill-audit-report.json"
+        "contracts/storyscript/0.1.0/schema.json",
+        "contracts/storyscript/0.1.0/example-project.json",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
       ],
-      "evidence_summary": "Read the complete Skill. Applied its contract guidance to the audit output schema and non-executing scanner."
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "video-reference-analysis",
+      "path": "skills/core/video-reference-analysis/SKILL.md",
+      "sha256": "bee21e49ff7b339754fb42934f9de97811380e9c92dd4a3caba2f44cfb53341c",
+      "applied_guidance": "Evidence-based reference metadata, shot/camera/motion/light/color/audio breakdown, confidence and original shot plans.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "production-pipeline-asset-management",
+      "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+      "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
+      "applied_guidance": "Stable asset IDs, provenance, license/hash/dependency tracking, versioned media and large files outside Git by default.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+        "contracts/storyscript/0.1.0/schema.json"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "cinematography-editing",
+      "path": "skills/core/cinematography-editing/SKILL.md",
+      "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
+      "applied_guidance": "Shot purpose, size, angle, lens intent, movement, duration, transitions, screen direction, pacing and aspect-safe framing.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "contracts/storyscript/0.1.0/schema.json",
+        "contracts/storyscript/0.1.0/example-project.json"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "render-qa-delivery",
+      "path": "skills/core/render-qa-delivery/SKILL.md",
+      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
+      "applied_guidance": "Preflight, frame/audio/subtitle checks, independent decode validation, checksums and delivery manifests.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "2d-animation",
+      "path": "skills/core/2d-animation/SKILL.md",
+      "sha256": "ae1f051f53e3ea397a47b18c46110cd2eb3fb80e897cf4dfe2b785ee70c52adc",
+      "applied_guidance": "Frame-by-frame, cutout, puppet, sprite and hybrid workflows; explicit 2.5D parallax, depth and occlusion.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/PRODUCT_ARCHITECTURE.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "audiovisual-threejs",
+      "path": "skills/core/audiovisual-threejs/SKILL.md",
+      "sha256": "05b4f0dc43c505db958d7317beec7576fe86e3032c4cc9dad5f9095e3dba3fda",
+      "applied_guidance": "Renderer-independent story data, deterministic scene time, validated assets, GLB, lifecycle and A/V synchronization.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "character-rigging-animation",
+      "path": "skills/core/character-rigging-animation/SKILL.md",
+      "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+      "applied_guidance": "Rig axes/rest pose, skeleton mapping, skinning, IK, layered clips, transitions and portable rig validation.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "mediapipe-motion-capture",
+      "path": "skills/core/mediapipe-motion-capture/SKILL.md",
+      "sha256": "2303b1bc49c7dbc154d7d13dc9d90ba8e1cc57df46e1a86a4905c09b83c19720",
+      "applied_guidance": "Capture calibration, timestamping, confidence/occlusion, privacy, latency and mobile resource measurement.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "mocap-retargeting",
+      "path": "skills/core/mocap-retargeting/SKILL.md",
+      "sha256": "7b162533d1db8cb2c2b69fb954868214a70238974df39338d1dbdeb4ba426856",
+      "applied_guidance": "Explicit joint mapping, scale/rest-pose calibration, gap handling, foot-contact checks and immutable source takes.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "compositing-vfx",
+      "path": "skills/core/compositing-vfx/SKILL.md",
+      "sha256": "4750f97ae73703fb940a4fbc21d88c347422192601bd4a55863c85267ad665eb",
+      "applied_guidance": "Plate/matte/color assumptions, tracking, keying, rotoscoping, deterministic effects and alpha QA.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "procedural-animation",
+      "path": "skills/core/procedural-animation/SKILL.md",
+      "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
+      "applied_guidance": "Data-driven motion intent, deterministic absolute-time evaluation, seeded randomness and mobile quality tiers.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "facial-animation-lipsync",
+      "path": "skills/core/facial-animation-lipsync/SKILL.md",
+      "sha256": "26ade52c7e55f49409ade58ed4751246f7f446fc06887db60288aae672d7a713",
+      "applied_guidance": "Separate visemes from acting; align word/phoneme timestamps to master audio clock and validate multilingual timing.",
+      "applies_to": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "contracts/storyscript/0.1.0/schema.json"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "ai-video-workflows",
+      "path": "skills/core/ai-video-workflows/SKILL.md",
+      "sha256": "f20541fa0806bc05b061b1b3c4d2f8d09ebbcdb7b36935303ca4258379296dab",
+      "applied_guidance": "Optional generated assets with continuity manifests and independent model license, hardware, cost and rights checks.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/PRODUCT_ARCHITECTURE.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
+    },
+    {
+      "id": "ai-ml-engineering",
+      "path": "skills/core/ai-ml-engineering/SKILL.md",
+      "sha256": "ce7508c8320df4e17171c35d2c7ec95df8d2aadb864e161cab1f53344af29fc2",
+      "applied_guidance": "Separate inference/orchestration/validation; treat model output as untrusted; document local/remote and cost limits.",
+      "applies_to": [
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/PRODUCT_ARCHITECTURE.md"
+      ],
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
     },
     {
       "id": "security-supply-chain",
       "path": "skills/core/security-supply-chain/SKILL.md",
       "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-      "applied_guidance": "Treat every imported Skill as untrusted; verify source and copied-file hashes, inspect command/network/credential/dependency signals, preserve license evidence, and require human review.",
+      "applied_guidance": "Verify provenance and licenses, pin dependencies, protect secrets, least privilege and no silent remote uploads.",
       "applies_to": [
-        "scripts/audit_skills.py",
-        ".github/workflows/skill-audit.yml",
-        "skills/pending-review/**"
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md"
       ],
-      "evidence_summary": "Read the complete Skill. Applied its supply-chain requirements as read-only static checks and a strict no-auto-promotion policy."
+      "evidence_summary": "Complete Skill contents read. Applied the guidance listed above to the named architecture or contract decisions; Skill remains reference material and was not executed or installed."
     }
   ]
 }
