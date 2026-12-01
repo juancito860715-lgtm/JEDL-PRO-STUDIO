@@ -23,7 +23,7 @@ jobs:
     env:
       CHARACTER_CREATOR_COMMIT: "852e48f316b90a0937234886630e4fb4cdfd1f78"
       CHARACTER_SOURCE_COMMIT: "852e48f316b90a0937234886630e4fb4cdfd1f78"
-      CHARACTER_OUTPUT_DIR: "\${{ runner.temp }}/charactercreator-runner/artifacts"
+      CHARACTER_OUTPUT_DIR: "${{ runner.temp }}/charactercreator-runner/artifacts"
       CHARACTER_VIEWER_URL: "http://127.0.0.1:8000/build/site/?lang=en&underwear=0&outfit=tshirt,jeans,shoes&cloth=0&hairCollide=0&blink=0&look=off&idleVary=0"
 
     steps:
@@ -128,6 +128,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: jedl-character-glbs-playcanvas-2.24.2
-          path: \${{ runner.temp }}/charactercreator-runner/artifacts/
+          path: ${{ runner.temp }}/charactercreator-runner/artifacts/
           if-no-files-found: error
           retention-days: 14
