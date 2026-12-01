@@ -106,6 +106,11 @@ export function createPlayCanvasAdapter({ pc, app, resolveAsset, applyStyle }) {
     camera.lookAt?.(...plan.camera.lookAt);
     const sensorWidth = plan.cameraShot.lens.sensorWidthMm ?? 36;
     camera.camera.fov = 2 * Math.atan(sensorWidth / (2 * plan.camera.focalLengthMm)) * 180 / Math.PI;
+    for (const event of plan.activeTransforms) {
+      const character = plan.entities.find((entity) => entity.kind === "character" && entity.refId === event.targetId);
+      const entity = character && session.entityById.get(character.id);
+      if (entity) entity.setPosition?.(...event.position);
+    }
     for (const event of plan.activeAnimations) {
       const character = plan.entities.find((entity) => entity.kind === "character" && entity.refId === event.targetId);
       const entity = character && session.entityById.get(character.id);
