@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "camera-track-ochun-shango-v1",
+  "projectId": "ochun-shango-short",
+  "timebase": {
+    "unit": "microseconds",
+    "origin": "scene-start"
+  },
+  "evaluation": {
+    "mode": "absolute-time",
+    "ordering": "atUs-ascending",
+    "interpolation": "deterministic-keyframe"
+  },
+  "shots": [
+    {
+      "id": "camera-shot-river-wide",
+      "sceneId": "river-meeting",
+      "visualBibleShotId": "shot-river-wide",
+      "storyEventId": "shot-establish",
+      "cameraId": "cam-main",
+      "startUs": 0,
+      "durationUs": 4000000,
+      "shotSize": "wide",
+      "angle": "eye-level",
+      "lens": {
+        "projection": "perspective",
+        "focalLengthMm": 35,
+        "sensorFormat": "full-frame"
+      },
+      "framing": {
+        "targetEntityIds": [
+          "ochun-entity",
+          "shango-entity"
+        ],
+        "screenDirection": "left-to-right",
+        "headroom": 0.12,
+        "notes": "Establish the geography and both characters."
+      },
+      "movement": {
+        "type": "dolly",
+        "easing": "ease-out",
+        "motivation": "A gentle approach introduces the emotional connection."
+      },
+      "keyframes": [
+        {
+          "atUs": 0,
+          "position": [
+            0,
+            2.6,
+            9
+          ],
+          "lookAt": [
+            0,
+            1,
+            0
+          ],
+          "targetEntityId": "ochun-entity",
+          "focalLengthMm": 35,
+          "focusDistanceMeters": 9,
+          "apertureFNumber": 5.6,
+          "easing": "ease-out"
+        },
+        {
+          "atUs": 4000000,
+          "position": [
+            0,
+            2.1,
+            7
+          ],
+          "lookAt": [
+            0,
+            1,
+            0
+          ],
+          "targetEntityId": "shango-entity",
+          "focalLengthMm": 40,
+          "focusDistanceMeters": 7,
+          "apertureFNumber": 4,
+          "easing": "linear"
+        }
+      ],
+      "transitionToNext": {
+        "type": "cut",
+        "durationUs": 0
+      }
+    },
+    {
+      "id": "camera-shot-river-dialogue",
+      "sceneId": "river-meeting",
+      "visualBibleShotId": "shot-river-dialogue",
+      "storyEventId": "shot-dialogue",
+      "cameraId": "cam-main",
+      "startUs": 4000000,
+      "durationUs": 4000000,
+      "shotSize": "medium",
+      "angle": "eye-level",
+      "lens": {
+        "projection": "perspective",
+        "focalLengthMm": 50,
+        "sensorFormat": "full-frame"
+      },
+      "framing": {
+        "targetEntityIds": [
+          "ochun-entity",
+          "shango-entity"
+        ],
+        "screenDirection": "left-to-right",
+        "headroom": 0.1,
+        "notes": "Maintain screen direction and conversational eyelines."
+      },
+      "movement": {
+        "type": "tracking",
+        "easing": "smoothstep",
+        "motivation": "Subtle reframing follows the dialogue without crossing the axis."
+      },
+      "keyframes": [
+        {
+          "atUs": 4000000,
+          "position": [
+            -1.2,
+            1.8,
+            5.5
+          ],
+          "lookAt": [
+            0,
+            1.2,
+            0
+          ],
+          "targetEntityId": "ochun-entity",
+          "focalLengthMm": 50,
+          "focusDistanceMeters": 5.5,
+          "apertureFNumber": 3.5,
+          "easing": "smoothstep"
+        },
+        {
+          "atUs": 8000000,
+          "position": [
+            1.2,
+            1.8,
+            5.5
+          ],
+          "lookAt": [
+            0,
+            1.2,
+            0
+          ],
+          "targetEntityId": "shango-entity",
+          "focalLengthMm": 50,
+          "focusDistanceMeters": 5.5,
+          "apertureFNumber": 3.5,
+          "easing": "linear"
+        }
+      ],
+      "transitionToNext": {
+        "type": "cut",
+        "durationUs": 0
+      }
+    },
+    {
+      "id": "camera-shot-fire-close",
+      "sceneId": "fire-response",
+      "visualBibleShotId": "shot-fire-response",
+      "storyEventId": "shot-close",
+      "cameraId": "cam-close",
+      "startUs": 0,
+      "durationUs": 4000000,
+      "shotSize": "close-up",
+      "angle": "low",
+      "lens": {
+        "projection": "perspective",
+        "focalLengthMm": 50,
+        "sensorFormat": "full-frame"
+      },
+      "framing": {
+        "targetEntityIds": [
+          "shango-entity-2"
+        ],
+        "screenDirection": "neutral",
+        "headroom": 0.08,
+        "notes": "A restrained low angle gives the response weight."
+      },
+      "movement": {
+        "type": "static",
+        "easing": "linear",
+        "motivation": "Hold the close-up so the character performance carries the beat."
+      },
+      "keyframes": [
+        {
+          "atUs": 0,
+          "position": [
+            0,
+            1.7,
+            3
+          ],
+          "lookAt": [
+            0,
+            1.5,
+            0
+          ],
+          "targetEntityId": "shango-entity-2",
+          "focalLengthMm": 50,
+          "focusDistanceMeters": 3,
+          "apertureFNumber": 2.8,
+          "easing": "linear"
+        },
+        {
+          "atUs": 4000000,
+          "position": [
+            0,
+            1.7,
+            3
+          ],
+          "lookAt": [
+            0,
+            1.5,
+            0
+          ],
+          "targetEntityId": "shango-entity-2",
+          "focalLengthMm": 50,
+          "focusDistanceMeters": 3,
+          "apertureFNumber": 2.8,
+          "easing": "linear"
+        }
+      ],
+      "transitionToNext": {
+        "type": "fade-to-black",
+        "durationUs": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "style-realistic-river-v1",
+  "storyProjectId": "ochun-shango-short",
+  "familyId": "realistic-pbr",
+  "name": "Realistic / physically based — initial reference profile",
+  "status": "reference-only",
+  "scope": {
+    "kind": "project",
+    "targetRef": "ochun-shango-short"
+  },
+  "visualBibleAnchorId": "style-master",
+  "referenceImageIds": [
+    "ref-river-style",
+    "ref-fire-style"
+  ],
+  "assetRefs": [],
+  "visualLanguage": {
+    "shapeLanguage": "Naturalistic anatomy and believable proportions; avoid primitive geometric stand-ins for final characters.",
+    "surfaceModel": "physically-based",
+    "palette": [
+      "#173B3A",
+      "#D9A441",
+      "#B65A35",
+      "#F2D7A1"
+    ],
+    "materialGuidance": "Describe plausible base colour, roughness, metalness, subsurface response and wear as renderer-neutral intent; bind real material assets before claiming realization.",
+    "lightingGuidance": "Motivated environmental key and fill, physically plausible falloff, controlled highlights and stable exposure across adjacent shots.",
+    "textureGuidance": "Use scale-aware surface detail with consistent texel density; avoid visible texture swimming and abrupt detail changes.",
+    "detailLevel": "high",
+    "motionLanguage": "Grounded weight, readable anticipation and follow-through; character motion remains authored by the animation system, not inferred from this style profile.",
+    "compositingGuidance": "Preserve natural contrast and color relationships; avoid unintended halos, clipping, flicker and inconsistent depth treatment."
+  },
+  "continuity": {
+    "inheritGlobalAnchors": true,
+    "lockedProperties": [
+      "character identity",
+      "wardrobe silhouette",
+      "environment geography",
+      "palette",
+      "material response"
+    ],
+    "allowedVariations": [
+      "shot-specific exposure within approved range",
+      "motivated practical-light intensity"
+    ],
+    "overrideRequiresReason": true
+  },
+  "qualityGates": {
+    "identityConsistency": true,
+    "materialReadability": true,
+    "lightingContinuity": true,
+    "representativeFrameReview": true,
+    "notes": "Reference-only profile: renderer output and mobile performance have not yet been verified."
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jedl-pro-studio.local/contracts/style-package/0.1.0/schema.json",
+  "title": "JEDL StylePackage",
+  "description": "Engine-neutral visual direction profile. It describes intent and continuity; it does not execute shaders, code or renderer operations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "storyProjectId",
+    "familyId",
+    "name",
+    "status",
+    "scope",
+    "visualBibleAnchorId",
+    "visualLanguage",
+    "continuity",
+    "qualityGates"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "storyProjectId": {
+      "$ref": "#/$defs/id"
+    },
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reference-only",
+        "asset-bound",
+        "approved-asset",
+        "renderer-verified"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "targetRef"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "project",
+            "character",
+            "environment",
+            "prop",
+            "shot"
+          ]
+        },
+        "targetRef": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "visualBibleAnchorId": {
+      "$ref": "#/$defs/id"
+    },
+    "referenceImageIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "assetRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "visualLanguage": {
+      "$ref": "#/$defs/visualLanguage"
+    },
+    "continuity": {
+      "$ref": "#/$defs/continuity"
+    },
+    "qualityGates": {
+      "$ref": "#/$defs/qualityGates"
+    },
+    "renderEvidence": {
+      "$ref": "#/$defs/renderEvidence"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "asset-bound",
+              "approved-asset"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "assetRefs"
+        ],
+        "properties": {
+          "assetRefs": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "renderer-verified"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "renderEvidence"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "visualLanguage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shapeLanguage",
+        "surfaceModel",
+        "palette",
+        "materialGuidance",
+        "lightingGuidance",
+        "textureGuidance",
+        "detailLevel",
+        "motionLanguage",
+        "compositingGuidance"
+      ],
+      "properties": {
+        "shapeLanguage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "surfaceModel": {
+          "enum": [
+            "physically-based",
+            "hand-painted",
+            "cel-shaded",
+            "non-photorealistic",
+            "painterly",
+            "stop-motion",
+            "mixed",
+            "other"
+          ]
+        },
+        "palette": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/color"
+          }
+        },
+        "materialGuidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "lightingGuidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "textureGuidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "detailLevel": {
+          "enum": [
+            "minimal",
+            "medium",
+            "high",
+            "very-high",
+            "hero-detail"
+          ]
+        },
+        "motionLanguage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "compositingGuidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "continuity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inheritGlobalAnchors",
+        "lockedProperties",
+        "allowedVariations"
+      ],
+      "properties": {
+        "inheritGlobalAnchors": {
+          "const": true
+        },
+        "lockedProperties": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "allowedVariations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "overrideRequiresReason": {
+          "const": true
+        }
+      }
+    },
+    "qualityGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identityConsistency",
+        "materialReadability",
+        "lightingContinuity",
+        "representativeFrameReview"
+      ],
+      "properties": {
+        "identityConsistency": {
+          "type": "boolean"
+        },
+        "materialReadability": {
+          "type": "boolean"
+        },
+        "lightingContinuity": {
+          "type": "boolean"
+        },
+        "representativeFrameReview": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "renderEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "representativeFrameAssetIds",
+        "reviewedAt",
+        "reviewer",
+        "notes"
+      ],
+      "properties": {
+        "representativeFrameAssetIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    }
+  }
+}

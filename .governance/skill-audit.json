@@ -649,6 +649,75 @@
         "This Skill is guidance, not executable style packages or camera animation code.",
         "No physical render tests or mobile performance evidence were produced."
       ]
+    },
+    {
+      "task_id": "hito-4-stylepackage-cameratrack-contracts",
+      "status": "implementation-awaiting-ci",
+      "summary": "Defined renderer-independent StylePackage 0.1.0 and CameraTrack 0.1.0 contracts, initial style-family catalog plan retaining the 22-family target, example data, semantic validators and positive/negative tests. Camera shots cross-reference StoryScript camera events and Visual Bible shots on the same scene-local absolute microsecond clock.",
+      "consulted_skills": [
+        {
+          "id": "json-contracts",
+          "path": "skills/core/json-contracts/SKILL.md",
+          "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e"
+        },
+        {
+          "id": "procedural-animation",
+          "path": "skills/core/procedural-animation/SKILL.md",
+          "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b"
+        },
+        {
+          "id": "cinematography-editing",
+          "path": "skills/core/cinematography-editing/SKILL.md",
+          "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06"
+        },
+        {
+          "id": "render-qa-delivery",
+          "path": "skills/core/render-qa-delivery/SKILL.md",
+          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459"
+        }
+      ],
+      "applied_decisions": [
+        "StylePackage is descriptive, versioned and engine-neutral; it cannot execute code or imply renderer support.",
+        "The style catalog target remains 22; seven broad reference families are named and fifteen remain explicitly uncurated.",
+        "Renderer-verified status requires representative rendered-image evidence; reference-only is the example's honest status.",
+        "CameraTrack keyframes use integer microseconds from scene start and deterministic absolute-time evaluation.",
+        "Every camera shot must match its StoryScript camera.shot event and Visual Bible shot by scene, camera, start and duration.",
+        "Camera framing targets and keyframe targets must resolve to entities in the corresponding StoryScript scene.",
+        "No renderer, model, paid API, MCP service or runtime dependency is selected or added."
+      ],
+      "changed_files": [
+        "contracts/style-package/0.1.0/schema.json",
+        "contracts/style-package/0.1.0/example-style-package.json",
+        "contracts/style-package/0.1.0/catalog-plan.json",
+        "contracts/camera-track/0.1.0/schema.json",
+        "contracts/camera-track/0.1.0/example-camera-track.json",
+        "contracts/storyscript/0.1.0/example-project.json",
+        "scripts/validate_style_package.py",
+        "scripts/validate_camera_track.py",
+        "tests/test_style_package.py",
+        "tests/test_camera_track.py",
+        "docs/architecture/HITO4_STYLE_CAMERA_CONTRACTS.md",
+        ".github/workflows/project-core.yml",
+        "README.md",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "validation": {
+        "status": "pending-github-actions",
+        "required": [
+          "Task-specific Skill gate prepare/validate",
+          "Draft 2020-12 schema and semantic validation for StylePackage and CameraTrack",
+          "Positive and negative Python tests",
+          "Existing StoryScript and Visual Bible validation and tests",
+          "Python syntax, tracked JSON syntax, npm check and npm test"
+        ],
+        "note": "No test or CI result is claimed before GitHub Actions reports the PR head SHA."
+      },
+      "limitations": [
+        "Seven named families are initial references only; fifteen of the 22 target families remain to be curated.",
+        "No actual render, material implementation, camera runtime, mobile benchmark or export has been produced.",
+        "Schema and semantic validation cannot prove visual quality or device performance."
+      ]
     }
   ]
 }
