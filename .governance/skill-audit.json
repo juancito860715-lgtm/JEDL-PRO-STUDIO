@@ -3,7 +3,7 @@
   "completed_tasks": [
     {
       "task_id": "hito-5-render-adapters",
-      "status": "implementation-awaiting-ci",
+      "status": "ci-passed-pr-open",
       "summary": "Implement a normalized StoryScript + Visual Bible + StylePackage + CameraTrack render plan; PlayCanvas 3D and PixiJS 2D/2.5D adapters; an independent FFmpeg/ffprobe process bridge; and a registry that keeps Three.js/Babylon.js comparison-only. Host injects runtime modules and offline asset resolvers; no duplicate runtimes or native binaries are bundled.",
       "consulted_skills": [
         {
@@ -134,15 +134,32 @@
         ".governance/skill-audit.json"
       ],
       "validation": {
-        "status": "pending-github-actions",
+        "status": "passed-on-pr-head",
         "required": [
           "Skill gate prepare/validate",
-          "Adapter tests",
-          "Existing contract validators and tests",
-          "npm check",
+          "StoryScript/Visual Bible/StylePackage/CameraTrack validators",
+          "Python syntax and JSON checks",
+          "npm run check",
           "npm test"
         ],
-        "limitations": "No physical device render, thermal benchmark, real FFmpeg binary execution or MP4 output is claimed."
+        "results": {
+          "skill_governance": {
+            "run_id": 46575017141,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46575017141",
+            "conclusion": "success"
+          },
+          "project_core": {
+            "run_id": 46575017136,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46575017136",
+            "conclusion": "success"
+          },
+          "third_party_skill_audit": {
+            "run_id": 46575017142,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46575017142",
+            "conclusion": "success"
+          }
+        },
+        "note": "An initial run exposed four test expectation/assertion failures. Assertions were corrected to inspect structured diagnostics and the actual ease-out interpolation. All three workflows passed on PR head fa96c4d71e768471f891502fc4c3fe155136c002. The audit evidence update is a new commit and must be revalidated on its final PR head."
       },
       "limitations": [
         "Host must supply PlayCanvas 2.24.2 and PixiJS 8.23.0 and an offline asset resolver.",
@@ -150,7 +167,31 @@
         "FFmpeg/ffprobe requires a separately provisioned process bridge and audited build configuration.",
         "No real iPhone/Android output or performance evidence is claimed by CI.",
         "Read-only implementation inspection preceded the task preflight record; no source code was executed or modified before branch creation."
-      ]
+      ],
+      "ci": {
+        "status": "success-on-pr-head",
+        "validated_sha": "fa96c4d71e768471f891502fc4c3fe155136c002",
+        "runs": [
+          {
+            "name": "Project core and architecture validation",
+            "run_id": 46575017136,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46575017136",
+            "conclusion": "success"
+          },
+          {
+            "name": "Skill governance gate",
+            "run_id": 46575017141,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46575017141",
+            "conclusion": "success"
+          },
+          {
+            "name": "Third-party Skill audit",
+            "run_id": 46575017142,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46575017142",
+            "conclusion": "success"
+          }
+        ]
+      }
     },
     {
       "task_id": "hito-5-skill-audit-classification",
