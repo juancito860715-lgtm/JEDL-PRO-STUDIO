@@ -80,8 +80,9 @@ def main() -> int:
                 if sha(p.read_bytes()) != f.get("sha256"): errors.append(f"{e['id']}: copied file SHA-256 mismatch {f['path']}")
                 copied.append(f["path"])
             lic_path=safe_file(e["license_local_path"]) if e.get("license_local_path") else None
-            lic_text=read_text(lic_path) if lic_path else ""
-            lic_ok=bool(lic_text) and sha(lic_text.encode())==e.get("license_sha256")
+            lic_bytes=lic_path.read_bytes() if lic_path and lic_path.is_file() else b""
+            lic_text=lic_bytes.decode("utf-8","replace")
+            lic_ok=bool(lic_bytes) and sha(lic_bytes)==e.get("license_sha256")
             findings=[]
             for key,pat in PATTERNS.items():
                 matches=list(re.finditer(pat,content,re.I))
