@@ -1,7 +1,7 @@
 # JEDL AI Capability Catalog
 
 **Review date:** 2026-11-30  
-**Status:** research catalog; no model is installed, executed, purchased or approved by this document.
+**Status:** research catalog; no model is installed, executed, purchased or approved by this document. CI validation is enforced by the Hito 5 governance workflow while this milestone is stacked.
 
 This catalog covers the entire production pipeline—not only Three.js. The machine-readable source of truth is [ai-capability-catalog.json](./ai-capability-catalog.json).
 
