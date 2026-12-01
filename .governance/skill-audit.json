@@ -89,7 +89,7 @@
     },
     {
       "task_id": "hito-1-arquitectura-general",
-      "status": "contract-validation-ci-pending",
+      "status": "ci-passed-pr-open",
       "summary": "Defined the engine-neutral product architecture, module boundaries, StoryScript 0.1.0 schema and example, adapter contract, technology candidate matrix, mobile capability model and phased roadmap. Skills were read as references only; no runtime engine, dependency, model, provider or paid service was installed or integrated.",
       "consulted_skills": [
         {
@@ -193,14 +193,35 @@
       ],
       "validation": {
         "local_preflight_prepare": "Prepare selection executed in an isolated local reconstruction; GitHub Actions remains authoritative.",
-        "json_syntax": "GitHub Actions Skill governance gate passed for the current branch revision.",
-        "json_schema": "Dedicated Draft 2020-12 validator and semantic reference checks added; workflow run pending."
+        "json_syntax": "PASS: Skill governance gate run 46557710153 on SHA 687f2aa1eb43d20ba35515e29d830036ee0b0dfb.",
+        "json_schema": "PASS: Draft 2020-12 schema check, example validation and semantic asset/character/camera/audio/subtitle/time-bound checks passed in run 46557710094 on SHA 687f2aa1eb43d20ba35515e29d830036ee0b0dfb.",
+        "skill_audit": "PASS: third-party Skill and AI provider audit run 46557710072 on SHA 687f2aa1eb43d20ba35515e29d830036ee0b0dfb."
       },
       "limitations": [
         "No renderer or engine has been selected; candidates require license, runtime and device evidence.",
         "No application runtime, editor, capture or export feature is implemented by this architecture PR.",
         "Semantic cross-reference and event-conflict validation will be implemented in the project core milestone."
-      ]
+      ],
+      "ci": {
+        "skill_governance": {
+          "run_id": 46557710153,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46557710153",
+          "conclusion": "success",
+          "sha": "687f2aa1eb43d20ba35515e29d830036ee0b0dfb"
+        },
+        "storyscript_contract": {
+          "run_id": 46557710094,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46557710094",
+          "conclusion": "success",
+          "sha": "687f2aa1eb43d20ba35515e29d830036ee0b0dfb"
+        },
+        "third_party_skill_audit": {
+          "run_id": 46557710072,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46557710072",
+          "conclusion": "success",
+          "sha": "687f2aa1eb43d20ba35515e29d830036ee0b0dfb"
+        }
+      }
     }
   ]
 }
