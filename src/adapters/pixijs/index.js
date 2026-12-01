@@ -29,9 +29,9 @@ export function createPixiAdapter({ PIXI, resolveAsset, applyStyle, container, w
         const texture = getTexture(resource);
         if (!texture) throw new Error(`PixiJS resolver did not return a texture for asset "${item.asset.id}".`);
         const firstActive = plan.activeAnimations.find((event) => event.targetId === item.refId);
-        const firstFrames = firstActive ? resource?.animations?.[firstActive.clip] : null;
-        const sprite = Array.isArray(firstFrames) && typeof PIXI.AnimatedSprite === "function"
-          ? new PIXI.AnimatedSprite(firstFrames)
+        const availableFrames = firstActive ? resource?.animations?.[firstActive.clip] : Object.values(resource?.animations ?? {}).find(Array.isArray);
+        const sprite = Array.isArray(availableFrames) && typeof PIXI.AnimatedSprite === "function"
+          ? new PIXI.AnimatedSprite(availableFrames)
           : new PIXI.Sprite(texture);
         sprite.name = item.id;
         sprite.anchor?.set?.(0.5);
