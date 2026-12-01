@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "character-sourcing-route-a-b",
-  "task": "Evaluar en orden la obtención de dos GLB CC0 y la generación procedural con Blender headless, aplicando sin cambios los criterios de AUDIOVISUAL_ACCEPTANCE.md: armature, skin weights, tres clips nombrados con duración, PlayCanvas 2.24.2 y procedencia; documentar el bloqueo si ninguna ruta produce dos activos validados.",
+  "task_id": "character-sourcing-route-a-python-dns-manual",
+  "task": "Reintentar Ruta A usando Python urllib/socket. Si la resolución DNS falla en los tres hosts requeridos, registrar literalmente la salida y pasar a carga manual; no eludir DNS. Actualizar el informe y PR #17 sin descargar por espejos, sin inventar URLs/licencias/hashes y sin iniciar render.",
   "status": "approved",
-  "exception_reason": "El entorno de esta sesión no contiene un checkout local completo y no resuelve DNS para descargar los GLB; por ello no se pudo ejecutar prepare localmente sobre un clon. El workflow project-core.yml recalcula prepare en GitHub Actions desde el checkout real del PR y valida este registro. No se inspeccionó ni ejecutó código de aplicación antes de esta aprobación; solo se consultaron metadatos, documentos de aceptación, gobernanza y Skills.",
+  "exception_reason": "No hay checkout local completo para ejecutar skill_gate.py prepare en esta sesión. La aprobación queda documentada para que el workflow del PR recalcule y valide el preflight desde el checkout real. Antes de actualizar artefactos se consultaron AGENTS.md, el informe, el criterio de aceptación y tres Skills completas; no se leyó ni ejecutó código de aplicación.",
   "intended_changes": [
     ".governance/preflight.json",
     ".governance/skill-audit.json",
@@ -11,71 +11,41 @@
   ],
   "risk_level": "high",
   "tests_required": [
-    "GitHub Actions: skill_gate.py prepare y validate en el checkout real del PR",
-    "Validación JSON sintáctica de reports/character-sourcing-failure.json",
-    "Comprobar que criteria_version contiene el SHA-256 exacto de docs/architecture/AUDIOVISUAL_ACCEPTANCE.md en main",
-    "Confirmar que no se añadieron GLB, scripts de generación ni placeholders y que el informe no declara éxito parcial"
+    "Skill governance prepare/validate en GitHub Actions sobre el SHA final del PR",
+    "Validación JSON sintáctica del informe y los manifiestos",
+    "Confirmar que el informe contiene las tres salidas DNS literales y no inventa href, licencia literal, SHA-256 ni resultados GLB",
+    "Confirmar que no se añadieron GLB ni se inició render"
   ],
   "consulted_skills": [
     {
       "id": "character-rigging-animation",
       "path": "skills/core/character-rigging-animation/SKILL.md",
       "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
-      "applied_guidance": "Exigir esqueleto de deformación real, jerarquía de huesos, pesos de piel, clips reutilizables y validación independiente del GLB exportado.",
+      "applied_guidance": "Validar armature de deformación, jerarquía, skin weights, inverse bind matrices y clips en los bytes GLB exportados; no inferir rigging por descripciones.",
       "applies_to": [
         "reports/character-sourcing-failure.json"
       ],
-      "evidence_summary": "Contenido completo de la Skill leído desde la ruta real en main; gobierna los criterios de armature, skinning y clips."
+      "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna los criterios de inspección de rig, skinning y clips."
     },
     {
       "id": "production-pipeline-asset-management",
       "path": "skills/core/production-pipeline-asset-management/SKILL.md",
       "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
-      "applied_guidance": "Registrar fuente, derivados, licencia, versiones, hashes, dependencias y restricciones; mantener el inventario reproducible.",
+      "applied_guidance": "Registrar fuentes, derivados, licencias, hashes y dependencias; mantener ingest y publicación reproducibles.",
       "applies_to": [
         "reports/character-sourcing-failure.json"
       ],
-      "evidence_summary": "Contenido completo de la Skill leído desde la ruta real en main; aplicado al registro de procedencia y ausencia de hashes cuando no hay bytes."
+      "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna procedencia y registro de los archivos recibidos manualmente."
     },
     {
       "id": "security-supply-chain",
       "path": "skills/core/security-supply-chain/SKILL.md",
       "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-      "applied_guidance": "Confirmar fuente canónica y licencia; no incorporar assets de terceros ni confiar en metadatos sin revisar los bytes y su procedencia.",
+      "applied_guidance": "Verificar fuente canónica, licencia y SHA-256 antes de incorporar assets de terceros; rechazar licencias ambiguas y conservar avisos.",
       "applies_to": [
         "reports/character-sourcing-failure.json"
       ],
-      "evidence_summary": "Contenido completo de la Skill leído desde la ruta real en main; aplicado a la verificación CC0 y al bloqueo de descarga."
-    },
-    {
-      "id": "video-engineering",
-      "path": "skills/core/video-engineering/SKILL.md",
-      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "No declarar una ruta validada sin reabrir e inspeccionar el archivo real; registrar versiones, hashes y evidencia de validación independiente.",
-      "applies_to": [
-        "reports/character-sourcing-failure.json"
-      ],
-      "evidence_summary": "Contenido completo de la Skill leído desde la ruta real en main; aplicado al principio de no declarar éxito sin artefactos verificables."
-    },
-    {
-      "id": "render-qa-delivery",
-      "path": "skills/core/render-qa-delivery/SKILL.md",
-      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Definir los controles antes de renderizar y mantener evidencia reproducible; no sustituir la inspección independiente por afirmaciones o pruebas simuladas.",
-      "applies_to": [
-        "reports/character-sourcing-failure.json"
-      ],
-      "evidence_summary": "Contenido completo de la Skill leído desde la ruta real en main; aplicado a la decisión de detener la prueba de render."
-    },
-    {
-      "id": "playcanvas-engine-reference",
-      "path": "skills/imported/playcanvas-engine/SKILL.md",
-      "sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
-      "applied_guidance": "Inspeccionar la jerarquía skinned, los joints y los clips reales del GLB; no inferir compatibilidad PlayCanvas a partir del nombre o metadatos del modelo.",
-      "applies_to": [
-        "reports/character-sourcing-failure.json"
-      ],
-      "evidence_summary": "Contenido completo de la Skill importada leído desde la ruta real en main; aplicado al requisito de validar en PlayCanvas 2.24.2."
+      "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna el control de licencia y la prohibición de importar activos no verificados."
     }
   ]
 }
