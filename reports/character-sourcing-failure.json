@@ -1,0 +1,29 @@
+{
+  "criteria_version": "AUDIOVISUAL_ACCEPTANCE.md@ce35dbce7bf26e2cee76cfdff1c43ea0998d5605e52739c59aa6a73662596ea8",
+  "attempts": [
+    {
+      "route": "A",
+      "status": "failed",
+      "failed_criteria": [
+        "No se descargaron los dos archivos GLB; no existen bytes locales sobre los que calcular SHA-256.",
+        "No se pudo inspeccionar directamente el armature ni los skin weights de ninguno de los dos GLB.",
+        "No se pudieron leer del binario los nombres exactos ni las duraciones de los clips.",
+        "No se ejecutó la carga en PlayCanvas 2.24.2.",
+        "No se pudo verificar visualmente la identidad y calidad de los dos personajes en el runtime objetivo."
+      ],
+      "root_cause": "El entorno de ejecución no puede resolver el host de descarga: `curl: (6) Could not resolve host: files.innerscene.com`. El mismo error se reprodujo al intentar acceder a la URL de descarga de Maya y a la de Sam.",
+      "evidence": "Se identificaron dos candidatos en las páginas originales del proveedor: Maya (https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-maya-3d-person-animated-1499b2fd) y Sam (https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-sam-3d-person-animated-dc23800f). Ambas páginas declaran CC0, identifican el origen como Innerscene adaptado de MakeHuman CC0, y describen un personaje skinned con rig y siete clips locomotores nombrados. Los enlaces de descarga redirigieron a https://files.innerscene.com/library/locomotion-collection-maya-3d-person-animated-1499b2fd/565cfb8a45b8a67a79c4/locomotion-collection-maya-3d-person-animated.glb y https://files.innerscene.com/library/locomotion-collection-sam-3d-person-animated-dc23800f/735aec6a564c1def48e8/locomotion-collection-sam-3d-person-animated.glb; ambos intentos de descarga terminaron con el error DNS literal indicado. Las páginas afirman que cada clip registra duración, pero los valores no pudieron verificarse en los binarios. No se asignan hashes ficticios.",
+      "remediation": "Reintentar desde un entorno que resuelva DNS y permita descargar los dos archivos originales de files.innerscene.com. Calcular SHA-256 sobre los bytes descargados e inspeccionar los GLB completos. Mantener exactamente los criterios actuales y ejecutar la carga en PlayCanvas 2.24.2."
+    },
+    {
+      "route": "B",
+      "status": "not_attempted",
+      "failed_criteria": [],
+      "root_cause": "El ejecutable Blender no está instalado en el entorno. La comprobación `command -v blender` no devolvió una ruta y el registro del shell fue `BLENDER=not installed`. Sin Blender headless no se puede ejecutar el generador, exportar los GLB ni comprobar los resultados.",
+      "evidence": "Salida literal de la comprobación local: `BLENDER=not installed`. No se creó ni ejecutó un script procedural y no se generaron archivos GLB.",
+      "remediation": "Proporcionar un entorno con Blender instalado y ejecutable en modo headless. Después ejecutar un generador reproducible y validar los GLB exportados con un validador glTF y PlayCanvas 2.24.2, manteniendo los mismos criterios. La calidad estética y la reconocibilidad deben evaluarse por separado; no se considerarán aprobadas automáticamente."
+    }
+  ],
+  "blocking_condition": "No se dispone de los bytes de los dos GLB de la Ruta A por el error DNS literal y la Ruta B no pudo iniciarse porque Blender headless no está instalado. Por tanto, no hay dos archivos que puedan pasar la inspección de rig, skin weights, clips, carga PlayCanvas, procedencia completa y revisión visual. No existe éxito parcial ni se autoriza la prueba de render.",
+  "next_decision_required": "Habilitar acceso de descarga a los dos GLB originales o proporcionar un entorno de trabajo con red disponible y Blender headless. No se requiere ni se toma una decisión sobre cambiar el criterio de reconocibilidad. Cuando una ruta produzca dos personajes que superen todos los criterios, detenerse y solicitar aprobación antes de la prueba de render."
+}
