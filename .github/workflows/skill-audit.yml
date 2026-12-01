@@ -1,0 +1,27 @@
+name: Third-party Skill audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "skills/pending-review/**"
+      - "scripts/audit_skills.py"
+      - ".github/workflows/skill-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run read-only license, duplicate, security and compatibility triage
+        run: python scripts/audit_skills.py
+      - name: Upload machine-readable audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: third-party-skill-audit
+          path: artifacts/skill-audit-report.json
+          if-no-files-found: error
