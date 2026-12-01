@@ -148,6 +148,7 @@ export function compileRenderPlan({ storyScript, visualBible, stylePackages, cam
   });
 
   const activeAnimations = scene.events.filter((event) => event.type === "character.animation" && activeAt(event, timeUs)).map((event) => clone(event));
+  const activeTransforms = [...scene.events].filter((event) => event.type === "character.transform" && event.atUs <= timeUs).sort((a, b) => a.atUs - b.atUs || a.id.localeCompare(b.id)).reduce((latest, event) => { latest.set(event.targetId, clone(event)); return latest; }, new Map());
   const audioCues = scene.events.filter((event) => event.type === "audio.cue" && activeAt(event, timeUs)).map((event) => clone(event));
   const subtitles = scene.events.filter((event) => event.type === "subtitle.cue" && activeAt(event, timeUs)).map((event) => clone(event));
   const camera = evaluateCameraKeyframes(cameraShot, timeUs);
@@ -169,6 +170,7 @@ export function compileRenderPlan({ storyScript, visualBible, stylePackages, cam
     stylePackage: clone(stylePackage),
     visualBible: Object.freeze({ id: visualBible.id, sourceMode: visualBible.sourceMode, seed: visualBible.seed, anchors: Object.freeze(resolvedAnchors) }),
     activeAnimations: Object.freeze(activeAnimations),
+    activeTransforms: Object.freeze([...activeTransforms.values()]),
     audioCues: Object.freeze(audioCues),
     subtitles: Object.freeze(subtitles),
     warnings: Object.freeze(warnings),
