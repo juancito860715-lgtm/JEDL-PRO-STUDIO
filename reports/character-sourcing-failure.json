@@ -5,15 +5,17 @@
       "route": "A",
       "status": "failed",
       "failed_criteria": [
-        "No se descargaron los dos archivos GLB; no existen bytes locales sobre los que calcular SHA-256.",
-        "No se pudo inspeccionar directamente el armature ni los skin weights de ninguno de los dos GLB.",
-        "No se pudieron leer del binario los nombres exactos ni las duraciones de los clips.",
-        "No se ejecutó la carga en PlayCanvas 2.24.2.",
-        "No se pudo verificar visualmente la identidad y calidad de los dos personajes en el runtime objetivo."
+        "La resolución DNS falló para los tres hosts solicitados; no se pudo abrir la página original de Maya ni la de Sam con urllib.request.",
+        "No se obtuvo el enlace de descarga real extrayéndolo del HTML original.",
+        "No se guardó texto literal de licencia CC0 y uso comercial; licencia no verificada para esta ejecución.",
+        "No se descargaron los dos GLB ni se pudo verificar cabecera, tamaño razonable o SHA-256.",
+        "No se inspeccionaron los armatures ni los pesos de piel de ambos archivos.",
+        "No se verificaron tres clips nombrados con duración declarada por personaje.",
+        "No se ejecutó carga en PlayCanvas 2.24.2 ni revisión visual de reconocibilidad."
       ],
-      "root_cause": "El entorno de ejecución no puede resolver el host de descarga: `curl: (6) Could not resolve host: files.innerscene.com`. El mismo error se reprodujo al intentar acceder a la URL de descarga de Maya y a la de Sam.",
-      "evidence": "Se identificaron dos candidatos en las páginas originales del proveedor: Maya (https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-maya-3d-person-animated-1499b2fd) y Sam (https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-sam-3d-person-animated-dc23800f). Ambas páginas declaran CC0, identifican el origen como Innerscene adaptado de MakeHuman CC0, y describen un personaje skinned con rig y siete clips locomotores nombrados. Los enlaces de descarga redirigieron a https://files.innerscene.com/library/locomotion-collection-maya-3d-person-animated-1499b2fd/565cfb8a45b8a67a79c4/locomotion-collection-maya-3d-person-animated.glb y https://files.innerscene.com/library/locomotion-collection-sam-3d-person-animated-dc23800f/735aec6a564c1def48e8/locomotion-collection-sam-3d-person-animated.glb; ambos intentos de descarga terminaron con el error DNS literal indicado. Las páginas afirman que cada clip registra duración, pero los valores no pudieron verificarse en los binarios. No se asignan hashes ficticios.",
-      "remediation": "Reintentar desde un entorno que resuelva DNS y permita descargar los dos archivos originales de files.innerscene.com. Calcular SHA-256 sobre los bytes descargados e inspeccionar los GLB completos. Mantener exactamente los criterios actuales y ejecutar la carga en PlayCanvas 2.24.2."
+      "root_cause": "La prueba DNS ejecutada con Python (socket.getaddrinfo) falló para los tres hosts con el mismo error literal: `gaierror(-3, 'Temporary failure in name resolution')`. Hosts: www.innerscene.com, files.innerscene.com y github.com. Según la instrucción del usuario, se detuvo el acceso de red y no se intentó resolver mediante IP, espejo ni otro mecanismo.",
+      "evidence": "Salida literal de Python:\n`www.innerscene.com FALLO: gaierror(-3, 'Temporary failure in name resolution')`\n`files.innerscene.com FALLO: gaierror(-3, 'Temporary failure in name resolution')`\n`github.com FALLO: gaierror(-3, 'Temporary failure in name resolution')`\nLa prueba no obtuvo HTML de las páginas originales, no extrajo href de descarga y no descargó archivos. Los enlaces a las páginas originales ya registrados en el informe anterior son referencias de candidatos, no evidencia de que se hayan podido abrir en esta ejecución. La afirmación anterior de que las páginas mostraban CC0 no se considera verificación suficiente para esta solicitud porque no se conservó texto literal de licencia ni declaración de uso comercial. No existen bytes GLB locales; no se calculó SHA-256 ni se inspeccionaron cabecera, tamaño, armature, skin weights, clips o carga PlayCanvas.",
+      "remediation": "Continuar por la ruta de carga manual indicada por el usuario: aportar los dos GLB originales de Maya y Sam y evidencia de sus páginas originales que muestre literalmente CC0 y permiso de uso comercial. No aceptar archivos sin procedencia/licencia verificable. Tras recibirlos, guardar los originales en assets/characters/ con sus nombres originales, calcular SHA-256 sobre los bytes recibidos, comprobar cabecera GLB y tamaño, inspeccionar rig/skin/clips, validar PlayCanvas 2.24.2 y registrar todos los resultados. No cambiar los criterios."
     },
     {
       "route": "B",
@@ -24,6 +26,6 @@
       "remediation": "Proporcionar un entorno con Blender instalado y ejecutable en modo headless. Después ejecutar un generador reproducible y validar los GLB exportados con un validador glTF y PlayCanvas 2.24.2, manteniendo los mismos criterios. La calidad estética y la reconocibilidad deben evaluarse por separado; no se considerarán aprobadas automáticamente."
     }
   ],
-  "blocking_condition": "No se dispone de los bytes de los dos GLB de la Ruta A por el error DNS literal y la Ruta B no pudo iniciarse porque Blender headless no está instalado. Por tanto, no hay dos archivos que puedan pasar la inspección de rig, skin weights, clips, carga PlayCanvas, procedencia completa y revisión visual. No existe éxito parcial ni se autoriza la prueba de render.",
-  "next_decision_required": "Habilitar acceso de descarga a los dos GLB originales o proporcionar un entorno de trabajo con red disponible y Blender headless. No se requiere ni se toma una decisión sobre cambiar el criterio de reconocibilidad. Cuando una ruta produzca dos personajes que superen todos los criterios, detenerse y solicitar aprobación antes de la prueba de render."
+  "blocking_condition": "La prueba DNS Python falló para www.innerscene.com, files.innerscene.com y github.com con `gaierror(-3, 'Temporary failure in name resolution')`. No se pudo recuperar HTML ni descargar los GLB; no hay archivos para comprobar. La Ruta A automatizada está bloqueada y requiere carga manual con evidencia literal de licencia. La Ruta B sigue not_attempted porque Blender no está instalado. No existe éxito parcial ni se autoriza render.",
+  "next_decision_required": "El usuario debe aportar mediante carga manual los dos GLB originales y evidencia de las páginas originales con el texto literal de CC0 y uso comercial. Una vez recibidos, validar los archivos sin alterar criterios y detenerse para aprobación antes de cualquier prueba de render."
 }
