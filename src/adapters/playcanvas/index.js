@@ -94,6 +94,7 @@ export function createPlayCanvasAdapter({ pc, app, resolveAsset, applyStyle }) {
       await renderAt(plan.timeUs);
       return Object.freeze({ adapter: "playcanvas-3d", sceneId: plan.sceneId, renderAt, dispose });
     } catch (error) {
+      app.root.removeChild(root);
       root.destroy?.();
       throw error;
     }
