@@ -1,5 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "completed_tasks": [],
-  "note": "Append a completed task summary after implementation; do not store secrets or private reasoning."
+  "completed_tasks": [
+    {
+      "task_id": "hito-5-skill-audit-classification",
+      "status": "implementation-submitted-ci-pending",
+      "summary": "Added a read-only audit pipeline for the 117-entry pending-review manifest. The CI-generated artifact classifies production domains, checks copied-file hashes, verifies local root-license hash evidence, detects exact and whitespace-normalized duplicates, and flags shell/process, destructive/privileged, network, credential and dependency-installation patterns. Every imported Skill remains unapproved and requires human review.",
+      "changed_files": [
+        "scripts/audit_skills.py",
+        ".github/workflows/skill-audit.yml",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "limitations": [
+        "The audit script performs static keyword triage; it does not prove safety.",
+        "A root repository license does not establish rights for every nested asset, model, dependency or copied example.",
+        "Runtime compatibility needs environment-specific execution and manual verification.",
+        "No third-party Skill is promoted automatically."
+      ]
+    }
+  ]
 }
