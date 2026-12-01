@@ -1,6 +1,7 @@
 # Engine and technology inventory — Hito 3
 
 **Review date:** 2026-11-30  
+**Detailed audit:** [Engine candidate audit and benchmark evidence](ENGINE_CANDIDATE_AUDIT.md)  
 **Status:** evidence-based candidate assessment updated with independent 2026 benchmarks and official engine Skills; no renderer or production dependency is selected or integrated.  
 **Policy:** baseline must work without subscriptions, paid APIs, credits or hosted GPU services. A free source license does not prove that every codec, model, asset, exporter or commercial use is free.
 
