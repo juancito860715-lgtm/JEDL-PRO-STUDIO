@@ -1,0 +1,835 @@
+{
+  "schema_version": "1.0.0",
+  "title": "JEDL AI capability catalog",
+  "reviewed_on": "2026-11-30",
+  "purpose": "Decision catalog for production AI capabilities across mobile, local workstation, hosted compute and commercial APIs. It is not an installation manifest and never authorizes network calls, purchases, uploads or model execution.",
+  "policy": {
+    "default_execution": "local_or_offline_after_all_required_weights_and_dependencies_are_downloaded",
+    "no_paid_calls_without_explicit_approval": true,
+    "no_uploads_of_reference_media_without_explicit_approval": true,
+    "no_auto_install_or_auto_execute": true,
+    "no_credentials_in_client_or_repository": true,
+    "model_weights_are_not_the_same_as_source_code": true,
+    "open_weights_do_not_imply_commercial_rights": true,
+    "mobile_target": "iPhone and Android; actual feasibility must be benchmarked on the exact device, OS, RAM and accelerator"
+  },
+  "hardware_tiers": [
+    {
+      "id": "phone_edge",
+      "description": "Modern phone NPU/GPU/CPU; suitable only for compact quantized models and tasks explicitly optimized for mobile. Memory and thermal limits dominate."
+    },
+    {
+      "id": "desktop_8_12gb",
+      "description": "Desktop/laptop with approximately 8–12 GB GPU memory; compact image/audio models and selected quantized models."
+    },
+    {
+      "id": "desktop_16_24gb",
+      "description": "Desktop GPU with approximately 16–24 GB VRAM; many image models, selected video/audio models and moderate 3D generation."
+    },
+    {
+      "id": "workstation_24_48gb",
+      "description": "Workstation GPU with approximately 24–48 GB VRAM; demanding video and 3D generation, often with offload and quantization."
+    },
+    {
+      "id": "server_80gb_plus",
+      "description": "High-memory accelerator or multi-GPU server; large video/3D models, training and high-throughput serving."
+    }
+  ],
+  "execution_classes": [
+    {
+      "id": "local_offline",
+      "meaning": "Inference runs on user-controlled hardware. After weights, runtime and dependencies are downloaded, network access can be disabled if the application has no remote dependency."
+    },
+    {
+      "id": "local_with_optional_cloud",
+      "meaning": "A local path exists, but a product may offer optional cloud generation, sync, telemetry or hosted model calls. Disable and audit those paths."
+    },
+    {
+      "id": "hosted_free_quota",
+      "meaning": "Runs on third-party infrastructure with account eligibility, queueing, quotas, limits or changing free allowances. Not offline or guaranteed."
+    },
+    {
+      "id": "hosted_paid",
+      "meaning": "Runs on third-party infrastructure and requires API billing, subscription, credits or metered compute."
+    },
+    {
+      "id": "framework_only",
+      "meaning": "Coordinates or exposes capabilities but does not include model weights or grant inference compute."
+    }
+  ],
+  "entries": [
+    {
+      "id": "gemma-3n-e2b-e4b",
+      "kind": "model",
+      "capability": [
+        "language",
+        "vision_audio_understanding"
+      ],
+      "model_family": "Gemma 3n E2B / E4B",
+      "weight_status": "open_weights",
+      "execution": [
+        "local_offline"
+      ],
+      "hardware_tier": [
+        "phone_edge",
+        "desktop_8_12gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "no_per_request_fee_after_download",
+      "mobile_fit": "candidate_for_on_device_inference; validate supported runtime, memory, quantization and device-specific performance",
+      "license_review": "Google Gemma terms and acceptable-use policies apply; do not label as unrestricted OSI open source",
+      "production_role": "story planning, dialogue drafts, shot-list and JSON generation, lightweight multimodal understanding",
+      "caveats": "The model family is designed for mobile/edge use, but that does not prove support or acceptable speed on every iPhone/Android device.",
+      "sources": [
+        "https://gemma.ai/models/",
+        "https://ai.google.dev/gemma/docs"
+      ]
+    },
+    {
+      "id": "qwen3-small",
+      "kind": "model",
+      "capability": [
+        "language",
+        "reasoning",
+        "structured_json"
+      ],
+      "model_family": "Qwen3 small variants",
+      "weight_status": "open_weights_variant_specific",
+      "execution": [
+        "local_offline",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "phone_edge",
+        "desktop_8_12gb",
+        "desktop_16_24gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; hosted_routes_may_be_metered",
+      "mobile_fit": "small quantized variants are plausible candidates; benchmark before adoption",
+      "license_review": "Check exact variant/model card and license; do not assume every Qwen release has identical terms",
+      "production_role": "director agent, script/event JSON, validation explanations, task decomposition",
+      "caveats": "Hosted endpoints are a separate execution route and may be paid; open weights do not remove local RAM/compute requirements.",
+      "sources": [
+        "https://huggingface.co/Qwen",
+        "https://github.com/QwenLM"
+      ]
+    },
+    {
+      "id": "whisper",
+      "kind": "model",
+      "capability": [
+        "transcription",
+        "timestamps",
+        "multilingual_speech"
+      ],
+      "model_family": "Whisper tiny/base/small/medium/large/turbo",
+      "weight_status": "downloadable_weights",
+      "execution": [
+        "local_offline",
+        "hosted_paid_via_third_parties"
+      ],
+      "hardware_tier": [
+        "phone_edge",
+        "desktop_8_12gb",
+        "desktop_16_24gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download",
+      "mobile_fit": "tiny/base are the realistic starting point for constrained devices; mobile runtime integration and speed require testing",
+      "license_review": "Whisper repository is MIT; source audio rights, speaker consent and transcript handling remain separate",
+      "production_role": "dialogue transcription, subtitle draft, timing alignment and searchable audio",
+      "caveats": "Official approximate VRAM guidance: tiny/base about 1 GB, small 2 GB, medium 5 GB, large 10 GB, turbo 6 GB. These are GPU estimates, not phone RAM guarantees.",
+      "sources": [
+        "https://github.com/openai/whisper"
+      ]
+    },
+    {
+      "id": "piper-tts",
+      "kind": "model_and_runtime",
+      "capability": [
+        "voice_synthesis"
+      ],
+      "model_family": "Piper TTS",
+      "weight_status": "open_source_runtime_voice_models_separate",
+      "execution": [
+        "local_offline"
+      ],
+      "hardware_tier": [
+        "phone_edge",
+        "desktop_8_12gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "no_per_request_fee_after_download",
+      "mobile_fit": "potentially suitable through a packaged native runtime; integration and voice quality must be tested",
+      "license_review": "Check current Piper code license and each voice model's individual license, attribution and commercial terms",
+      "production_role": "offline narration and dialogue scratch tracks",
+      "caveats": "The engine license does not automatically license every voice. Voice likeness/consent and synthetic-voice disclosure rules still apply.",
+      "sources": [
+        "https://github.com/rhasspy/piper"
+      ]
+    },
+    {
+      "id": "stable-diffusion-15-sdxl",
+      "kind": "model",
+      "capability": [
+        "image_generation",
+        "image_variation"
+      ],
+      "model_family": "Stable Diffusion 1.5 / SDXL",
+      "weight_status": "downloadable_weights",
+      "execution": [
+        "local_offline",
+        "hosted_free_quota",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "desktop_16_24gb",
+        "workstation_24_48gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; hosted_compute_may_cost",
+      "mobile_fit": "not a practical native phone default; use pre-rendered assets or a remote service only when approved",
+      "license_review": "Review the exact checkpoint, VAE, LoRA, ControlNet, dataset and model license; variants differ",
+      "production_role": "concept art, backgrounds, props, storyboards and image references",
+      "caveats": "ComfyUI supports many image model families, but the UI/backend is not itself a model or a guarantee of free GPU compute.",
+      "sources": [
+        "https://github.com/Comfy-Org/ComfyUI"
+      ]
+    },
+    {
+      "id": "wan-2-2-ti2v-5b",
+      "kind": "model",
+      "capability": [
+        "video_generation",
+        "image_to_video",
+        "text_to_video"
+      ],
+      "model_family": "Wan 2.2 TI2V-5B",
+      "weight_status": "open_weights",
+      "execution": [
+        "local_offline",
+        "hosted_free_quota",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_16_24gb",
+        "workstation_24_48gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; hosted_compute_may_cost",
+      "mobile_fit": "not phone-native; generate on a capable workstation or approved remote GPU",
+      "license_review": "Check the official model-specific license, checkpoints, text encoder, VAE and dependencies before commercial use",
+      "production_role": "short cinematic clips, image-to-video shots and motion studies",
+      "caveats": "Official project describes a 5B hybrid TI2V model capable of 720p/24fps and consumer GPU use such as RTX 4090. This is not an iPhone capability claim.",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2"
+      ]
+    },
+    {
+      "id": "wan-2-2-a14b",
+      "kind": "model",
+      "capability": [
+        "video_generation",
+        "text_to_video"
+      ],
+      "model_family": "Wan 2.2 A14B variants",
+      "weight_status": "open_weights",
+      "execution": [
+        "local_offline",
+        "hosted_free_quota",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "workstation_24_48gb",
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; hosted_compute_may_cost",
+      "mobile_fit": "not suitable for native phone execution",
+      "license_review": "Check exact T2V/I2V model card, weights and all dependencies; verify commercial-use clauses",
+      "production_role": "higher-capacity video generation where workstation/server compute exists",
+      "caveats": "Hardware needs vary substantially by variant, resolution, frame count, precision and offload. Do not infer 5B requirements for A14B.",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2"
+      ]
+    },
+    {
+      "id": "ltx-video-2x",
+      "kind": "model",
+      "capability": [
+        "video_generation",
+        "image_to_video",
+        "audio_video"
+      ],
+      "model_family": "LTX Video 2.x",
+      "weight_status": "open_weights_variant_and_license_check",
+      "execution": [
+        "local_offline",
+        "local_with_optional_cloud",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_16_24gb",
+        "workstation_24_48gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; optional hosted generation may be paid",
+      "mobile_fit": "not phone-native",
+      "license_review": "Check exact LTX checkpoint, app version, model license and optional cloud terms",
+      "production_role": "local video generation, editing and shot iteration",
+      "caveats": "LTX Desktop currently documents 24 GB+ NVIDIA VRAM recommended for Windows/Linux and 32–48 GB unified memory for supported Apple Silicon local jobs; version and platform matter.",
+      "sources": [
+        "https://github.com/Lightricks/LTX-Desktop",
+        "https://github.com/Lightricks/LTX-Video"
+      ]
+    },
+    {
+      "id": "hunyuan3d-2-1",
+      "kind": "model",
+      "capability": [
+        "image_to_3d",
+        "mesh_generation",
+        "pbr_texturing"
+      ],
+      "model_family": "Hunyuan3D 2.1",
+      "weight_status": "downloadable_weights_license_check_required",
+      "execution": [
+        "local_offline",
+        "hosted_free_quota",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_16_24gb",
+        "workstation_24_48gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; hosted compute may cost",
+      "mobile_fit": "not phone-native",
+      "license_review": "Review official Tencent model license, shape and paint checkpoints, dependencies and output rights",
+      "production_role": "turn approved concept images into textured 3D props and assets",
+      "caveats": "Official model zoo reports roughly 10 GB VRAM for shape, 21 GB for texture, and 29 GB combined. These figures are workload-specific.",
+      "sources": [
+        "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1"
+      ]
+    },
+    {
+      "id": "trellis-2",
+      "kind": "model",
+      "capability": [
+        "image_to_3d",
+        "pbr_asset_generation"
+      ],
+      "model_family": "Microsoft TRELLIS.2 4B",
+      "weight_status": "weights_and_inference_code_release_status_must_be_checked",
+      "execution": [
+        "local_offline",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "workstation_24_48gb",
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; hosted compute may cost",
+      "mobile_fit": "not phone-native",
+      "license_review": "Verify current checkpoint availability, model license, source code license and commercial restrictions separately",
+      "production_role": "high-fidelity image-to-3D assets with PBR material channels",
+      "caveats": "Official repository says Linux tested and at least 24 GB NVIDIA GPU memory; verified on A100/H100. Treat as workstation/server research, not mobile.",
+      "sources": [
+        "https://github.com/microsoft/TRELLIS.2"
+      ]
+    },
+    {
+      "id": "ace-step-1-5",
+      "kind": "model",
+      "capability": [
+        "music_generation",
+        "audio_editing",
+        "music_understanding"
+      ],
+      "model_family": "ACE-Step 1.5",
+      "weight_status": "open_source_project_weights_available",
+      "execution": [
+        "local_offline",
+        "hosted_free_quota",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "desktop_16_24gb",
+        "workstation_24_48gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_no_per_request_fee_after_download; hosted demos may have limits",
+      "mobile_fit": "not phone-native; small configurations still target desktop GPU or Mac/AMD/Intel setups",
+      "license_review": "Repository states MIT; check each downloaded checkpoint, dataset provenance and output use separately",
+      "production_role": "original score drafts, songs, stems and music variations",
+      "caveats": "Project hardware guide ranges from low-VRAM quantized/offload configurations to 12–20 GB+ for XL. Do not interpret its performance claims as mobile feasibility.",
+      "sources": [
+        "https://github.com/ace-step/ACE-Step-1.5"
+      ]
+    },
+    {
+      "id": "musicgen",
+      "kind": "model",
+      "capability": [
+        "music_generation"
+      ],
+      "model_family": "Meta AudioCraft MusicGen",
+      "weight_status": "public_code_and_weights_with_noncommercial_restrictions",
+      "execution": [
+        "local_offline",
+        "hosted_free_quota",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "desktop_16_24gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_compute_only_after_download",
+      "mobile_fit": "not a default mobile candidate",
+      "license_review": "Non-commercial restrictions apply to released model weights; do not use for commercial JEDL output unless rights are separately cleared",
+      "production_role": "research and non-commercial music prototyping only",
+      "caveats": "A public repository or downloadable checkpoint does not mean commercial use is allowed.",
+      "sources": [
+        "https://github.com/facebookresearch/audiocraft"
+      ]
+    },
+    {
+      "id": "mediapipe-pose",
+      "kind": "model_and_sdk",
+      "capability": [
+        "pose_estimation",
+        "body_landmarks",
+        "motion_capture_input"
+      ],
+      "model_family": "MediaPipe Pose Landmarker",
+      "weight_status": "downloadable_task_models",
+      "execution": [
+        "local_offline"
+      ],
+      "hardware_tier": [
+        "phone_edge",
+        "desktop_8_12gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "no_per_request_fee_after_download",
+      "mobile_fit": "strong mobile candidate; official Android and iOS guides exist",
+      "license_review": "Check MediaPipe code and model asset licenses plus consent for recorded people",
+      "production_role": "extract body landmarks from phone video for later rig retargeting/keyframes",
+      "caveats": "Pose landmarks are not a finished 3D animation. Retargeting, occlusion handling, temporal smoothing and rig mapping remain separate stages.",
+      "sources": [
+        "https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker",
+        "https://github.com/google-ai-edge/mediapipe"
+      ]
+    },
+    {
+      "id": "mmpose",
+      "kind": "framework_and_models",
+      "capability": [
+        "pose_estimation",
+        "keypoint_detection",
+        "motion_analysis"
+      ],
+      "model_family": "OpenMMLab MMPose",
+      "weight_status": "open_source_framework_model_weights_separate",
+      "execution": [
+        "local_offline",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "desktop_16_24gb",
+        "workstation_24_48gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "local_compute_only_after_download",
+      "mobile_fit": "not a direct mobile app; export/porting and optimization required",
+      "license_review": "Check framework license and each pretrained checkpoint/dataset terms",
+      "production_role": "higher-control pose extraction and research-grade keypoints",
+      "caveats": "Desktop Python/CUDA workflow; not a complete mocap-to-character animation product.",
+      "sources": [
+        "https://github.com/open-mmlab/mmpose"
+      ]
+    },
+    {
+      "id": "comfyui",
+      "kind": "workflow_engine",
+      "capability": [
+        "image",
+        "video",
+        "audio",
+        "3d",
+        "workflow_graphs"
+      ],
+      "model_family": "ComfyUI",
+      "weight_status": "open_source_framework_no_weights_included",
+      "execution": [
+        "local_offline",
+        "local_with_optional_cloud"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "desktop_16_24gb",
+        "workstation_24_48gb",
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "framework_free; models_and_hardware_are_separate",
+      "mobile_fit": "not phone-native; can be controlled remotely only with secure network setup",
+      "license_review": "Review ComfyUI license and each custom node/model/checkpoint independently",
+      "production_role": "node-graph execution backend for repeatable image/video/audio/3D pipelines",
+      "caveats": "Official support spans many model families, but custom nodes may execute arbitrary code; pin versions, audit dependencies and isolate execution.",
+      "sources": [
+        "https://github.com/Comfy-Org/ComfyUI"
+      ]
+    },
+    {
+      "id": "ollama",
+      "kind": "local_runtime",
+      "capability": [
+        "local_llm_inference",
+        "model_management"
+      ],
+      "model_family": "Ollama",
+      "weight_status": "runtime_not_model",
+      "execution": [
+        "local_offline"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "desktop_16_24gb",
+        "workstation_24_48gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "runtime_no_per_request_fee; model_downloads_and_hardware_separate",
+      "mobile_fit": "desktop/server runtime; not a native iPhone app",
+      "license_review": "Runtime license and every model's license are separate",
+      "production_role": "local director/planner agent and JSON validation assistant on a workstation",
+      "caveats": "GPU support depends on hardware, drivers and backend. RAM/VRAM, quantization and context length affect fit.",
+      "sources": [
+        "https://github.com/ollama/ollama"
+      ]
+    },
+    {
+      "id": "llama-cpp",
+      "kind": "local_runtime",
+      "capability": [
+        "local_llm_inference",
+        "quantized_models"
+      ],
+      "model_family": "llama.cpp",
+      "weight_status": "runtime_not_model",
+      "execution": [
+        "local_offline"
+      ],
+      "hardware_tier": [
+        "phone_edge",
+        "desktop_8_12gb",
+        "desktop_16_24gb"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "runtime_no_per_request_fee; model_downloads_and_hardware_separate",
+      "mobile_fit": "possible through platform-specific builds and integrations; requires app engineering",
+      "license_review": "Runtime license and model license are independent",
+      "production_role": "quantized local language models and embedded inference experiments",
+      "caveats": "A runtime supporting mobile hardware does not mean every model fits or performs well on that phone.",
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp"
+      ]
+    },
+    {
+      "id": "langgraph",
+      "kind": "agent_framework",
+      "capability": [
+        "agent_orchestration",
+        "stateful_workflows",
+        "human_approval"
+      ],
+      "model_family": "LangGraph",
+      "weight_status": "framework_no_model_weights",
+      "execution": [
+        "local_offline",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "framework_itself_is_not_model_inference; connected_model_calls_may_be_paid",
+      "mobile_fit": "can be used behind a mobile UI; runtime generally server/workstation-side",
+      "license_review": "Framework license, connected model terms and tool permissions must be checked",
+      "production_role": "coordinate script → asset planning → generation jobs → QC → export with resumable state and approval gates",
+      "caveats": "It does not provide a free reasoning model. Tool calls can still incur provider costs or mutate files/services.",
+      "sources": [
+        "https://docs.langchain.com/oss/python/langgraph/overview"
+      ]
+    },
+    {
+      "id": "crewai",
+      "kind": "agent_framework",
+      "capability": [
+        "multi_agent_orchestration",
+        "task_delegation"
+      ],
+      "model_family": "CrewAI",
+      "weight_status": "framework_no_model_weights",
+      "execution": [
+        "local_offline",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "framework_not_model_inference; model/provider costs separate",
+      "mobile_fit": "can coordinate jobs remotely; not a mobile inference model",
+      "license_review": "Framework and connected model/tool licenses are separate",
+      "production_role": "specialized director, storyboard, asset, audio and QA agents",
+      "caveats": "Multi-agent patterns can multiply model calls and cost; cap iterations, tool scope and budgets.",
+      "sources": [
+        "https://docs.crewai.com/"
+      ]
+    },
+    {
+      "id": "mcp",
+      "kind": "tool_protocol",
+      "capability": [
+        "tool_interoperability",
+        "agent_to_tool_connections"
+      ],
+      "model_family": "Model Context Protocol",
+      "weight_status": "open_protocol_not_model",
+      "execution": [
+        "local_offline",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "phone_edge",
+        "desktop_8_12gb",
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "protocol_no_inference_fee; connected services_may_charge",
+      "mobile_fit": "mobile app can be a client, subject to secure transport and server availability",
+      "license_review": "Review each MCP server implementation and the permissions it requests",
+      "production_role": "standard interface for agents to call approved asset catalogs, renderers, validators and file tools",
+      "caveats": "MCP does not itself create an agent or make a provider free. Apply least privilege, confirmation for destructive actions and secret isolation.",
+      "sources": [
+        "https://modelcontextprotocol.io/"
+      ]
+    },
+    {
+      "id": "n8n",
+      "kind": "workflow_automation",
+      "capability": [
+        "workflow_automation",
+        "webhooks",
+        "job_coordination"
+      ],
+      "model_family": "n8n",
+      "weight_status": "automation_platform_not_model",
+      "execution": [
+        "local_offline",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "desktop_8_12gb",
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": false,
+      "cost_class": "self_hosting_has_infrastructure_cost; hosted_plan_is_paid",
+      "mobile_fit": "phone can operate a web interface; execution is on server/host",
+      "license_review": "Review n8n Sustainable Use License and any commercial deployment constraints",
+      "production_role": "trigger pipelines, queue jobs, route approvals and notify status",
+      "caveats": "Automation is not autonomous intelligence; credentials and inbound webhooks require hardening.",
+      "sources": [
+        "https://docs.n8n.io/",
+        "https://github.com/n8n-io/n8n"
+      ]
+    },
+    {
+      "id": "huggingface-spaces-zerogpu",
+      "kind": "hosted_compute",
+      "capability": [
+        "hosted_model_demos",
+        "gpu_inference"
+      ],
+      "model_family": "Hugging Face Spaces / ZeroGPU",
+      "weight_status": "hosting_not_weights",
+      "execution": [
+        "hosted_free_quota",
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": true,
+      "cost_class": "quota_limited_free_access_and_paid_compute_options",
+      "mobile_fit": "mobile browser can submit requests; all inference is remote",
+      "license_review": "Space app, weights, datasets and user-upload terms are separate",
+      "production_role": "prototype remote inference for models too large for a phone",
+      "caveats": "ZeroGPU quotas, queues, account eligibility and billing rules change. It is not offline or guaranteed unlimited. Standard Spaces hardware can be billed hourly.",
+      "sources": [
+        "https://huggingface.co/docs/hub/main/spaces-zerogpu",
+        "https://huggingface.co/docs/hub/spaces-overview",
+        "https://huggingface.co/pricing"
+      ]
+    },
+    {
+      "id": "commercial-image-video-providers",
+      "kind": "commercial_provider_group",
+      "capability": [
+        "image_generation",
+        "video_generation",
+        "image_editing"
+      ],
+      "model_family": "Runway, Kling, Google Veo, OpenAI video/image services, fal.ai and other hosted endpoints",
+      "weight_status": "provider_managed_models",
+      "execution": [
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": true,
+      "cost_class": "api_metering_subscriptions_credits_or_provider_plan; exact terms_vary",
+      "mobile_fit": "phone is only a client; provider processes requests remotely",
+      "license_review": "Review current API terms, output rights, retention, region, likeness policies and rate limits for each exact product",
+      "production_role": "optional high-quality generation when user approves vendor, operation, inputs and cost ceiling",
+      "caveats": "Do not treat web app access, free trial, public demo or model name as evidence of free API access.",
+      "sources": [
+        "https://runwayml.com/",
+        "https://klingai.com/",
+        "https://ai.google.dev/",
+        "https://platform.openai.com/docs/",
+        "https://fal.ai/"
+      ]
+    },
+    {
+      "id": "commercial-voice-transcription",
+      "kind": "commercial_provider_group",
+      "capability": [
+        "tts",
+        "voice_cloning",
+        "transcription",
+        "diarization"
+      ],
+      "model_family": "ElevenLabs, AssemblyAI and comparable hosted speech APIs",
+      "weight_status": "provider_managed_models",
+      "execution": [
+        "hosted_paid"
+      ],
+      "hardware_tier": [
+        "server_80gb_plus"
+      ],
+      "hosted_dependency": true,
+      "cost_class": "subscription_or_metered_api_or_credits; exact terms_vary",
+      "mobile_fit": "phone can upload/stream only through approved secure service; inference is remote",
+      "license_review": "Check voice rights, consent, data retention, deletion, regional processing and output terms",
+      "production_role": "optional production narration, voice generation and high-quality transcription",
+      "caveats": "Do not upload identifiable voices or private audio without explicit consent and approval. Secure keys on server; never embed provider secrets in the app.",
+      "sources": [
+        "https://elevenlabs.io/",
+        "https://www.assemblyai.com/"
+      ]
+    }
+  ],
+  "agent_architecture": {
+    "principle": "Agents coordinate; specialist models perform. Keep the director agent separate from renderers and require explicit approval before paid calls, uploads, destructive actions or final export.",
+    "roles": [
+      {
+        "id": "director",
+        "responsibility": "Interpret brief, build story beats, enforce constraints and produce a versioned event-based JSON plan."
+      },
+      {
+        "id": "storyboard",
+        "responsibility": "Convert beats into scenes, shot sizes, camera paths, transitions and continuity constraints."
+      },
+      {
+        "id": "asset_manager",
+        "responsibility": "Resolve approved asset IDs, model/voice licenses, local paths and missing dependencies."
+      },
+      {
+        "id": "character_motion",
+        "responsibility": "Plan rig, motion references, pose extraction, retargeting and continuity checks."
+      },
+      {
+        "id": "audio",
+        "responsibility": "Prepare dialogue, voice, music, effects, timing and subtitle alignment."
+      },
+      {
+        "id": "render",
+        "responsibility": "Execute deterministic local scene rendering and encode final video."
+      },
+      {
+        "id": "quality_control",
+        "responsibility": "Validate JSON, missing assets, duration, audio sync, frame output, licenses and export profile."
+      }
+    ],
+    "orchestration_candidates": [
+      "LangGraph",
+      "CrewAI",
+      "n8n",
+      "MCP",
+      "ComfyUI"
+    ],
+    "safeguards": [
+      "Use a local model when available; make cloud providers opt-in.",
+      "Use deterministic JSON schemas and versioned manifests between agents.",
+      "Set per-stage call budgets, timeouts and retry caps.",
+      "Require user approval before any paid request or reference-media upload.",
+      "Run untrusted third-party Skills/custom nodes in isolation.",
+      "Keep credentials server-side and least-privileged.",
+      "Store provenance: model ID, exact checkpoint, license, runtime version, inputs hash and output hash."
+    ]
+  },
+  "commercial_provider_policy": {
+    "default": "disabled",
+    "required_approval_fields": [
+      "provider",
+      "exact_model_or_endpoint",
+      "operation",
+      "input_media_and_data_classes",
+      "region_and_retention_review",
+      "maximum_cost_or_credit_limit",
+      "approval_timestamp"
+    ],
+    "prohibited_defaults": [
+      "silent_fallback_to_paid_api",
+      "automatic_credit_spend",
+      "automatic_media_upload",
+      "client_side_api_keys"
+    ]
+  },
+  "known_gaps": [
+    "No reviewed Skill set currently proves a complete offline AI video-generation runtime on iPhone or Android.",
+    "WAN 2.2 has a documented local workstation path; it is not an on-device phone model.",
+    "An open-weight model may still have restrictive license terms, gated access or large hardware requirements.",
+    "A pose estimator produces landmarks; a production mocap pipeline still needs temporal cleanup, rig mapping, retargeting and animation QA.",
+    "A TTS engine does not automatically provide licensed voices.",
+    "An agent framework does not include a model, free inference or permission to call tools."
+  ],
+  "source_policy": {
+    "preferred_sources": [
+      "official model card",
+      "official source repository",
+      "official technical documentation",
+      "official provider pricing/terms"
+    ],
+    "volatile_fields": [
+      "pricing",
+      "free quotas",
+      "model availability",
+      "hardware support",
+      "license terms",
+      "API limits"
+    ],
+    "recheck_before_use": true
+  }
+}
