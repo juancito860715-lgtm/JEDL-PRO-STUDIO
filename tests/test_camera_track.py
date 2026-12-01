@@ -13,6 +13,10 @@ class CameraTrackTests(unittest.TestCase):
   t,s,b=self.fresh();t["shots"][0]["cameraId"]="missing";self.assertTrue(any("missing camera" in e for e in validate(t,SCHEMA,s,b)))
  def test_story_event_must_match_timing(self):
   t,s,b=self.fresh();t["shots"][0]["startUs"]=1000;self.assertTrue(any("does not match its StoryScript camera event" in e for e in validate(t,SCHEMA,s,b)))
+ def test_story_event_camera_language_must_match(self):
+  t,s,b=self.fresh();t["shots"][0]["lens"]["focalLengthMm"]=85;self.assertTrue(any("does not match its StoryScript camera event" in e for e in validate(t,SCHEMA,s,b)))
+ def test_timebase_must_match_storyscript(self):
+  t,s,b=self.fresh();t["timebase"]["unit"]="frames";self.assertTrue(validate(t,SCHEMA,s,b))
  def test_visual_bible_shot_must_match_timing(self):
   t,s,b=self.fresh();t["shots"][0]["durationUs"]=3000000;self.assertTrue(any("differs from its Visual Bible shot" in e for e in validate(t,SCHEMA,s,b)))
  def test_keyframes_cover_full_shot(self):
