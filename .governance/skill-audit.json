@@ -588,6 +588,67 @@
         "Example image entries are placeholders with unverified rights; replace with user-provided/licensed media before production.",
         "Physical iPhone/Android render and export evidence remains pending."
       ]
+    },
+    {
+      "task_id": "hito-4-skills-art-direction-camera",
+      "status": "pr-ci-pending",
+      "summary": "Add a curated, MIT-attributed reference Skill for reusable visual-style families and cinematic camera direction; update registry and audit; do not add renderer, model, paid service, runtime dependency or executable tools.",
+      "consulted_skills": [
+        {
+          "id": "procedural-animation",
+          "path": "skills/core/procedural-animation/SKILL.md",
+          "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
+          "applied_guidance": "Keep camera and character motion data-driven, deterministic at absolute timeline time, seeded and renderer-neutral.",
+          "applies_to": [
+            "skills/imported/art-direction/SKILL.md"
+          ],
+          "evidence_summary": "Complete approved local Skill read; used for camera-track timing and determinism guidance."
+        },
+        {
+          "id": "production-pipeline-asset-management",
+          "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+          "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
+          "applied_guidance": "Version style profiles and assets independently; preserve source, hashes, licenses, dependencies and approval states.",
+          "applies_to": [
+            "skills/imported/art-direction/SKILL.md",
+            "skill-registry.json"
+          ],
+          "evidence_summary": "Complete approved local Skill read; used for provenance and versioning."
+        },
+        {
+          "id": "render-qa-delivery",
+          "path": "skills/core/render-qa-delivery/SKILL.md",
+          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
+          "applied_guidance": "Require representative rendered frames and continuity QA before marking a style or camera profile supported.",
+          "applies_to": [
+            "skills/imported/art-direction/SKILL.md"
+          ],
+          "evidence_summary": "Complete approved local Skill read; used for acceptance and rendering evidence."
+        }
+      ],
+      "applied_guidance": [
+        "Define reusable renderer-neutral StylePackage profiles for realistic/PBR, cartoon/3D family-animation, anime/cel, stylized/NPR, hand-painted, painterly and stop-motion/craft.",
+        "Treat camera as a first-class absolute-time CameraTrack with shot size, angle, lens, target, path, easing, focus, framing constraints and transition continuity.",
+        "Imported guidance is reference-only; actual shaders, materials, render adapters and camera animation runtime require later implementation and render tests.",
+        "Keep MIT attribution and pinned upstream source; no paid API, model, engine or runtime dependency imported."
+      ],
+      "changed_files": [
+        "skills/imported/art-direction/SKILL.md",
+        "skills/imported/art-direction/README.md",
+        "skills/imported/art-direction/LICENSE",
+        "skill-registry.json",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "validation": {
+        "preflight": "Task-specific approved evidence recorded; CI must run prepare/validate.",
+        "required": "Skill gate; imported Skill hash/path checks; license/source audit; project checks.",
+        "limitations": "No actual renderer StylePackage, CameraTrack runtime, asset bank or device benchmark added."
+      },
+      "limitations": [
+        "This Skill is guidance, not executable style packages or camera animation code.",
+        "No physical render tests or mobile performance evidence were produced."
+      ]
     }
   ]
 }
