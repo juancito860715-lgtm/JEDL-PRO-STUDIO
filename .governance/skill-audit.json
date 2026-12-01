@@ -3,19 +3,56 @@
   "completed_tasks": [
     {
       "task_id": "hito-5-skill-audit-classification",
-      "status": "implementation-submitted-ci-pending",
-      "summary": "Added a read-only audit pipeline for the 117-entry pending-review manifest. The CI-generated artifact classifies production domains, checks copied-file hashes, verifies local root-license hash evidence, detects exact and whitespace-normalized duplicates, and flags shell/process, destructive/privileged, network, credential and dependency-installation patterns. Every imported Skill remains unapproved and requires human review.",
+      "status": "ci-passed-draft-pr-open",
+      "summary": "Implemented and CI-validated a read-only audit of the full pending-review manifest. 116 Skills were scanned and one source was blocked for missing root license. The report classifies production utility, checks all copied-file hashes and root-license hashes, detects exact and normalized duplicates plus same-name overlaps, and flags security and compatibility signals. No third-party Skill is approved or executed.",
+      "results": {
+        "manifest_entries": 117,
+        "audited_skills": 116,
+        "blocked_missing_root_license": 1,
+        "utility_triage": {
+          "high": 88,
+          "medium": 14,
+          "low_or_adjacent": 14
+        },
+        "exact_duplicate_groups": 0,
+        "normalized_duplicate_groups": 0,
+        "same_name_overlap_groups": 5,
+        "security_signals": {
+          "network_access": 15,
+          "credential_handling": 24,
+          "shell_or_process_execution": 6,
+          "dependency_installation": 11
+        },
+        "root_license_hashes_verified": 116,
+        "license_status": "Root license evidence only; individual Skill-level rights, nested assets, dependencies and attribution still require human review."
+      },
+      "overlap_groups": [
+        "data-quality-frameworks",
+        "data-storytelling",
+        "godot-gdscript-patterns",
+        "screen-reader-testing",
+        "startup-financial-modeling"
+      ],
       "changed_files": [
         "scripts/audit_skills.py",
         ".github/workflows/skill-audit.yml",
         ".governance/preflight.json",
         ".governance/skill-audit.json"
       ],
+      "ci": {
+        "skill_governance_run_id": 46548975569,
+        "skill_governance_conclusion": "success",
+        "third_party_audit_run_id": 46548975570,
+        "third_party_audit_conclusion": "success",
+        "artifact_id": 15440715818,
+        "artifact_name": "third-party-skill-audit"
+      },
       "limitations": [
-        "The audit script performs static keyword triage; it does not prove safety.",
-        "A root repository license does not establish rights for every nested asset, model, dependency or copied example.",
-        "Runtime compatibility needs environment-specific execution and manual verification.",
-        "No third-party Skill is promoted automatically."
+        "Security matches are review signals, not proof of malicious behavior.",
+        "No nested model, media, font, asset, dependency or service license is automatically cleared by a root MIT license.",
+        "Compatibility is inferred from declared tool/runtime requirements and still needs environment-specific testing.",
+        "The five same-name overlap groups are not byte-identical duplicates; compare scope and quality before selecting a single canonical operational entry.",
+        "All third-party Skills remain pending human approval."
       ]
     }
   ]
