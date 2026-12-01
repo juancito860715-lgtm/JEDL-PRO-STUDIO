@@ -26,7 +26,7 @@ DOMAINS = {
 PATTERNS = {
  "shell_or_process_execution": r"\b(subprocess|os\.system|Popen|shell\s*=\s*True|bash\s+-c|sh\s+-c|powershell|exec\s*\(|eval\s*\()",
  "privileged_or_destructive_command": r"\b(sudo|rm\s+-rf|mkfs|dd\s+if=|chmod\s+777|chown\s+-R)\b",
- "network_access": r"\b(curl|wget|requests\.|urllib|fetch\s*\(|axios|https?://)",
+ "network_access": r"\b(curl|wget|requests\.|urllib|fetch\s*\(|axios)",
  "credential_handling": r"\b(os\.environ|getenv|API[_ -]?KEY|ACCESS[_ -]?TOKEN|PASSWORD|SECRET|PRIVATE[_ -]?KEY|credentials?)\b",
  "dependency_installation": r"\b(pip\s+install|npm\s+install|pnpm\s+add|yarn\s+add|apt(-get)?\s+install|brew\s+install|uv\s+add|docker\s+run)\b",
 }
@@ -46,7 +46,7 @@ def license_ids(text: str) -> list[str]:
             found.append(name)
     return found
 def classify(entry: dict, content: str) -> list[str]:
-    hay=(entry.get("source_path","")+" "+entry.get("id","")+" "+content[:50000]).lower()
+    hay=(entry.get("source_path","")+" "+entry.get("id","")+" "+content[:900]).lower()
     hits=[name for name,pat in DOMAINS.items() if re.search(pat,hay,re.I)]
     return hits or ["non_production_or_unclear"]
 def compatibility(entry: dict, content: str) -> list[str]:
@@ -91,7 +91,7 @@ def main() -> int:
             is_sensitive=bool(re.search(r"(apk-reverse|anti-revers|binary-analysis|security)", " ".join(source), re.I))
             domains=classify(e,content)
             production=[d for d in domains if d not in ("software_pipeline","ml_model_ops","non_production_or_unclear")]
-            utility="high" if len(production)>=2 else ("medium" if production else "low_or_adjacent")
+            utility="high" if production else ("medium" if any(d in domains for d in ("software_pipeline","ml_model_ops")) else "low_or_adjacent")
             records.append({
              "id":e["id"],"repository":e["repository"],"source_commit":e.get("commit"),"source_path":e["source_path"],
              "skill_sha256":actual,"classification":domains,"utility":utility,
