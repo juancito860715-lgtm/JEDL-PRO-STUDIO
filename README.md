@@ -44,7 +44,7 @@ Every coding task must follow AGENTS.md and the Skill preflight in .governance/p
 
 ## Current status
 
-Milestone 1 is architecture and contract specification. These documents describe a proposed design, not implemented application features. Renderer selection, mobile performance and export support remain subject to reproducible prototypes, CI and physical-device tests.
+Milestone 1 (architecture and StoryScript 0.1.0 contract) is merged. Milestone 2 is being implemented on `hito-2-nucleo-proyecto`: project lifecycle abstractions, parser and semantic validation, deterministic timeline, scene graph and asset registry. These core modules do not include a renderer, editor UI, mobile storage adapter or exporter. Their acceptance depends on GitHub Actions results. Renderer selection, mobile performance and export support remain subject to reproducible prototypes, CI and physical-device tests.
 
 ## StoryScript contract validation
 
