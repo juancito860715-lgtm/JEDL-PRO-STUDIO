@@ -2,7 +2,7 @@
 
 **A mobile-first audiovisual production studio with an engine-neutral narrative timeline.**
 
-This repository is the single home of the product, source code as implementation begins, versioned production contracts, engineering documentation, governance and Skills reference library. Skills are design and review references; they are not automatically installed, executed or trusted as executable instructions.
+This repository is the single home of the product, source code, versioned production contracts, engineering documentation, governance and Skills reference library. Skills are design and review references; they are not automatically installed, executed or trusted as executable instructions.
 
 ## Product scope
 
@@ -15,9 +15,9 @@ JEDL-PRO-STUDIO is intended to cover the complete audiovisual workflow:
 - dialogue, voice, music, sound effects, mixing, subtitles and lip sync;
 - compositing, VFX, color and media processing;
 - render orchestration, MP4/social-format export, validation and delivery;
-- mobile-first authoring, preview and device-aware performance.
+- mobile-first authoring, preview, capture and device-aware performance.
 
-Three.js is one candidate for browser 3D, not the exclusive engine. Polytale is excluded.
+Three.js is one browser 3D candidate, not the exclusive engine. JEDL uses a multi-adapter architecture. Polytale is excluded and must not be reintroduced.
 
 ## Product constraints
 
@@ -25,7 +25,8 @@ Three.js is one candidate for browser 3D, not the exclusive engine. Polytale is 
 - Optional external AI providers remain disabled until a separate explicit decision covering provider, data, privacy, license and cost.
 - The project format is declarative JSON. It never executes arbitrary code.
 - iPhone and Android authoring, preview, capture and final rendering are evaluated separately. No device capability is claimed without real-device evidence.
-- Assets and reference media require provenance and rights review.
+- Assets, model weights, codecs, fonts and reference media require independent provenance and rights review.
+- A browser preview does not prove final MP4 export capability.
 
 ## Start here
 
@@ -44,7 +45,10 @@ Every coding task must follow AGENTS.md and the Skill preflight in .governance/p
 
 ## Current status
 
-Milestone 1 (architecture and StoryScript 0.1.0 contract) is merged. Milestone 2 is being implemented on `hito-2-nucleo-proyecto`: project lifecycle abstractions, parser and semantic validation, deterministic timeline, scene graph and asset registry. These core modules do not include a renderer, editor UI, mobile storage adapter or exporter. Their acceptance depends on GitHub Actions results. Renderer selection, mobile performance and export support remain subject to reproducible prototypes, CI and physical-device tests.
+- **Hito 1:** architecture and StoryScript 0.1.0 contract merged.
+- **Hito 2:** engine-neutral project core, parser/semantic validator, deterministic timeline, scene graph and asset registry merged. CI passed 23/23 unit tests on the PR head.
+- **Hito 3:** evidence-based technology inventory and adapter/roadmap refinement are under review in branch `hito-3-inventario-tecnologias`. No renderer, editor UI, native mobile storage adapter, model or exporter has been integrated.
+- **Next:** Hito 4 will prototype comparable candidate adapters and measure them on target devices before selecting any engine.
 
 ## StoryScript contract validation
 
