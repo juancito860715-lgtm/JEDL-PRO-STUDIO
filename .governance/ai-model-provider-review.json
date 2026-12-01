@@ -3,7 +3,7 @@
   "title": "AI models, providers and execution-path review",
   "scope": {
     "manifest_entries": 117,
-    "reviewed_skills": 21,
+    "reviewed_skills": 22,
     "manifest_ref": "skills/pending-review/vendor-manifest.json",
     "principle": "A Skill that describes a model or provider is not the model, its weights, a free inference entitlement, or proof of commercial rights."
   },
@@ -449,7 +449,9 @@
       "huggingface-skills-skills-hf-cloud-python-env-setup",
       "huggingface-skills-skills-hf-cloud-sagemaker-production-defaults",
       "huggingface-skills-skills-hf-cloud-serving-image-selection"
-    ]
+    ],
+    "never_auto_execute": true,
+    "no_paid_or_cloud_calls_without_explicit_approval": true
   },
   "limitations": [
     "This is a documented Skill-level review, not a penetration test or a legal opinion.",
