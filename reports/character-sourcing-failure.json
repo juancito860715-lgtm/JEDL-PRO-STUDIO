@@ -1,0 +1,31 @@
+{
+  "criteria_version": "AUDIOVISUAL_ACCEPTANCE.md@ce35dbce7bf26e2cee76cfdff1c43ea0998d5605e52739c59aa6a73662596ea8",
+  "attempts": [
+    {
+      "route": "A",
+      "status": "failed",
+      "failed_criteria": [
+        "La resolución DNS falló para los tres hosts solicitados; no se pudo abrir la página original de Maya ni la de Sam con urllib.request.",
+        "No se obtuvo el enlace de descarga real extrayéndolo del HTML original.",
+        "No se guardó texto literal de licencia CC0 y uso comercial; licencia no verificada para esta ejecución.",
+        "No se descargaron los dos GLB ni se pudo verificar cabecera, tamaño razonable o SHA-256.",
+        "No se inspeccionaron los armatures ni los pesos de piel de ambos archivos.",
+        "No se verificaron tres clips nombrados con duración declarada por personaje.",
+        "No se ejecutó carga en PlayCanvas 2.24.2 ni revisión visual de reconocibilidad."
+      ],
+      "root_cause": "La prueba DNS ejecutada con Python (socket.getaddrinfo) falló para los tres hosts con el mismo error literal: `gaierror(-3, 'Temporary failure in name resolution')`. Hosts: www.innerscene.com, files.innerscene.com y github.com. Según la instrucción del usuario, se detuvo el acceso de red y no se intentó resolver mediante IP, espejo ni otro mecanismo.",
+      "evidence": "Salida literal de Python:\n`www.innerscene.com FALLO: gaierror(-3, 'Temporary failure in name resolution')`\n`files.innerscene.com FALLO: gaierror(-3, 'Temporary failure in name resolution')`\n`github.com FALLO: gaierror(-3, 'Temporary failure in name resolution')`\nLa prueba no obtuvo HTML de las páginas originales, no extrajo href de descarga y no descargó archivos. Los enlaces a las páginas originales ya registrados en el informe anterior son referencias de candidatos, no evidencia de que se hayan podido abrir en esta ejecución. La afirmación anterior de que las páginas mostraban CC0 no se considera verificación suficiente para esta solicitud porque no se conservó texto literal de licencia ni declaración de uso comercial. No existen bytes GLB locales; no se calculó SHA-256 ni se inspeccionaron cabecera, tamaño, armature, skin weights, clips o carga PlayCanvas.",
+      "remediation": "Continuar por la ruta de carga manual indicada por el usuario: aportar los dos GLB originales de Maya y Sam y evidencia de sus páginas originales que muestre literalmente CC0 y permiso de uso comercial. No aceptar archivos sin procedencia/licencia verificable. Tras recibirlos, guardar los originales en assets/characters/ con sus nombres originales, calcular SHA-256 sobre los bytes recibidos, comprobar cabecera GLB y tamaño, inspeccionar rig/skin/clips, validar PlayCanvas 2.24.2 y registrar todos los resultados. No cambiar los criterios."
+    },
+    {
+      "route": "B",
+      "status": "not_attempted",
+      "failed_criteria": [],
+      "root_cause": "El ejecutable Blender no está instalado en el entorno. La comprobación `command -v blender` no devolvió una ruta y el registro del shell fue `BLENDER=not installed`. Sin Blender headless no se puede ejecutar el generador, exportar los GLB ni comprobar los resultados.",
+      "evidence": "Salida literal de la comprobación local: `BLENDER=not installed`. No se creó ni ejecutó un script procedural y no se generaron archivos GLB.",
+      "remediation": "Proporcionar un entorno con Blender instalado y ejecutable en modo headless. Después ejecutar un generador reproducible y validar los GLB exportados con un validador glTF y PlayCanvas 2.24.2, manteniendo los mismos criterios. La calidad estética y la reconocibilidad deben evaluarse por separado; no se considerarán aprobadas automáticamente."
+    }
+  ],
+  "blocking_condition": "La prueba DNS Python falló para www.innerscene.com, files.innerscene.com y github.com con `gaierror(-3, 'Temporary failure in name resolution')`. No se pudo recuperar HTML ni descargar los GLB; no hay archivos para comprobar. La Ruta A automatizada está bloqueada y requiere carga manual con evidencia literal de licencia. La Ruta B sigue not_attempted porque Blender no está instalado. No existe éxito parcial ni se autoriza render.",
+  "next_decision_required": "El usuario debe aportar mediante carga manual los dos GLB originales y evidencia de las páginas originales con el texto literal de CC0 y uso comercial. Una vez recibidos, validar los archivos sin alterar criterios y detenerse para aprobación antes de cualquier prueba de render."
+}

@@ -1,89 +1,51 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-5-review-fixes-h1-h2-m3-m6",
-  "task": "Corregir escaneo de decodificación fail-closed, validar CFR con avg_frame_rate/recuento/timestamps, probar audio ausente y codec incorrecto, eliminar la restauración circular de preflight, recuperar Skills de PlayCanvas/PixiJS y dejar los flags FFmpeg por plataforma pendientes hasta verificar la versión fijada.",
+  "task_id": "character-sourcing-route-a-python-dns-manual",
+  "task": "Reintentar Ruta A usando Python urllib/socket. Si la resolución DNS falla en los tres hosts requeridos, registrar literalmente la salida y pasar a carga manual; no eludir DNS. Actualizar el informe y PR #17 sin descargar por espejos, sin inventar URLs/licencias/hashes y sin iniciar render.",
   "status": "approved",
-  "exception_reason": "Desviación de secuencia declarada: la inspección de solo lectura de código fuente para identificar el alcance exacto de H1/H2/M4/M5/M6 ocurrió antes de completar este nuevo registro. No se ejecutó ni modificó código del proyecto antes de registrar esta aprobación. GitHub Actions recomputa el borrador en RUNNER_TEMP y valida el archivo aprobado sin sobrescribirlo ni restaurarlo; esto verifica hashes y evidencia, pero la aprobación de alcance sigue siendo una decisión registrada para revisión humana.",
+  "exception_reason": "No hay checkout local completo para ejecutar skill_gate.py prepare en esta sesión. La aprobación queda documentada para que el workflow del PR recalcule y valide el preflight desde el checkout real. Antes de actualizar artefactos se consultaron AGENTS.md, el informe, el criterio de aceptación y tres Skills completas; no se leyó ni ejecutó código de aplicación.",
   "intended_changes": [
-    "src/adapters/media/ffmpeg.js",
-    "tests/adapters/media-pipeline.test.js",
-    "scripts/skill_gate.py",
-    ".github/workflows/project-core.yml",
-    "docs/architecture/ENGINE_DECISION_RECORD.md",
     ".governance/preflight.json",
-    ".governance/skill-audit.json"
+    ".governance/skill-audit.json",
+    "reports/character-sourcing-failure.json"
   ],
   "risk_level": "high",
   "tests_required": [
-    "Prueba negativa de escaneo: stderr no vacío con exitCode 0 y argv contiene -xerror",
-    "Validación de r_frame_rate y avg_frame_rate exactos",
-    "Validación de nb_read_frames y lista de timestamps frente al recuento esperado de cuadros",
-    "Pruebas negativas de cadencia variable y timestamp ausente",
-    "Pruebas de audio ausente con requireAudio=true y codec distinto de AAC",
-    "Skill gate prepara borrador en RUNNER_TEMP sin alterar preflight aprobado y valida hashes/evidencia",
-    "npm run check y npm test; sintaxis Python/JSON",
-    "No instalar dependencias de runtime ni binarios; no afirmar compatibilidad de encoders no compilados"
+    "Skill governance prepare/validate en GitHub Actions sobre el SHA final del PR",
+    "Validación JSON sintáctica del informe y los manifiestos",
+    "Confirmar que el informe contiene las tres salidas DNS literales y no inventa href, licencia literal, SHA-256 ni resultados GLB",
+    "Confirmar que no se añadieron GLB ni se inició render"
   ],
   "consulted_skills": [
+    {
+      "id": "character-rigging-animation",
+      "path": "skills/core/character-rigging-animation/SKILL.md",
+      "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+      "applied_guidance": "Validar armature de deformación, jerarquía, skin weights, inverse bind matrices y clips en los bytes GLB exportados; no inferir rigging por descripciones.",
+      "applies_to": [
+        "reports/character-sourcing-failure.json"
+      ],
+      "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna los criterios de inspección de rig, skinning y clips."
+    },
+    {
+      "id": "production-pipeline-asset-management",
+      "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+      "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
+      "applied_guidance": "Registrar fuentes, derivados, licencias, hashes y dependencias; mantener ingest y publicación reproducibles.",
+      "applies_to": [
+        "reports/character-sourcing-failure.json"
+      ],
+      "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna procedencia y registro de los archivos recibidos manualmente."
+    },
     {
       "id": "security-supply-chain",
       "path": "skills/core/security-supply-chain/SKILL.md",
       "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-      "applied_guidance": "Conservar el perfil de dependencias mínimo, revisar los límites de seguridad del proceso multimedia y no introducir binarios ni componentes sin verificar.",
+      "applied_guidance": "Verificar fuente canónica, licencia y SHA-256 antes de incorporar assets de terceros; rechazar licencias ambiguas y conservar avisos.",
       "applies_to": [
-        "src/adapters/media/ffmpeg.js",
-        "docs/architecture/ENGINE_DECISION_RECORD.md",
-        ".github/workflows/project-core.yml"
+        "reports/character-sourcing-failure.json"
       ],
-      "evidence_summary": "Skill core leído completo; aplicado a la integridad del escaneo, el puente de host y las afirmaciones de compatibilidad/licencia."
-    },
-    {
-      "id": "video-engineering",
-      "path": "skills/core/video-engineering/SKILL.md",
-      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "Usar timebase racional, comprobar tasa media, recuento de cuadros y timestamps reales, y exigir un escaneo de decodificación completo con errores tratados como fallo.",
-      "applies_to": [
-        "src/adapters/media/ffmpeg.js",
-        "tests/adapters/media-pipeline.test.js",
-        "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
-      ],
-      "evidence_summary": "Skill core leído completo; gobierna la validación CFR y el escaneo estricto de decodificación."
-    },
-    {
-      "id": "render-qa-delivery",
-      "path": "skills/core/render-qa-delivery/SKILL.md",
-      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "No declarar integridad de entrega sin comprobar metadatos, número de cuadros, timestamps, decodificación y evidencia reproducible.",
-      "applies_to": [
-        "src/adapters/media/ffmpeg.js",
-        "tests/adapters/media-pipeline.test.js",
-        "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
-      ],
-      "evidence_summary": "Skill core leído completo; aplicado a los criterios medibles de aceptación y pruebas negativas."
-    },
-    {
-      "id": "playcanvas-engine-reference",
-      "path": "skills/imported/playcanvas-engine/SKILL.md",
-      "sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
-      "applied_guidance": "Mantener PlayCanvas como runtime 3D seleccionado sin inferir compatibilidad móvil; exigir versión exacta, rig real y validación en dispositivo.",
-      "applies_to": [
-        ".governance/preflight.json",
-        ".governance/skill-audit.json",
-        "docs/architecture/ENGINE_DECISION_RECORD.md"
-      ],
-      "evidence_summary": "Skill importada oficial leída completa; recuperada como evidencia de la decisión de motor y sus límites."
-    },
-    {
-      "id": "pixijs-engine-reference",
-      "path": "skills/imported/pixijs/SKILL.md",
-      "sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
-      "applied_guidance": "Mantener PixiJS en el ámbito 2D/2.5D, separado de PlayCanvas, y documentar el alcance real de su adapter.",
-      "applies_to": [
-        ".governance/preflight.json",
-        ".governance/skill-audit.json",
-        "docs/architecture/ENGINE_DECISION_RECORD.md"
-      ],
-      "evidence_summary": "Skill importada oficial leída completa; recuperada en la evidencia task-specific que faltaba en #16."
+      "evidence_summary": "Se leyó el contenido completo de la Skill en la ruta del PR; gobierna el control de licencia y la prohibición de importar activos no verificados."
     }
   ]
 }
