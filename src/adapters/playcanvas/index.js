@@ -32,7 +32,7 @@ function applyAnimation(entity, resolved, character, event, timeUs) {
   if (!entity.anim) {
     entity.addComponent("anim", { activate: false });
   }
-  if (!entity.anim || typeof entity.anim.assignAnimation !== "function" || !entity.anim.baseLayer) {
+  if (!entity.anim || typeof entity.anim.assignAnimation !== "function") {
     throw new Error("PlayCanvas AnimComponentSystem is not registered on the host application.");
   }
   if (!entity.__jedlClips?.has(event.clip)) {
@@ -41,6 +41,7 @@ function applyAnimation(entity, resolved, character, event, timeUs) {
     entity.__jedlClips.add(event.clip);
   }
   const layer = entity.anim.baseLayer;
+  if (!layer) throw new Error("PlayCanvas could not create an animation base layer for the GLB clip.");
   if (layer.activeState !== event.clip) layer.play(event.clip);
   layer.pause();
   layer.activeStateCurrentTime = Math.max(0, (timeUs - event.atUs) / 1_000_000);
