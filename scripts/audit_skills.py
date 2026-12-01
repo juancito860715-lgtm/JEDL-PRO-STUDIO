@@ -61,7 +61,7 @@ def compatibility(entry: dict, content: str) -> list[str]:
 def main() -> int:
     ap=argparse.ArgumentParser(); ap.add_argument("--manifest",default=str(MANIFEST)); ap.add_argument("--output",default=str(OUT)); args=ap.parse_args()
     manifest=json.loads(pathlib.Path(args.manifest).read_text(encoding="utf-8"))
-    records=[]; errors=[]; exact=collections.defaultdict(list); normalized=collections.defaultdict(list)
+    records=[]; errors=[]; exact=collections.defaultdict(list); normalized=collections.defaultdict(list); same_name=collections.defaultdict(list)
     for e in manifest:
         if not e.get("local_path"):
             records.append({"id":e.get("id",e.get("repository")),"repository":e.get("repository"),"classification":["blocked"],"utility":"blocked","license_status":"blocked_missing_root_license","security_findings":[],"compatibility":["not_applicable"],"decision":"do_not_promote"})
@@ -71,6 +71,7 @@ def main() -> int:
             actual=sha(raw); expected=e.get("sha256")
             if actual != expected: errors.append(f"{e['id']}: SKILL SHA-256 mismatch")
             exact[actual].append(e["id"])
+            same_name[pathlib.PurePosixPath(e["source_path"]).parent.name.lower()].append({"id":e["id"],"repository":e["repository"],"source_path":e["source_path"]})
             norm=re.sub(r"\s+"," ",content).strip().lower().encode()
             normalized[sha(norm)].append(e["id"])
             copied=[]
@@ -104,12 +105,13 @@ def main() -> int:
         except Exception as ex: errors.append(f"{e.get('id','unknown')}: {type(ex).__name__}: {ex}")
     dup_exact=[v for v in exact.values() if len(v)>1]
     dup_norm=[v for v in normalized.values() if len(v)>1]
+    name_overlaps=[{"skill_name":k,"candidates":v,"recommendation":"compare scope and quality; retain one canonical operational entry unless distinct capabilities are demonstrated"} for k,v in sorted(same_name.items()) if len(v)>1]
     summary={
       "schema_version":"1.0.0","audit_mode":"read_only_static_triage","manifest_entries":len(manifest),
       "audited_skills":len([r for r in records if r["decision"]!="do_not_promote"]),
       "blocked_entries":len([r for r in records if r["decision"]=="do_not_promote"]),
       "utility_counts":dict(collections.Counter(r.get("utility","blocked") for r in records)),
-      "exact_duplicate_groups":dup_exact,"normalized_duplicate_groups":dup_norm,
+      "exact_duplicate_groups":dup_exact,"normalized_duplicate_groups":dup_norm,"same_name_overlap_groups":name_overlaps,
       "security_finding_counts":dict(collections.Counter(f["type"] for r in records for f in r.get("security_findings",[]))),
       "errors":errors,"promotion_policy":"No third-party Skill is auto-approved. Human review of actual context, source license, attribution, dependencies, safety and target runtime is mandatory.",
       "limitations":["Keyword scans are triage signals, not proof of malicious behavior or safety.","A repository root license does not automatically settle rights for every nested asset, model, dependency or copied example.","Runtime compatibility is inferred from documentation text and requires execution/testing in the target environment."],
