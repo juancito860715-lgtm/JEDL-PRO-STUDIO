@@ -3,7 +3,7 @@
   "completed_tasks": [
     {
       "task_id": "hito-5-skill-audit-classification",
-      "status": "ci-passed-awaiting-review",
+      "status": "ai-review-ci-passed-pr-open",
       "summary": "Read-only audit of the full pending-review manifest plus a separate documented review of 22 AI/model/provider-related Skills. The AI review distinguishes discovery, prompting, local inference, hosted inference, training, serving and orchestration; classifies paid/cloud/token/data risks; and records admission decisions. No third-party Skill is approved, installed, executed or promoted.",
       "results": {
         "manifest_entries": 117,
@@ -76,7 +76,15 @@
           "No dedicated WAN 2.2 end-to-end execution Skill is established.",
           "No dedicated OpenAI API, Google Gemini API or ElevenLabs TTS integration Skill was identified in the AI subset reviewed; model mentions are not working integrations."
         ],
-        "ci_validation": "pending-new-run"
+        "ci_validation": {
+          "status": "success",
+          "third_party_skill_audit_run_id": 46550049381,
+          "third_party_skill_audit_run_url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46550049381",
+          "skill_governance_gate_run_id": 46550049365,
+          "skill_governance_gate_run_url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46550049365",
+          "artifact_id": 15439684019,
+          "artifact_name": "third-party-skill-audit-and-ai-review"
+        }
       }
     }
   ]
