@@ -13,7 +13,7 @@ Compare 2D/2.5D/3D, procedural motion, DCC, rigging, mocap, audio, editing, VFX,
 - Support code-first, reference-image-first and hybrid authoring.
 - Maintain a project Visual Bible with persistent identity/style/environment anchors, image provenance and per-shot inheritance.
 - Require approved overrides for locked visual changes.
-- Compare PixiJS 2D, Three.js vs Babylon.js 3D and Motion Canvas using identical fixtures.
+- Compare PixiJS 2D, PlayCanvas vs Three.js vs Babylon.js 3D and Motion Canvas using role-appropriate, identical fixtures. Official PixiJS and PlayCanvas reference Skills are pinned in `skills/imported/`; they do not install runtime packages.
 - Use the same authored GLB, textures, camera, light, timebase and seed for renderer comparisons.
 - Distinguish reference images from actual rigged/renderable assets.
 - Test reference-to-video only when model-specific multi-shot/reference support, rights, cost, privacy and hardware are documented.
