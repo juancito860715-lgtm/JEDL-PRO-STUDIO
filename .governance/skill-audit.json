@@ -811,14 +811,14 @@
         ".governance/skill-audit.json"
       ],
       "validation": {
-        "status": "pending-github-actions",
+        "status": "passed-on-implementation-sha",
         "required": [
           "Skill gate: registry paths and exact SHA-256",
           "Imported Skill provenance/license/source manifest verifier",
           "Third-party Skill audit",
           "JSON/Python syntax and existing project CI"
         ],
-        "note": "No engine runtime or device performance result is claimed by this documentation and Skill-import milestone."
+        "note": "Skill gate, imported Skill source/license/hash verifier, third-party audit and core checks passed on 7cc848a1896ce1495fbb87c835d07b738b5f5959; the final evidence-only audit update is revalidated separately."
       },
       "limitations": [
         "Independent benchmarks do not include iPhone 11 Pro Max / iOS 18.4.1 and do not establish thermal or battery behavior.",
@@ -827,8 +827,29 @@
         "PixiJS and PlayCanvas Skills are curated reference material only; they do not execute or install runtime packages."
       ],
       "ci": {
-        "status": "pending",
-        "note": "GitHub Actions will verify the imported Skill manifests, licenses, registry hashes and existing project checks on the PR head."
+        "status": "success-on-implementation-sha",
+        "validated_sha": "7cc848a1896ce1495fbb87c835d07b738b5f5959",
+        "runs": [
+          {
+            "name": "Skill governance gate",
+            "run_id": 46570530714,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46570530714",
+            "conclusion": "success"
+          },
+          {
+            "name": "Project core and architecture validation",
+            "run_id": 46570530502,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46570530502",
+            "conclusion": "success"
+          },
+          {
+            "name": "Third-party Skill audit",
+            "run_id": 46570530441,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46570530441",
+            "conclusion": "success"
+          }
+        ],
+        "note": "All three workflows passed on the implementation SHA. This governance-evidence-only commit will trigger the same PR checks again; no runtime or Skill content changes are included in this update."
       }
     }
   ]
