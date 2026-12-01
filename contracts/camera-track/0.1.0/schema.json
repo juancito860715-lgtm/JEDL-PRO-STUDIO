@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jedl-pro-studio.local/contracts/camera-track/0.1.0/schema.json",
+  "title": "JEDL CameraTrack",
+  "description": "Renderer-neutral shot and camera animation track synchronized to StoryScript scene time in integer microseconds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "projectId",
+    "timebase",
+    "evaluation",
+    "shots"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "projectId": {
+      "$ref": "#/$defs/id"
+    },
+    "timebase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "origin"
+      ],
+      "properties": {
+        "unit": {
+          "const": "microseconds"
+        },
+        "origin": {
+          "const": "scene-start"
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "ordering",
+        "interpolation"
+      ],
+      "properties": {
+        "mode": {
+          "const": "absolute-time"
+        },
+        "ordering": {
+          "const": "atUs-ascending"
+        },
+        "interpolation": {
+          "enum": [
+            "deterministic-keyframe"
+          ]
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "vec3": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sceneId",
+        "visualBibleShotId",
+        "storyEventId",
+        "cameraId",
+        "startUs",
+        "durationUs",
+        "shotSize",
+        "angle",
+        "lens",
+        "framing",
+        "movement",
+        "keyframes",
+        "transitionToNext"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sceneId": {
+          "$ref": "#/$defs/id"
+        },
+        "visualBibleShotId": {
+          "$ref": "#/$defs/id"
+        },
+        "storyEventId": {
+          "$ref": "#/$defs/id"
+        },
+        "cameraId": {
+          "$ref": "#/$defs/id"
+        },
+        "startUs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "durationUs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shotSize": {
+          "enum": [
+            "extreme-wide",
+            "wide",
+            "medium",
+            "close-up",
+            "extreme-close-up",
+            "insert"
+          ]
+        },
+        "angle": {
+          "enum": [
+            "eye-level",
+            "high",
+            "low",
+            "overhead",
+            "dutch",
+            "subjective",
+            "profile"
+          ]
+        },
+        "lens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "projection",
+            "focalLengthMm",
+            "sensorFormat"
+          ],
+          "properties": {
+            "projection": {
+              "enum": [
+                "perspective",
+                "orthographic"
+              ]
+            },
+            "focalLengthMm": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000
+            },
+            "sensorFormat": {
+              "enum": [
+                "full-frame",
+                "super-35",
+                "aps-c",
+                "micro-four-thirds",
+                "custom"
+              ]
+            },
+            "sensorWidthMm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "framing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "targetEntityIds",
+            "screenDirection",
+            "headroom"
+          ],
+          "properties": {
+            "targetEntityIds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "screenDirection": {
+              "enum": [
+                "left-to-right",
+                "right-to-left",
+                "neutral"
+              ]
+            },
+            "headroom": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        },
+        "movement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "easing"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "static",
+                "pan",
+                "tilt",
+                "dolly",
+                "truck",
+                "orbit",
+                "crane",
+                "tracking",
+                "handheld",
+                "pedestal",
+                "zoom",
+                "push-pull"
+              ]
+            },
+            "easing": {
+              "enum": [
+                "linear",
+                "ease-in",
+                "ease-out",
+                "ease-in-out",
+                "smoothstep",
+                "cubic-bezier"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "motivation": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        },
+        "keyframes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/keyframe"
+          }
+        },
+        "transitionToNext": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "durationUs"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "cut",
+                "dissolve",
+                "match-cut",
+                "whip-pan",
+                "fade-to-black",
+                "wipe"
+              ]
+            },
+            "durationUs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      }
+    },
+    "keyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "atUs",
+        "position",
+        "lookAt",
+        "easing"
+      ],
+      "properties": {
+        "atUs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "lookAt": {
+          "$ref": "#/$defs/vec3"
+        },
+        "targetEntityId": {
+          "$ref": "#/$defs/id"
+        },
+        "rollDegrees": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "focalLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "focusDistanceMeters": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "apertureFNumber": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 64
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "ease-in",
+            "ease-out",
+            "ease-in-out",
+            "smoothstep",
+            "cubic-bezier"
+          ]
+        }
+      }
+    }
+  }
+}
