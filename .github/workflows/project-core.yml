@@ -7,8 +7,12 @@ on:
       - "tests/**"
       - "contracts/storyscript/**"
       - "contracts/visual-consistency/**"
+      - "contracts/style-package/**"
+      - "contracts/camera-track/**"
       - "scripts/validate_storyscript.py"
       - "scripts/validate_visual_consistency.py"
+      - "scripts/validate_style_package.py"
+      - "scripts/validate_camera_track.py"
       - "scripts/skill_gate.py"
       - ".governance/preflight.json"
       - ".governance/skill-audit.json"
@@ -45,11 +49,15 @@ jobs:
           python -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
           python scripts/validate_storyscript.py
           python scripts/validate_visual_consistency.py
+          python scripts/validate_style_package.py
+          python scripts/validate_camera_track.py
       - name: Validate Python syntax and repository JSON
         shell: bash
         run: |
-          python -m py_compile scripts/skill_gate.py scripts/validate_storyscript.py scripts/validate_visual_consistency.py
+          python -m py_compile scripts/skill_gate.py scripts/validate_storyscript.py scripts/validate_visual_consistency.py scripts/validate_style_package.py scripts/validate_camera_track.py
           python tests/test_visual_consistency.py
+          python tests/test_style_package.py
+          python tests/test_camera_track.py
           while IFS= read -r file; do python -m json.tool "$file" >/dev/null; done < <(git ls-files '*.json')
       - name: Check JavaScript syntax
         run: npm run check
