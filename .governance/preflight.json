@@ -16,7 +16,12 @@
     ".governance/skill-audit.json",
     "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
     "docs/architecture/IMPLEMENTATION_ROADMAP.md",
-    "README.md"
+    "README.md",
+    "skills/imported/pixijs/SOURCE-MANIFEST.json",
+    "skills/imported/playcanvas-engine/SOURCE-MANIFEST.json",
+    "scripts/verify_imported_skills.py",
+    ".github/workflows/skill-audit.yml",
+    "docs/architecture/ENGINE_CANDIDATE_AUDIT.md"
   ],
   "risk_level": "medium",
   "tests_required": [
@@ -26,7 +31,8 @@
     "Run third-party Skill audit and confirm imported files contain no executable scripts, hooks, MCP servers or automatic dependency installation.",
     "Validate JSON manifests, Python syntax and existing project checks.",
     "Confirm no runtime engine, npm package, renderer, model, paid API or external service is added.",
-    "Confirm technology matrix distinguishes independent benchmark evidence from target-device validation."
+    "Confirm technology matrix distinguishes independent benchmark evidence from target-device validation.",
+    "Run scripts/verify_imported_skills.py to check curated Skill SHA-256, source-manifest SHA-256, upstream MIT notice and pinned commit."
   ],
   "consulted_skills": [
     {
