@@ -225,7 +225,7 @@
     },
     {
       "task_id": "hito-2-nucleo-proyecto",
-      "status": "preflight-approved-ci-pending",
+      "status": "ci-passed-pr-open",
       "summary": "Implement the first engine-neutral application core: project create/open/save with optimistic revision checks and explicit migration boundary; strict StoryScript 0.1.0 parsing and semantic validation; deterministic absolute-time event scheduling; scene graph construction; asset registry with IDs, provenance, rights, hashes and dependency integrity; positive/negative fixtures and actionable diagnostics. Use dependency-free JavaScript modules. Do not integrate or install rendering engines, UI frameworks, AI models, API providers or external services. Skills remain design references only.",
       "consulted_skills": [
         {
@@ -285,7 +285,40 @@
         "No renderer, UI, mobile storage backend or export engine is implemented in this milestone.",
         "Only StoryScript 0.1.0 is supported; migrations are infrastructure and unsupported source versions fail explicitly.",
         "Asset URIs are resolved as logical references; binary fetching/import is outside this core milestone."
-      ]
+      ],
+      "validation": {
+        "skill_preflight": "PASS: python scripts/skill_gate.py prepare and python scripts/skill_gate.py validate completed in GitHub Actions.",
+        "storyscript_contract": "PASS: Draft 2020-12 schema and existing StoryScript semantic validation passed.",
+        "python_json": "PASS: Python syntax and all tracked JSON manifests validated.",
+        "javascript_syntax": "PASS: npm run check.",
+        "unit_tests": "PASS: npm test — 23 tests, 23 passed, 0 failed."
+      },
+      "ci": {
+        "project_core": {
+          "run_id": 46562234876,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234876",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        },
+        "storyscript_contract": {
+          "run_id": 46562234877,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234877",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        },
+        "skill_governance": {
+          "run_id": 46562234843,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234843",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        },
+        "third_party_skill_audit": {
+          "run_id": 46562234933,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234933",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        }
+      }
     }
   ]
 }
