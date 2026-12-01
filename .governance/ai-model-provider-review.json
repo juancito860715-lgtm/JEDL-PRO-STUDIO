@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0.0",
+  "title": "AI models, providers and execution-path review",
+  "scope": {
+    "manifest_entries": 117,
+    "reviewed_skills": 21,
+    "manifest_ref": "skills/pending-review/vendor-manifest.json",
+    "principle": "A Skill that describes a model or provider is not the model, its weights, a free inference entitlement, or proof of commercial rights."
+  },
+  "admission_rules": [
+    "Separate model discovery, prompting, local inference, hosted inference, training, serving and workflow orchestration.",
+    "For each model, independently verify model-card license, base-model license, LoRA license, dataset rights, gated terms, output restrictions and commercial-use conditions.",
+    "Classify execution as local/offline, browser, hosted API, cloud GPU or mixed; never imply local/offline when a remote service is called.",
+    "Never expose API keys or tokens in browser/client code, prompts, logs, Git history or shared artifacts. Use least-privilege secrets and rotate exposed credentials.",
+    "Before sending reference images, audio, video, faces, voices or project files to a provider, verify consent, retention, privacy terms and destination region.",
+    "Any paid request, credit consumption, GPU job, endpoint, subscription or upload needs an explicit provider, exact operation, input set and cost ceiling approval.",
+    "A free tier, trial, ZeroGPU quota or public model card is not unlimited, guaranteed or necessarily available to every account.",
+    "A prompt skill is not a generation engine; a Gradio Space is not a local model; an inference container is not a free model runtime."
+  ],
+  "skills": [
+    {
+      "id": "huggingface-skills-skills-huggingface-best",
+      "role": "model discovery and benchmark comparison",
+      "models_or_providers": [
+        "Hugging Face Hub",
+        "public model leaderboards",
+        "GPT/Claude/Gemini mentioned as API-only comparisons"
+      ],
+      "execution": "read-only web/API discovery; no inference",
+      "cost": "No model execution. API discovery is generally non-billable; skill examples read a cached HF token for authenticated requests.",
+      "credentials": "HF token shown in curl examples; never print or request token unnecessarily.",
+      "data": "Search queries and model comparisons sent to Hub endpoints.",
+      "compatibility": "Useful on phone as research guidance; model-fit estimates are rough and cannot prove real runtime performance.",
+      "license": "Model license is read from each model card; the skill's own license does not license model weights.",
+      "decision": "retain_as_reference_only",
+      "reason": "High utility for choosing AI models by task/device, but benchmark ranking and memory heuristics must be checked against current model cards and actual device tests."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-papers",
+      "role": "AI research and paper discovery",
+      "models_or_providers": [
+        "Hugging Face Papers",
+        "arXiv"
+      ],
+      "execution": "public research/API; no inference",
+      "cost": "No GPU or generation charge described.",
+      "credentials": "No token requirement stated for public paper reading.",
+      "data": "Research metadata and public paper text.",
+      "compatibility": "Phone-friendly research; does not run a model.",
+      "license": "Paper, code, datasets and linked checkpoints have separate licenses.",
+      "decision": "retain_as_reference_only",
+      "reason": "Useful to assess new models and techniques, not a production runtime."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-datasets",
+      "role": "dataset discovery, preview and extraction",
+      "models_or_providers": [
+        "Hugging Face Dataset Viewer API"
+      ],
+      "execution": "hosted read-only API; downloads may be local",
+      "cost": "Public read-only queries; storage, downloads and training are separate.",
+      "credentials": "HF_TOKEN required for gated/private datasets.",
+      "data": "Dataset rows may contain personal, copyrighted or restricted material.",
+      "compatibility": "Good for research/preparation; not mobile model inference.",
+      "license": "Every dataset and each included media asset needs its own license/consent review.",
+      "decision": "conditional_reference_only",
+      "reason": "Keep only for permitted public datasets and metadata inspection; prohibit training or redistribution until dataset rights and privacy are checked."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-gradio",
+      "role": "AI demo/user-interface framework",
+      "models_or_providers": [
+        "Gradio",
+        "Hugging Face Spaces",
+        "Inference Providers via Spaces"
+      ],
+      "execution": "Python web app; model execution may be local or remote depending on app",
+      "cost": "Gradio library is not a model; hosting/GPU/API costs depend on the selected Space and provider.",
+      "credentials": "Secrets must be stored server-side; never embed tokens in client-side JavaScript.",
+      "data": "User uploads may be passed to model endpoints; app owner must define retention and visibility.",
+      "compatibility": "Web UI can be opened on mobile; app build and inference still run on a server or supported local runtime.",
+      "license": "Gradio package, model weights and hosting terms are separate.",
+      "decision": "retain_as_framework_reference",
+      "reason": "Useful UI skill across image/video/audio AI, but does not supply models or free compute."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-lora-space-builder",
+      "role": "LoRA inference demo builder",
+      "models_or_providers": [
+        "Qwen-Image",
+        "Qwen-Image-Edit",
+        "LTX Video",
+        "Krea 2",
+        "Wan mentioned in trigger description",
+        "Diffusers",
+        "Hugging Face Spaces ZeroGPU"
+      ],
+      "execution": "hosted Space deployment; cloud GPU inference",
+      "cost": "ZeroGPU quotas/availability apply; paid dedicated hardware or account tiers may be required.",
+      "credentials": "HF write-scoped token may be required to read gated LoRAs and publish Space; check existing auth first.",
+      "data": "LoRA weights, model cards, prompts and input images/videos may be uploaded to Hub/Space.",
+      "compatibility": "Browser UI can be used from phone, but model runs in HF cloud, not on the phone. References provide first-class recipes for Qwen, LTX and Krea; Wan 2.2 is not established by a dedicated reference in this imported Skill.",
+      "license": "Must separately clear LoRA, base model, dataset, VAE/encoder and Space dependencies; gated terms may prohibit commercial use.",
+      "decision": "conditional_external_cloud_reference",
+      "reason": "Potentially valuable model-specific path, but not offline/free by default. Wan 2.2 compatibility remains unverified; do not claim support based only on the trigger description."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-spaces",
+      "role": "hosting and serving AI applications",
+      "models_or_providers": [
+        "Hugging Face Spaces",
+        "Gradio",
+        "Docker",
+        "Static",
+        "ZeroGPU"
+      ],
+      "execution": "hosted cloud; Static Spaces can be free and browser-only",
+      "cost": "Skill states free accounts can host Static and up to 2 ZeroGPU Spaces under eligibility conditions; Gradio/Docker/cpu-basic and dedicated GPU tiers require paid plans or hourly compute.",
+      "credentials": "HF login or write token; app secrets belong in server-side Space secrets.",
+      "data": "Space visibility can be public/private/protected; public defaults can expose code, logs or outputs.",
+      "compatibility": "Mobile browser compatible as a client; compute is remote.",
+      "license": "Space source, model, dependencies and user uploads have separate rights.",
+      "decision": "conditional_external_hosting",
+      "reason": "Useful for cloud demos and sharing, not a local/offline JEDL engine. Keep account eligibility, quotas and costs explicit."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-zerogpu",
+      "role": "managed GPU inference for Gradio Spaces",
+      "models_or_providers": [
+        "Hugging Face ZeroGPU",
+        "Gradio",
+        "PyTorch"
+      ],
+      "execution": "hosted cloud GPU",
+      "cost": "Quota-based; xlarge consumes 2x quota according to the Skill. Current hardware and quotas change and must be checked in live docs.",
+      "credentials": "HF account and Space permissions.",
+      "data": "Requests and inputs run on third-party hosted infrastructure.",
+      "compatibility": "Can serve mobile browser users but does not execute on iPhone/Android hardware.",
+      "license": "Model and dataset rights remain independent.",
+      "decision": "conditional_external_compute",
+      "reason": "Useful as a low-friction hosted inference option, but not offline and not a guaranteed unlimited free service."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-vision-trainer",
+      "role": "vision model fine-tuning/training",
+      "models_or_providers": [
+        "Hugging Face Jobs",
+        "Transformers Trainer",
+        "object detection",
+        "image classification",
+        "SAM/SAM2"
+      ],
+      "execution": "cloud GPU jobs; local option also documented",
+      "cost": "Cloud GPU is billable; Skill gives T4-small example at $0.40/hour, not a universal/current quote.",
+      "credentials": "HF_TOKEN passed through job secrets; write scope needed for push_to_hub.",
+      "data": "Training datasets and model artifacts uploaded to Hub/cloud jobs; review privacy and dataset terms.",
+      "compatibility": "Not suitable for iPhone-only/offline training; local training requires desktop-class Python/GPU.",
+      "license": "Dataset, base model, resulting weights and dependencies each need license review.",
+      "decision": "exclude_from_default_mobile_pipeline",
+      "reason": "Training is expensive and hardware-dependent. Retain as a specialist reference only when model fine-tuning is explicitly in scope and budgeted."
+    },
+    {
+      "id": "huggingface-skills-skills-huggingface-trackio",
+      "role": "AI training metrics and experiment monitoring",
+      "models_or_providers": [
+        "Trackio",
+        "Hugging Face Spaces",
+        "webhooks"
+      ],
+      "execution": "local Python logging with optional hosted Space sync",
+      "cost": "Tracking package may be free; remote jobs, Spaces and webhook services can incur cost.",
+      "credentials": "HF credentials for syncing; webhook secrets for alerts.",
+      "data": "Important: Skill says auto-created dashboard Spaces are public by default; set private=True for non-public metrics.",
+      "compatibility": "Useful in ML training pipelines, not a mobile production runtime.",
+      "license": "Metrics may expose dataset names, model names and training metadata.",
+      "decision": "conditional_internal_tool",
+      "reason": "Keep only with private dashboards and approved telemetry; do not use public-by-default for proprietary projects."
+    },
+    {
+      "id": "huggingface-skills-skills-hf-cloud-python-env-setup",
+      "role": "Python environment for AWS/SageMaker ML deployment",
+      "models_or_providers": [
+        "AWS SageMaker",
+        "boto3",
+        "SageMaker SDK",
+        "Hugging Face containers"
+      ],
+      "execution": "desktop/CLI cloud orchestration",
+      "cost": "AWS infrastructure and GPU instances are billable.",
+      "credentials": "AWS IAM/SSO credentials and possibly HF token.",
+      "data": "Model artifacts may be staged in S3 and served from AWS.",
+      "compatibility": "Not phone-native; requires Python CLI/AWS account.",
+      "license": "Model/container/dependency licenses need separate review.",
+      "decision": "exclude_from_default_mobile_pipeline",
+      "reason": "Specialist AWS operations skill; irrelevant to the no-paid-cloud target unless user opts into AWS."
+    },
+    {
+      "id": "huggingface-skills-skills-hf-cloud-sagemaker-production-defaults",
+      "role": "production model endpoint deployment",
+      "models_or_providers": [
+        "AWS SageMaker",
+        "Hugging Face vLLM",
+        "vLLM-Omni",
+        "TEI",
+        "CloudWatch",
+        "S3"
+      ],
+      "execution": "hosted AWS inference endpoints",
+      "cost": "AWS endpoints, storage, logging and networking are billable; autoscaling/scale-to-zero does not make them universally free.",
+      "credentials": "AWS IAM role and model access token for gated models.",
+      "data": "Inputs/outputs may be processed and optionally captured to S3; data capture is off by default in Skill.",
+      "compatibility": "Cloud deployment only; not local/mobile.",
+      "license": "Model weights, container image, dependencies and data rights are independent.",
+      "decision": "exclude_from_default_mobile_pipeline",
+      "reason": "Production-grade but directly conflicts with the no-subscription/no-paid-API/no-cloud target."
+    },
+    {
+      "id": "huggingface-skills-skills-hf-cloud-serving-image-selection",
+      "role": "container selection for SageMaker model serving",
+      "models_or_providers": [
+        "Hugging Face vLLM",
+        "vLLM-Omni",
+        "TEI",
+        "DJL",
+        "AWS Deep Learning Containers"
+      ],
+      "execution": "AWS cloud deployment planning",
+      "cost": "No inference itself; selected endpoints incur AWS costs.",
+      "credentials": "AWS account/region and possibly HF token.",
+      "data": "No media processing in the Skill itself.",
+      "compatibility": "Desktop/CLI cloud engineering only.",
+      "license": "Container, model and package licenses must be checked separately.",
+      "decision": "exclude_from_default_mobile_pipeline",
+      "reason": "Useful only if SageMaker is deliberately selected; no value to a phone-only local pipeline."
+    },
+    {
+      "id": "sickn33-agentic-awesome-skills-plugins-agentic-awesome-skills-claude-skills-ai-image-generation-studio",
+      "role": "hosted AI image generation/editing",
+      "models_or_providers": [
+        "Beatra AI",
+        "third-party image model providers via MCP"
+      ],
+      "execution": "hosted paid API/MCP; not local",
+      "cost": "Requires prepaid credits; failed/estimate costs can differ and wallet may go negative according to the Skill.",
+      "credentials": "OAuth bearer token stored locally; scope includes wallet:spend; shared across Beatra Skills.",
+      "data": "Prompts and approved reference media are forwarded to Beatra and its upstream model provider; routing may use .cn hosts.",
+      "compatibility": "Python 3.10+ and network; no offline/mobile-native execution.",
+      "license": "Imported catalog entry says MIT-0 for the referenced Beatra package, while the vendored Skill itself inherits its source repository license. Model/output rights still require separate review.",
+      "decision": "reject_for_default_pipeline",
+      "risk": "critical",
+      "reason": "The Skill itself marks risk critical and says paid hosted service only. It conflicts with the user's no-paid-API/credits requirement and sends prompts/media to a third party. Keep quarantined; never install or authorize without a separate explicit decision."
+    },
+    {
+      "id": "calesthio-generative-media-skills-skills-providers-speech-to-text-assemblyai-transcription",
+      "role": "speech-to-text, diarization, subtitle and audio intelligence provider",
+      "models_or_providers": [
+        "AssemblyAI Universal-3.5 Pro",
+        "Universal-2",
+        "Streaming STT",
+        "Speech Understanding"
+      ],
+      "execution": "hosted API/WebSocket; media upload",
+      "cost": "Per-hour billing; streaming billed for open WebSocket duration; prices and add-ons volatile.",
+      "credentials": "API key; browser clients should use temporary streaming tokens, never expose account key.",
+      "data": "Audio uploaded to provider; transcript retention/deletion, PII redaction, consent and deletion deadline must be governed.",
+      "compatibility": "Requires network; not offline. Useful for mobile client only through a secure backend.",
+      "license": "Provider service terms and rights to uploaded audio/voices are separate from Skill license.",
+      "decision": "conditional_paid_provider",
+      "reason": "Strong production ASR feature set and timestamps, but not acceptable as default under no-paid/no-cloud constraints. Use only with explicit provider/cost/privacy approval."
+    },
+    {
+      "id": "konradre-video-production-skills-skills-video-gen-cost-gate",
+      "role": "AI video/image model routing, cost gate and job polling",
+      "models_or_providers": [
+        "Seedance 2.5/2.0",
+        "MiniMax H3",
+        "Higgsfield",
+        "fal",
+        "monid",
+        "treg",
+        "kie",
+        "GPT Image 2.5",
+        "Nano Banana Pro",
+        "local MiniMax H3 via ComfyUI"
+      ],
+      "execution": "mostly hosted APIs/subscriptions; one local GPU path",
+      "cost": "Hosted providers are paid by credits, subscription or per-second/token billing. Prices are dated and volatile. Skill includes a local MiniMax H3 path measured on a 24 GB Ampere GPU with $0 marginal per generation, but hardware/electricity are not free.",
+      "credentials": "Vendor API keys/OAuth sessions and local .env; secrets must not be printed or committed.",
+      "data": "Reference photos, video, audio and prompts uploaded to vendors depending on route; confirm provider retention and likeness rules.",
+      "compatibility": "Local H3 requires desktop-class 24 GB GPU and ComfyUI; not iPhone/Android. Hosted paths can be initiated from a phone only via a secure service.",
+      "license": "Local model weights, ComfyUI nodes and model terms need independent review; hosted vendor terms govern remote generation.",
+      "decision": "retain_as_cost_governance_reference_only",
+      "reason": "Valuable for provider/model comparison, exact cost approval and polling. It is not a free video engine. Local H3 route is not compatible with the user's phone-only target."
+    },
+    {
+      "id": "konradre-video-production-skills-skills-video-prompt-dialects",
+      "role": "model-specific prompt compiler and linting",
+      "models_or_providers": [
+        "Seedance 2.5",
+        "Seedance 2.0",
+        "MiniMax H3",
+        "GPT Image 2.5",
+        "Nano Banana Pro",
+        "Higgsfield",
+        "fal",
+        "kie"
+      ],
+      "execution": "prompt authoring/linting; generation occurs elsewhere",
+      "cost": "Skill itself does not buy generation; downstream providers may charge.",
+      "credentials": "No API credential needed for prompt composition itself; downstream venue keys are separate.",
+      "data": "Prompts may include sensitive story details and reference metadata; no automatic provider call from this Skill.",
+      "compatibility": "Prompt guidance is portable as a reference, but dialect contracts and limits are model/version-specific.",
+      "license": "Model names and vendor docs do not grant access or output rights.",
+      "decision": "retain_as_reference_only",
+      "reason": "Useful across AI video and image work, but not a model runtime. Re-verify each model/version; no generic prompt should be assumed to work everywhere."
+    },
+    {
+      "id": "konradre-video-production-skills-skills-video-production",
+      "role": "end-to-end AI video production orchestration",
+      "models_or_providers": [
+        "Higgsfield",
+        "Seedance",
+        "MiniMax H3",
+        "ElevenLabs referenced by workflow flags",
+        "FFmpeg"
+      ],
+      "execution": "local CLI orchestration plus hosted AI providers",
+      "cost": "Generation/upscale calls are separately billed; workflow contains explicit cost gates.",
+      "credentials": "Multiple vendor credentials stored in local env; no secrets in logs.",
+      "data": "Project assets and references may be uploaded to external generation providers.",
+      "compatibility": "CLI/FFmpeg and GPU workflow is desktop/server oriented; not iPhone-only.",
+      "license": "Each model/provider and media asset rights remain separate.",
+      "decision": "retain_as_workflow_reference_only",
+      "reason": "Strong production state/phase/cost governance, but its scripts and vendor assumptions are not a phone-native free rendering engine."
+    },
+    {
+      "id": "konradre-video-production-skills-skills-video-refs-continuity",
+      "role": "AI-generated video continuity and reference lineage",
+      "models_or_providers": [
+        "ComfyUI",
+        "Seedance",
+        "MiniMax H3",
+        "local scene proxy tooling"
+      ],
+      "execution": "local ComfyUI/GPU plus hosted model calls",
+      "cost": "ComfyUI local inference has hardware/electricity cost; hosted calls are billed separately.",
+      "credentials": "Provider credentials depend on selected venue; local ComfyUI server access must be controlled.",
+      "data": "Reference images, faces, wardrobe, rooms and clips are processed locally or uploaded to providers.",
+      "compatibility": "Local proxy workflow is desktop/GPU-oriented; not phone-only.",
+      "license": "ComfyUI custom nodes, model weights and reference assets need separate review.",
+      "decision": "retain_as_production_method_reference",
+      "reason": "High value for continuity and character consistency; implementation is not compatible with iPhone-only execution without a remote workstation/server."
+    },
+    {
+      "id": "calesthio-generative-media-skills-skills-production-content-formats-avatar-spokesperson-production",
+      "role": "provider-independent synthetic avatar production governance",
+      "models_or_providers": [
+        "Avatar/video/TTS/lip-sync providers are intentionally unspecified"
+      ],
+      "execution": "provider-neutral planning and QA; external generation happens elsewhere",
+      "cost": "No direct provider call or price fixed by this Skill.",
+      "credentials": "No fixed credential.",
+      "data": "Strong consent, likeness, voice rights, disclosure, platform AI labels and provenance requirements.",
+      "compatibility": "Portable workflow guidance; no avatar runtime included.",
+      "license": "Voice/face model, source media, avatar provider and output rights must be cleared separately.",
+      "decision": "retain_as_governance_reference",
+      "reason": "Important safeguard for synthetic presenters, voice and likeness; not a generator."
+    },
+    {
+      "id": "scenario-labs-skills-skills-scenario-image-editing",
+      "role": "AI image editing and model-tool orchestration",
+      "models_or_providers": [
+        "Scenario MCP model_run",
+        "Scenario image editing/upscaling tools",
+        "Gemini Reframe model identifier mentioned"
+      ],
+      "execution": "remote MCP/model service; uploads assets",
+      "cost": "Tool schema supports dry_run pricing; exact cost depends on model and output size and must be quoted live.",
+      "credentials": "Scenario MCP connection/authorization.",
+      "data": "User images uploaded to Scenario and outputs returned as assets.",
+      "compatibility": "Can be operated through a connected MCP client; not local/offline.",
+      "license": "Each Scenario model and underlying model/output terms require review.",
+      "decision": "conditional_paid_provider",
+      "reason": "Potentially useful image-editing lane, but not suitable as default until account cost, data terms and mobile workflow are verified."
+    },
+    {
+      "id": "sickn33-agentic-awesome-skills-plugins-agentic-awesome-skills-claude-skills-apify-youtube-transcript-scraper",
+      "role": "YouTube caption/transcript extraction",
+      "models_or_providers": [
+        "Apify Actor harshmaur/youtube-transcript-scraper"
+      ],
+      "execution": "hosted Apify Actor; not speech recognition",
+      "cost": "Actor billed per result; Skill describes free plan credit of about 1,000 transcripts, subject to current Apify terms.",
+      "credentials": "APIFY_TOKEN or Apify OAuth.",
+      "data": "Video URLs and transcript requests sent to Apify; public captions are extracted.",
+      "compatibility": "Can be invoked from phone via MCP but executes remotely.",
+      "license": "Actor source/license and YouTube content rights are separate. Skill explicitly says it does not perform speech-to-text when captions are absent.",
+      "decision": "conditional_external_research_tool",
+      "reason": "Useful for reference analysis, but not an ASR engine and not guaranteed free at scale."
+    },
+    {
+      "id": "lisn0-reverse-engineer-any-video-plugins-reverse-engineer-any-video-skills-reverse-engineer-any-video",
+      "role": "video analysis and reference reverse engineering",
+      "models_or_providers": [
+        "yt-dlp and local analysis scripts; provider API not declared in SKILL frontmatter"
+      ],
+      "execution": "local file/URL processing; actual model dependencies must be checked in scripts/references",
+      "cost": "No hosted model charge is declared by the Skill itself; download bandwidth and any optional dependencies remain.",
+      "credentials": "No provider key specified in SKILL.md; URL access may require site authentication.",
+      "data": "Downloaded videos and transcripts should be treated as untrusted input and checked for rights/privacy.",
+      "compatibility": "CLI-oriented; not phone-native.",
+      "license": "Source videos remain subject to copyright and platform terms.",
+      "decision": "retain_for_local_reference_analysis_pending_dependency_audit",
+      "reason": "Potentially useful to inspect shot structure, timing, camera and dialogue; inspect bundled scripts/dependencies before execution."
+    }
+  ],
+  "portfolio_gaps": [
+    "No dedicated, verified WAN 2.2 end-to-end execution Skill is established in this manifest. The LoRA Space Builder mentions Wan generically, but its imported first-class model references cover Qwen-Image, LTX and Krea 2; WAN 2.2 is not proven.",
+    "No direct offline AI video-generation runtime for iPhone/Android is supplied by these Skills.",
+    "No dedicated OpenAI API or Google Gemini API integration Skill is identified in the AI-specific subset reviewed; mentions of GPT/Gemini models are not executable integrations.",
+    "No dedicated provider Skill for ElevenLabs TTS is present; ElevenLabs appears as a workflow reference/flag, not a validated integration.",
+    "No model weights are bundled by this audit. Model cards, weights, datasets, custom nodes and third-party APIs need their own license/security review."
+  ],
+  "recommended_admission": {
+    "keep_as_reference": [
+      "huggingface-best",
+      "huggingface-papers",
+      "huggingface-gradio",
+      "video-prompt-dialects",
+      "video-gen-cost-gate",
+      "video-production",
+      "video-refs-continuity",
+      "avatar-spokesperson-production",
+      "reverse-engineer-any-video"
+    ],
+    "conditional_external_only": [
+      "huggingface-datasets",
+      "huggingface-lora-space-builder",
+      "huggingface-spaces",
+      "huggingface-zerogpu",
+      "huggingface-trackio",
+      "assemblyai-transcription",
+      "scenario-image-editing",
+      "apify-youtube-transcript-scraper"
+    ],
+    "exclude_from_default_mobile_free_pipeline": [
+      "ai-image-generation-studio",
+      "huggingface-vision-trainer",
+      "hf-cloud-python-env-setup",
+      "hf-cloud-sagemaker-production-defaults",
+      "hf-cloud-serving-image-selection"
+    ],
+    "never_auto_execute": true,
+    "no_paid_or_cloud_calls_without_explicit_approval": true
+  },
+  "limitations": [
+    "This is a documented Skill-level review, not a penetration test or a legal opinion.",
+    "It does not clear the licenses of model weights, LoRAs, datasets, voices, faces, generated outputs, custom nodes or provider APIs.",
+    "Provider pricing, quotas, model availability, regions and terms change; re-check at the time of use.",
+    "The no-paid/offline/mobile compatibility decision is based on documented workflow and target constraints, not a successful on-device benchmark."
+  ]
+}
