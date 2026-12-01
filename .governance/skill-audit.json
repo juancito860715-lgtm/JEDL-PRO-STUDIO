@@ -430,7 +430,7 @@
             "conclusion": "success"
           }
         },
-        "note": "These CI runs validated the implementation/documentation head before this audit evidence update. The audit-only commit itself triggers the same governance and project-core checks again; final PR-head evidence is reported separately."
+        "note": "The audit evidence is included in this PR. GitHub Actions on the resulting PR head is the final gate; the earlier recorded runs validate the pre-audit-update head."
       },
       "limitations": [
         "This is a documentation and licensing review, not a benchmark or legal opinion.",
