@@ -45,3 +45,7 @@ Every coding task must follow AGENTS.md and the Skill preflight in .governance/p
 ## Current status
 
 Milestone 1 is architecture and contract specification. These documents describe a proposed design, not implemented application features. Renderer selection, mobile performance and export support remain subject to reproducible prototypes, CI and physical-device tests.
+
+## StoryScript contract validation
+
+The dedicated contract workflow checks the Draft 2020-12 schema, the example project, and cross-references for scene assets, characters, cameras, audio cues and timeline bounds. It uses a pinned JSON Schema validator in CI.
