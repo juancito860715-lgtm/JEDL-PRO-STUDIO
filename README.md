@@ -32,6 +32,6 @@ Three.js is one candidate, not the exclusive engine. PlayCanvas and Babylon.js a
 - Hito 1: architecture and StoryScript contract merged.
 - Hito 2: project core, parser, semantic validator, deterministic timeline, scene graph and asset registry merged.
 - Hito 3: audiovisual technology inventory and adapter contract merged.
-- Hito 4: Visual Bible, StylePackage 0.1.0 and CameraTrack 0.1.0 are merged. Official PixiJS and PlayCanvas reference Skills are curated and pinned; PlayCanvas joins the 3D shortlist based on independent benchmarks. No runtime renderer, paid provider or exporter is selected or integrated. The 22-family style catalog remains the target (7 initial references defined; 15 still to curate).
+- Hito 4: Visual Bible, StylePackage 0.1.0 and CameraTrack 0.1.0 are merged. Official PixiJS and PlayCanvas reference Skills are curated and pinned; PlayCanvas joins the 3D shortlist based on independent benchmarks. PlayCanvas and PixiJS adapter boundaries are implemented with host-injected runtimes; FFmpeg/ffprobe is a separate process-bridge adapter. Three.js and Babylon.js remain comparison-only. No engine binaries are bundled, and mobile render/export acceptance remains pending. The 22-family style catalog remains the target (7 initial references defined; 15 still to curate).
 
 CI validates schemas, semantic references, continuity inheritance, approved overrides, syntax and tests. CI does not prove device rendering or generative identity consistency.
