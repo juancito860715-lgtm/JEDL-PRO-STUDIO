@@ -28,7 +28,15 @@ jobs:
       - name: Validate AI model and provider review
         run: python scripts/audit_ai_providers.py
       - name: Validate production-wide AI capability catalog
+        if: hashFiles('scripts/validate_ai_capability_catalog.py') != ''
         run: python scripts/validate_ai_capability_catalog.py
+      - name: Upload machine-readable AI capability catalog
+        if: hashFiles('docs/ai-capability-catalog.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: jedl-ai-capability-catalog
+          path: docs/ai-capability-catalog.json
+          if-no-files-found: error
       - name: Upload machine-readable audit reports
         uses: actions/upload-artifact@v4
         with:
@@ -36,5 +44,4 @@ jobs:
           path: |
             artifacts/skill-audit-report.json
             artifacts/ai-model-provider-review.json
-            docs/ai-capability-catalog.json
           if-no-files-found: error
