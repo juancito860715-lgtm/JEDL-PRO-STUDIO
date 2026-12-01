@@ -6,60 +6,57 @@ const positiveInt = (value, label) => {
   if (!Number.isSafeInteger(value) || value <= 0) throw new RangeError(`${label} must be a positive safe integer.`);
   return value;
 };
-
+const encoderFor = (platform) => {
+  if (platform === "ios") return "h264_videotoolbox";
+  if (platform === "android") return "h264_mediacodec";
+  throw new RangeError("The LGPL/no-GPL profile requires an explicit ios or android hardware encoder platform.");
+};
+const validateProfile = (profile) => {
+  if (!profile || profile.container !== "mp4" || profile.videoCodec !== "h264" || profile.audioCodec !== "aac" || profile.licenseProfile !== "lgpl-no-gpl") {
+    throw new RangeError("Only the reviewed LGPL/no-GPL MP4/H.264/AAC profile is supported.");
+  }
+  return { width: positiveInt(profile.width, "profile.width"), height: positiveInt(profile.height, "profile.height"),
+    numerator: positiveInt(profile.frameRate?.numerator, "frameRate.numerator"),
+    denominator: positiveInt(profile.frameRate?.denominator, "frameRate.denominator"),
+    videoEncoder: encoderFor(profile.platform) };
+};
 export function buildFfprobeArgs(inputUri) {
   return Object.freeze(["-v", "error", "-show_streams", "-show_format", "-of", "json", nonEmpty(inputUri, "inputUri")]);
 }
-
 export function buildFfmpegTranscodeArgs({ inputUri, outputUri, profile }) {
-  nonEmpty(inputUri, "inputUri");
-  nonEmpty(outputUri, "outputUri");
-  if (!profile || profile.container !== "mp4" || profile.videoCodec !== "h264" || profile.audioCodec !== "aac") {
-    throw new RangeError("Only the reviewed MP4/H.264/AAC output profile is supported by this adapter.");
-  }
-  const width = positiveInt(profile.width, "profile.width");
-  const height = positiveInt(profile.height, "profile.height");
-  const numerator = positiveInt(profile.frameRate?.numerator, "frameRate.numerator");
-  const denominator = positiveInt(profile.frameRate?.denominator, "frameRate.denominator");
-  const fps = `${numerator}/${denominator}`;
-  return Object.freeze([
-    "-nostdin", "-hide_banner", "-v", "error", "-n",
-    "-i", inputUri,
-    "-map", "0:v:0", "-map", "0:a?",
-    "-c:v", "libx264", "-pix_fmt", "yuv420p",
-    "-vf", `scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2`,
-    "-r", fps, "-c:a", "aac", "-movflags", "+faststart", outputUri,
-  ]);
+  nonEmpty(inputUri, "inputUri"); nonEmpty(outputUri, "outputUri");
+  const p = validateProfile(profile), fps = `${p.numerator}/${p.denominator}`;
+  return Object.freeze(["-nostdin", "-hide_banner", "-v", "error", "-n", "-i", inputUri,
+    "-map", "0:v:0", "-map", "0:a?", "-c:v", p.videoEncoder, "-pix_fmt", "yuv420p",
+    "-vf", `scale=${p.width}:${p.height}:force_original_aspect_ratio=decrease,pad=${p.width}:${p.height}:(ow-iw)/2:(oh-ih)/2`,
+    "-r", fps, "-c:a", "aac", "-movflags", "+faststart", outputUri]);
 }
-
-export function createFfmpegAdapter({ runProcess }) {
-  if (typeof runProcess !== "function") throw new TypeError("A host-provided native process bridge is required.");
+export function createFfmpegAdapter({ runTool }) {
+  if (typeof runTool !== "function") throw new TypeError("A host-provided in-process media-tool bridge is required.");
   async function invoke(tool, args) {
-    const result = await runProcess(tool, [...args]);
+    const result = await runTool(tool, [...args]);
     if (!result || result.exitCode !== 0) throw new Error(`${tool} failed: ${result?.stderr ?? "no process result"}`);
     return result;
   }
   async function probe(inputUri) {
     const result = await invoke("ffprobe", buildFfprobeArgs(inputUri));
-    try { return JSON.parse(result.stdout); }
-    catch { throw new Error("ffprobe returned invalid JSON metadata."); }
+    try { return JSON.parse(result.stdout); } catch { throw new Error("ffprobe returned invalid JSON metadata."); }
   }
   async function validate(inputUri, profile, { expectedDurationUs, requireAudio = false } = {}) {
-    const metadata = await probe(inputUri);
+    const p = validateProfile(profile), metadata = await probe(inputUri);
     const streams = Array.isArray(metadata.streams) ? metadata.streams : [];
     const video = streams.find((stream) => stream.codec_type === "video");
     const audio = streams.find((stream) => stream.codec_type === "audio");
     if (!video) throw new Error("Output has no video stream.");
-    if (video.width !== profile.width || video.height !== profile.height) throw new Error("Output dimensions do not match the selected profile.");
-    if (video.codec_name && video.codec_name !== "h264") throw new Error("Output video codec is not H.264.");
-    const expectedRate = `${profile.frameRate.numerator}/${profile.frameRate.denominator}`;
-    if (video.r_frame_rate && video.r_frame_rate !== expectedRate) throw new Error("Output frame rate does not match the selected profile.");
+    if (video.width !== p.width || video.height !== p.height) throw new Error("Output dimensions do not match the selected profile.");
+    if (video.codec_name !== "h264") throw new Error("Output video codec metadata is missing or is not H.264.");
+    const expectedRate = `${p.numerator}/${p.denominator}`;
+    if (video.r_frame_rate !== expectedRate) throw new Error("Output frame-rate metadata is missing or does not match the selected profile.");
     if (requireAudio && !audio) throw new Error("Output is missing its required audio stream.");
-    if (audio?.codec_name && audio.codec_name !== "aac") throw new Error("Output audio codec is not AAC.");
+    if (audio && audio.codec_name !== "aac") throw new Error("Output audio codec metadata is missing or is not AAC.");
     if (expectedDurationUs !== undefined) {
-      const duration = Number(metadata.format?.duration);
-      const expected = expectedDurationUs / 1_000_000;
-      const frameTolerance = profile.frameRate.denominator / profile.frameRate.numerator;
+      const duration = Number(metadata.format?.duration), expected = expectedDurationUs / 1_000_000;
+      const frameTolerance = p.denominator / p.numerator;
       if (!Number.isFinite(duration) || Math.abs(duration - expected) > frameTolerance) throw new Error("Output duration is outside one-frame tolerance.");
     }
     await invoke("ffmpeg", ["-nostdin", "-v", "error", "-i", nonEmpty(inputUri, "inputUri"), "-f", "null", "-"]);

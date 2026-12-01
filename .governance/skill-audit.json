@@ -2,6 +2,73 @@
   "schema_version": "1.0.0",
   "completed_tasks": [
     {
+      "task_id": "hito-5-review-corrections",
+      "status": "pending-pr-ci",
+      "summary": "Corrected the formal PlayCanvas/PixiJS/FFmpeg decision, removed stale shortlist language, defined an LGPL/no-GPL hardware-encoder profile, made media metadata validation fail closed, and specified the first real PlayCanvas device acceptance fixture. No engine runtime or binary was installed.",
+      "consulted_skills": [
+        {
+          "id": "security-supply-chain",
+          "path": "skills/core/security-supply-chain/SKILL.md",
+          "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+          "applied_guidance": "Keep runtime dependencies explicit, preserve license and provenance evidence, and do not install or bundle unreviewed binaries or codecs.",
+          "applies_to": [
+            "src/adapters/media/ffmpeg.js",
+            "docs/architecture/ENGINE_DECISION_RECORD.md",
+            "README.md"
+          ],
+          "evidence_summary": "Complete local Skill read; governs dependency/license constraints and the no-binary/no-runtime-install scope."
+        },
+        {
+          "id": "video-engineering",
+          "path": "skills/core/video-engineering/SKILL.md",
+          "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
+          "applied_guidance": "Use explicit codec/timebase profiles, keep media processing independent, and require stream metadata plus a full decode scan before claiming delivery.",
+          "applies_to": [
+            "src/adapters/media/ffmpeg.js",
+            "tests/adapters/media-pipeline.test.js",
+            "docs/architecture/ENGINE_DECISION_RECORD.md",
+            "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
+          ],
+          "evidence_summary": "Complete local Skill read; governs FFmpeg profile, metadata validation and output acceptance evidence."
+        },
+        {
+          "id": "render-qa-delivery",
+          "path": "skills/core/render-qa-delivery/SKILL.md",
+          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
+          "applied_guidance": "Define measurable acceptance before rendering and require representative frames, independent media validation and a reproducible delivery manifest.",
+          "applies_to": [
+            "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md",
+            "docs/architecture/ENGINE_DECISION_RECORD.md"
+          ],
+          "evidence_summary": "Complete local Skill read; governs device thresholds, visual QA and the evidence package."
+        }
+      ],
+      "decisions": [
+        "PlayCanvas 2.24.2 remains the sole selected 3D runtime target; PixiJS 8.23.0 remains 2D/2.5D; Three.js and Babylon.js are comparison-only.",
+        "FFmpeg target is LGPL 2.1+ shared/dynamic, GPL and nonfree disabled, no libx264; platform H.264 wrappers are selected by explicit iOS/Android profile.",
+        "Host media-tool bridge must be in-process on iOS and Android; this PR does not implement either native bridge.",
+        "First real acceptance fixture is iPhone 11 Pro Max / iOS 18.4.1, 30s 1280x720 30fps, two authored rigged GLBs, three shots, dialogue/music/SFX/subtitles, <=10min export, <=1GiB peak memory, <=80ms sync."
+      ],
+      "changed_files": [
+        "README.md",
+        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
+        "docs/architecture/ENGINE_DECISION_RECORD.md",
+        "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "src/adapters/media/ffmpeg.js",
+        "tests/adapters/media-pipeline.test.js",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "validation": {
+        "status": "pending"
+      },
+      "limitations": [
+        "No real PlayCanvas device rendering, native host bridge, FFmpeg binary or actual MP4 is implemented or proven.",
+        "A read-only source inspection preceded preflight approval and is disclosed in .governance/preflight.json."
+      ]
+    },
+    {
       "task_id": "hito-5-render-adapters",
       "status": "ci-passed-pr-open",
       "summary": "Implement a normalized StoryScript + Visual Bible + StylePackage + CameraTrack render plan; PlayCanvas 3D and PixiJS 2D/2.5D adapters; an independent FFmpeg/ffprobe process bridge; and a registry that keeps Three.js/Babylon.js comparison-only. Host injects runtime modules and offline asset resolvers; no duplicate runtimes or native binaries are bundled.",

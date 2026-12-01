@@ -1,16 +1,16 @@
-# Engine and technology inventory — Hito 3
+# Engine and technology inventory — Hito 3 / Hito 5 decision
 
 **Review date:** 2026-11-30  
 **Detailed audit:** [Engine candidate audit and benchmark evidence](ENGINE_CANDIDATE_AUDIT.md)  
-**Status:** PlayCanvas is the selected 3D adapter target; PixiJS is the 2D/2.5D adapter; FFmpeg/ffprobe remains a separate media boundary. Three.js and Babylon.js remain comparison-only. Runtime modules are host-injected; target-device validation is pending.  
+**Status:** Decision recorded in Hito 5: PlayCanvas 2.24.2 is the selected 3D runtime target; PixiJS 8.23.0 is the selected 2D/2.5D runtime target; FFmpeg/ffprobe is an independent media boundary. Three.js and Babylon.js are comparison-only. Runtime modules remain host-injected; target-device validation is pending. See [ENGINE_DECISION_RECORD.md](ENGINE_DECISION_RECORD.md).  
 **Policy:** baseline must work without subscriptions, paid APIs, credits or hosted GPU services. A free source license does not prove that every codec, model, asset, exporter or commercial use is free.
 
 ## 1. Decision summary
 
-JEDL should remain **engine-neutral and multi-adapter**. No single candidate covers all disciplines well. The evidence supports a shortlist for controlled prototypes, not a final engine choice:
+JEDL keeps renderer-neutral StoryScript and render-plan contracts, with explicit role-specific runtime choices. No single engine covers all disciplines; the following decisions are final for the current implementation milestone:
 
-1. **2D / layered motion:** PixiJS is a strong browser candidate; keep Canvas/SVG as simple fallbacks.
-2. **3D preview:** compare PlayCanvas, Three.js and Babylon.js with the same authored GLB character and scene. Do not choose based on demo primitives. PlayCanvas is added to the shortlist after official Skill review and independent benchmark evidence; it is not yet selected.
+1. **2D / layered motion — selected:** PixiJS 8.23.0 is the production adapter target; Canvas/SVG remain simple fallbacks.
+2. **3D runtime — selected:** PlayCanvas Engine 2.24.2. The first proof must use authored, licensed, genuinely rigged GLB characters, named animation clips and a real scene; primitive placeholders do not qualify. Three.js and Babylon.js remain comparison-only and are not runtime dependencies.
 3. **3D authoring:** Blender is a desktop content-authoring/DCC candidate, not a phone renderer.
 4. **Procedural graphics:** Motion Canvas is a focused candidate for diagrams, typography and motion design; its FFmpeg exporter adds a separate dependency and its actual iPhone workflow is unproven.
 5. **Native multi-discipline alternative:** Godot remains an optional candidate, not the default. iOS export requires macOS and Xcode; this does not provide an iPhone-native editor workflow.
@@ -18,7 +18,7 @@ JEDL should remain **engine-neutral and multi-adapter**. No single candidate cov
 7. **Motion capture:** MediaPipe is a candidate for landmark extraction; retargeting, cleanup and facial performance remain separate systems.
 8. **Final export:** use a replaceable encoding adapter. WebCodecs cannot be assumed on the user's iOS 18.4.1 Safari target; native platform encoders need a real prototype.
 
-**No engine is selected in Hito 3.** Hito 4 must run comparable proof-of-capability fixtures and record real device results.
+**Selection status:** the Hito 5 architecture decision is complete. The next milestone is a real PlayCanvas device fixture and measured output; do not reopen engine selection or add another adapter unless a measured blocker is documented and explicitly approved.
 
 ## 2. Evaluation rules
 

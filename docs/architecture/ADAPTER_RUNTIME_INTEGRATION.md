@@ -41,9 +41,9 @@ Official API references:
 ## Independent FFmpeg/ffprobe boundary
 
 - The media adapter has no import or runtime dependency on either renderer.
-- It builds an allowlisted argument array for MP4/H.264/AAC output, uses `-n` to avoid overwriting an existing output, probes stream metadata and performs a separate decode scan.
-- The host supplies a native process bridge. It receives only `ffmpeg` or `ffprobe` plus an argv array; it must not concatenate a shell command.
-- No FFmpeg binary, WASM build, codec pack or LGPL/GPL configuration is bundled. Distribution requires a separate build/license review.
+- It builds an allowlisted argument array for MP4/H.264/AAC output using an explicit iOS/Android hardware encoder, rejects non-LGPL/no-GPL profiles, uses `-n` to avoid overwriting output, requires exact codec and frame-rate metadata, and performs a separate decode scan.
+- The host supplies a **media-tool bridge**, not an assumed subprocess API. It receives only `ffmpeg` or `ffprobe` plus an argv array; it must never concatenate a shell command. The iOS host must implement an in-process native bridge compatible with app sandbox rules; Android must use an in-process/JNI integration. This contract does not claim either bridge is implemented.
+- The reviewed target profile is LGPL 2.1+ shared/dynamic FFmpeg with GPL and nonfree components disabled, no `libx264`, and platform H.264 hardware encoders (`h264_videotoolbox` on iOS, `h264_mediacodec` on Android). AAC uses FFmpeg's native AAC encoder in this profile. Exact build flags, linked-library inventory, notices, corresponding source and binary provenance must be verified before distribution. No FFmpeg binary, WASM build, codec pack or native library is bundled.
 
 ## Runtime selection and alternatives
 
