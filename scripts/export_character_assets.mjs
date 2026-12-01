@@ -100,6 +100,7 @@ try {
     () => window.__ready === true &&
       typeof window.__loadSettings === 'function' &&
       typeof window.__export === 'function',
+    null,
     { timeout: 120000 }
   );
 
@@ -163,6 +164,43 @@ try {
   }
   if (pageErrors.length) throw new Error('Viewer page errors: ' + pageErrors.join(' | '));
 
+  const playcanvasValidation = [];
+  for (const output of outputs) {
+    const validationPage = await browser.newPage({ viewport: { width: 640, height: 640 } });
+    try {
+      const validationErrors = [];
+      validationPage.on('pageerror', error => validationErrors.push(error.message));
+      const url = 'http://127.0.0.1:8000/playcanvas_validate.html?file=' +
+        encodeURIComponent('artifacts/' + output.filename);
+      await validationPage.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
+      await validationPage.waitForFunction(
+        () => window.__validation && (window.__validation.loaded === true || window.__validation.loaded === false),
+        null,
+        { timeout: 120000 }
+      );
+      const validation = await validationPage.evaluate(() => window.__validation);
+      if (!validation.loaded) throw new Error(output.filename + ': PlayCanvas load failed: ' + validation.error);
+      if (validation.boneCount !== 53) {
+        throw new Error(output.filename + ': PlayCanvas found ' + validation.boneCount + ' skin bones, expected 53');
+      }
+      const clipNames = new Set(validation.animations.map(clip => clip.name));
+      for (const name of clips) {
+        if (!clipNames.has(name)) throw new Error(output.filename + ': PlayCanvas did not expose clip ' + name);
+      }
+      if (!validation.playback.every(item => item.passed)) {
+        throw new Error(output.filename + ': PlayCanvas could not play every required clip');
+      }
+      if (validationErrors.length) throw new Error(output.filename + ': PlayCanvas page errors: ' + validationErrors.join(' | '));
+      const screenshot = path.join(outputDir, output.filename.replace('.glb', '-playcanvas.png'));
+      await validationPage.screenshot({ path: screenshot, fullPage: true });
+      output.playcanvas = validation;
+      playcanvasValidation.push({ filename: output.filename, passed: true, screenshot: path.basename(screenshot) });
+      console.log('PLAYCANVAS_2_24_2_OK ' + output.filename + ' bones=' + validation.boneCount);
+    } finally {
+      await validationPage.close();
+    }
+  }
+
   const manifest = {
     schema_version: '1.0.0',
     source: {
@@ -180,7 +218,8 @@ try {
       fps: exportOptions.fps,
       export_options: exportOptions
     },
-    outputs
+    outputs,
+    playcanvas_validation: playcanvasValidation
   };
   await fs.writeFile(path.join(outputDir, 'character-export-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   console.log('CHARACTER_EXPORT_OK outputs=2 clips=idle,walk,run');
