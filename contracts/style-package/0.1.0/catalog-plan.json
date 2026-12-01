@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0.1.0",
+  "catalogId": "jedl-visual-style-families",
+  "status": "initial-reference-set",
+  "targetFamilyCount": 22,
+  "definedFamilies": [
+    {
+      "id": "realistic-pbr",
+      "label": "Realistic / physically based",
+      "basis": "Initial reference family"
+    },
+    {
+      "id": "cartoon-3d-family-animation",
+      "label": "Cartoon 3D / family animation",
+      "basis": "Initial reference family"
+    },
+    {
+      "id": "anime-cel",
+      "label": "Anime / cel",
+      "basis": "Initial reference family"
+    },
+    {
+      "id": "stylized-npr",
+      "label": "Stylized / non-photorealistic",
+      "basis": "Initial reference family"
+    },
+    {
+      "id": "hand-painted",
+      "label": "Hand-painted",
+      "basis": "Initial reference family"
+    },
+    {
+      "id": "painterly",
+      "label": "Painterly",
+      "basis": "Initial reference family"
+    },
+    {
+      "id": "stop-motion-craft",
+      "label": "Stop-motion / craft",
+      "basis": "Initial reference family"
+    }
+  ],
+  "remainingFamiliesToCurate": 15,
+  "note": "The 22-family catalog remains the product target. This first contract milestone formalizes seven broad reference families only; the remaining fifteen are intentionally unassigned pending explicit taxonomy curation rather than invented names."
+}
