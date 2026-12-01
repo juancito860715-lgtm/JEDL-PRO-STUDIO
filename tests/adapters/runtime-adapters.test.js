@@ -84,12 +84,12 @@ test("PixiJS adapter maps image layers and deterministic sprite frames without a
     resolveAsset: async () => ({ texture: { source: {} }, animations: { gesture: [{}, {}] }, animationFrameRate: 12 }),
     applyStyle: async () => { calls.styled += 1; },
   });
-  await adapter.mount({ ...input, storyScript: imageStory });
+  const mounted = await adapter.mount({ ...input, storyScript: imageStory });
   assert.equal(calls.initialized, 1);
   assert.equal(calls.styled, 1);
   await adapter.renderAt(3_500_000);
-  const ochun = adapter.mounted;
-  assert.equal(ochun, true);
+  const ochun = mounted.app.stage.children.find((sprite) => sprite.name === "ochun-entity");
+  assert.equal(ochun.currentFrame, 1);
   assert.ok(calls.rendered >= 2);
   adapter.dispose();
   assert.equal(calls.destroyed, 1);
