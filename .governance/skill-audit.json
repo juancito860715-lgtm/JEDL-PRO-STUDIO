@@ -89,7 +89,7 @@
     },
     {
       "task_id": "hito-1-arquitectura-general",
-      "status": "architecture-pr-in-progress",
+      "status": "contract-validation-ci-pending",
       "summary": "Defined the engine-neutral product architecture, module boundaries, StoryScript 0.1.0 schema and example, adapter contract, technology candidate matrix, mobile capability model and phased roadmap. Skills were read as references only; no runtime engine, dependency, model, provider or paid service was installed or integrated.",
       "consulted_skills": [
         {
@@ -187,12 +187,14 @@
         "contracts/storyscript/0.1.0/schema.json",
         "contracts/storyscript/0.1.0/example-project.json",
         ".governance/preflight.json",
-        ".governance/skill-audit.json"
+        ".governance/skill-audit.json",
+        "scripts/validate_storyscript.py",
+        ".github/workflows/storyscript-contract.yml"
       ],
       "validation": {
         "local_preflight_prepare": "Prepare selection executed in an isolated local reconstruction; GitHub Actions remains authoritative.",
-        "json_syntax": "Pending GitHub Actions.",
-        "json_schema": "Draft 2020-12 schema supplied; standards-compliant validation pending dedicated CI contract test."
+        "json_syntax": "GitHub Actions Skill governance gate passed for the current branch revision.",
+        "json_schema": "Dedicated Draft 2020-12 validator and semantic reference checks added; workflow run pending."
       },
       "limitations": [
         "No renderer or engine has been selected; candidates require license, runtime and device evidence.",

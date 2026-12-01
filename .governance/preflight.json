@@ -13,7 +13,9 @@
     "contracts/storyscript/0.1.0/schema.json",
     "contracts/storyscript/0.1.0/example-project.json",
     ".governance/preflight.json",
-    ".governance/skill-audit.json"
+    ".governance/skill-audit.json",
+    "scripts/validate_storyscript.py",
+    ".github/workflows/storyscript-contract.yml"
   ],
   "risk_level": "medium",
   "tests_required": [
@@ -21,7 +23,8 @@
     "Validate StoryScript example against JSON Schema Draft 2020-12 using a standards-compliant validator",
     "Run python scripts/skill_gate.py validate in GitHub Actions",
     "Run existing Python syntax and manifest checks in GitHub Actions",
-    "Review module boundaries, rights, deterministic timeline semantics and mobile constraints"
+    "Review module boundaries, rights, deterministic timeline semantics and mobile constraints",
+    "Run Draft 2020-12 schema validation and semantic StoryScript reference/time checks in the dedicated contract workflow"
   ],
   "consulted_skills": [
     {
