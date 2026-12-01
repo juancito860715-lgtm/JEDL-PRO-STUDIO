@@ -1,0 +1,11 @@
+{
+  "name": "jedl-pro-studio-core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Engine-neutral, dependency-free core for JEDL-PRO-STUDIO.",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/core/diagnostics.js && node --check src/core/storyscript/parser.js && node --check src/core/storyscript/semantic-validator.js && node --check src/core/timeline/scheduler.js && node --check src/core/scenes/scene-graph.js && node --check src/core/assets/asset-registry.js && node --check src/core/projects/project-store.js && node --check src/core/projects/migrations.js"
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "0.1.0",
+  "project": {
+    "id": "ochun-shango-short",
+    "name": "Ochun y Shango — fuego y río",
+    "description": "Ejemplo de dos escenas con personajes, cámara, diálogo, audio y subtítulos.",
+    "createdWith": "JEDL-PRO-STUDIO",
+    "projectVersion": "0.1.0"
+  },
+  "settings": {
+    "timebase": {
+      "unit": "microseconds",
+      "frameRate": {
+        "numerator": 30,
+        "denominator": 1
+      },
+      "audioSampleRate": 48000
+    },
+    "colorSpace": "sRGB",
+    "defaultLanguage": "es"
+  },
+  "assets": [
+    {
+      "id": "char-ochun-glb",
+      "kind": "model3d",
+      "uri": "asset://characters/ochun.glb",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified",
+        "notes": "Placeholder: verify rights before production."
+      }
+    },
+    {
+      "id": "char-shango-glb",
+      "kind": "model3d",
+      "uri": "asset://characters/shango.glb",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified",
+        "notes": "Placeholder: verify rights before production."
+      }
+    },
+    {
+      "id": "river-environment",
+      "kind": "scene3d",
+      "uri": "asset://environments/river.glb",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified",
+        "notes": "Placeholder: verify rights before production."
+      }
+    },
+    {
+      "id": "fire-environment",
+      "kind": "scene3d",
+      "uri": "asset://environments/fire.glb",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified",
+        "notes": "Placeholder: verify rights before production."
+      }
+    },
+    {
+      "id": "river-ambience",
+      "kind": "audio",
+      "uri": "asset://audio/river-ambience.wav",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "dialogue-ochun",
+      "kind": "audio",
+      "uri": "asset://audio/ochun-dialogue.wav",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified"
+      }
+    },
+    {
+      "id": "music-theme",
+      "kind": "audio",
+      "uri": "asset://audio/original-theme.wav",
+      "source": "project-library",
+      "rights": {
+        "status": "unverified"
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "ochun",
+      "assetId": "char-ochun-glb",
+      "rigProfile": "humanoid-standard",
+      "visualBibleRef": "visual-bible/ochun-v1",
+      "animationClips": [
+        "idle",
+        "walk",
+        "gesture"
+      ]
+    },
+    {
+      "id": "shango",
+      "assetId": "char-shango-glb",
+      "rigProfile": "humanoid-standard",
+      "visualBibleRef": "visual-bible/shango-v1",
+      "animationClips": [
+        "idle",
+        "walk",
+        "gesture"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "river-meeting",
+      "name": "Encuentro junto al río",
+      "durationUs": 12000000,
+      "environmentAssetId": "river-environment",
+      "entities": [
+        {
+          "id": "ochun-entity",
+          "kind": "character",
+          "refId": "ochun",
+          "transform": {
+            "position": [
+              -1,
+              0,
+              0
+            ],
+            "rotationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "shango-entity",
+          "kind": "character",
+          "refId": "shango",
+          "transform": {
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "rotationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "cameras": [
+        {
+          "id": "cam-main",
+          "projection": "perspective",
+          "fovDegrees": 45,
+          "near": 0.1,
+          "far": 100,
+          "transform": {
+            "position": [
+              0,
+              2,
+              7
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "shot-establish",
+          "atUs": 11900000,
+          "durationUs": 500000,
+          "type": "camera.shot",
+          "cameraId": "cam-main",
+          "shotSize": "wide",
+          "movement": "dolly",
+          "lensMm": 35
+        },
+        {
+          "id": "ochun-gesture",
+          "atUs": 2500000,
+          "durationUs": 3000000,
+          "type": "character.animation",
+          "targetId": "ochun",
+          "clip": "gesture",
+          "loop": false,
+          "blendInUs": 300000
+        },
+        {
+          "id": "river-sound",
+          "atUs": 0,
+          "durationUs": 12000000,
+          "type": "audio.cue",
+          "assetId": "river-ambience",
+          "bus": "ambience",
+          "gainDb": -18
+        },
+        {
+          "id": "ochun-line",
+          "atUs": 5000000,
+          "durationUs": 3000000,
+          "type": "audio.cue",
+          "assetId": "dialogue-ochun",
+          "bus": "dialogue",
+          "gainDb": -3
+        },
+        {
+          "id": "ochun-caption",
+          "atUs": 5000000,
+          "durationUs": 3000000,
+          "type": "subtitle.cue",
+          "text": "El río recuerda lo que el fuego promete.",
+          "language": "es",
+          "speakerId": "ochun"
+        }
+      ]
+    },
+    {
+      "id": "fire-response",
+      "name": "La respuesta del fuego",
+      "durationUs": 10000000,
+      "environmentAssetId": "fire-environment",
+      "entities": [
+        {
+          "id": "shango-entity-2",
+          "kind": "character",
+          "refId": "shango",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "cameras": [
+        {
+          "id": "cam-close",
+          "projection": "perspective",
+          "fovDegrees": 38,
+          "near": 0.1,
+          "far": 100,
+          "transform": {
+            "position": [
+              0,
+              1.7,
+              3
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "shot-close",
+          "atUs": 0,
+          "durationUs": 4000000,
+          "type": "camera.shot",
+          "cameraId": "cam-close",
+          "shotSize": "close-up",
+          "movement": "static",
+          "lensMm": 50
+        },
+        {
+          "id": "theme-music",
+          "atUs": 0,
+          "durationUs": 10000000,
+          "type": "audio.cue",
+          "assetId": "music-theme",
+          "bus": "music",
+          "gainDb": -20
+        },
+        {
+          "id": "transition-out",
+          "atUs": 9000000,
+          "durationUs": 1000000,
+          "type": "scene.transition",
+          "transition": "fade-to-black"
+        }
+      ]
+    }
+  ],
+  "outputProfiles": [
+    {
+      "id": "landscape-720p",
+      "width": 1280,
+      "height": 720,
+      "container": "mp4",
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "frameRate": {
+        "numerator": 30,
+        "denominator": 1
+      }
+    },
+    {
+      "id": "vertical-720p",
+      "width": 720,
+      "height": 1280,
+      "container": "mp4",
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "frameRate": {
+        "numerator": 30,
+        "denominator": 1
+      }
+    }
+  ]
+}
