@@ -270,6 +270,13 @@
         },
         "metadata": {
           "type": "object"
+        },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
         }
       }
     },

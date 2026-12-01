@@ -49,6 +49,29 @@ def main() -> int:
 
     assets = {item["id"]: item for item in project["assets"]}
     characters = {item["id"]: item for item in project["characters"]}
+
+    for asset in project["assets"]:
+        for dependency_id in asset.get("dependencies", []):
+            if dependency_id not in assets:
+                fail(f"asset {asset['id']} references missing dependency {dependency_id}")
+            if dependency_id == asset["id"]:
+                fail(f"asset {asset['id']} cannot depend on itself")
+
+    dependency_state: dict[str, str] = {}
+
+    def visit_asset(asset_id: str, stack: list[str]) -> None:
+        state = dependency_state.get(asset_id)
+        if state == "done":
+            return
+        if state == "visiting":
+            fail("asset dependency cycle: " + " -> ".join([*stack, asset_id]))
+        dependency_state[asset_id] = "visiting"
+        for dependency_id in assets[asset_id].get("dependencies", []):
+            visit_asset(dependency_id, [*stack, asset_id])
+        dependency_state[asset_id] = "done"
+
+    for asset_id in assets:
+        visit_asset(asset_id, [])
     for character in project["characters"]:
         if character["assetId"] not in assets:
             fail(f"character {character['id']} references missing asset {character['assetId']}")

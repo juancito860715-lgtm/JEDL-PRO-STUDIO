@@ -222,6 +222,103 @@
           "sha": "687f2aa1eb43d20ba35515e29d830036ee0b0dfb"
         }
       }
+    },
+    {
+      "task_id": "hito-2-nucleo-proyecto",
+      "status": "ci-passed-pr-open",
+      "summary": "Implement the first engine-neutral application core: project create/open/save with optimistic revision checks and explicit migration boundary; strict StoryScript 0.1.0 parsing and semantic validation; deterministic absolute-time event scheduling; scene graph construction; asset registry with IDs, provenance, rights, hashes and dependency integrity; positive/negative fixtures and actionable diagnostics. Use dependency-free JavaScript modules. Do not integrate or install rendering engines, UI frameworks, AI models, API providers or external services. Skills remain design references only.",
+      "consulted_skills": [
+        {
+          "id": "software-engineering",
+          "path": "skills/core/software-engineering/SKILL.md",
+          "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221"
+        },
+        {
+          "id": "json-contracts",
+          "path": "skills/core/json-contracts/SKILL.md",
+          "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e"
+        },
+        {
+          "id": "production-pipeline-asset-management",
+          "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+          "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492"
+        },
+        {
+          "id": "security-supply-chain",
+          "path": "skills/core/security-supply-chain/SKILL.md",
+          "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750"
+        }
+      ],
+      "changed_files": [
+        "src/core/diagnostics.js",
+        "src/core/storyscript/parser.js",
+        "src/core/storyscript/semantic-validator.js",
+        "src/core/timeline/scheduler.js",
+        "src/core/scenes/scene-graph.js",
+        "src/core/assets/asset-registry.js",
+        "src/core/projects/project-store.js",
+        "src/core/projects/migrations.js",
+        "tests/core/storyscript.test.js",
+        "tests/core/timeline.test.js",
+        "tests/core/scene-graph.test.js",
+        "tests/core/asset-registry.test.js",
+        "tests/core/project-store.test.js",
+        "tests/fixtures/storyscript/invalid-missing-asset.json",
+        "tests/fixtures/storyscript/invalid-time-range.json",
+        "tests/fixtures/storyscript/invalid-duplicate-id.json",
+        "package.json",
+        ".github/workflows/project-core.yml",
+        "scripts/validate_storyscript.py",
+        "contracts/storyscript/0.1.0/schema.json",
+        "README.md",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "applied_guidance": [
+        "Dependency-free engine-neutral core with explicit module boundaries and injected storage adapter.",
+        "Strict declarative StoryScript parsing, semantic reference validation and stable actionable diagnostics.",
+        "Integer-microsecond absolute-time scheduling with stable ordering and exact rational frame/sample mapping.",
+        "Asset identity, provenance, rights, optional hashes, dependency resolution and cycle detection.",
+        "Project persistence abstraction with optimistic revision checks and explicit migration registry; no implicit destructive overwrite."
+      ],
+      "limitations": [
+        "No renderer, UI, mobile storage backend or export engine is implemented in this milestone.",
+        "Only StoryScript 0.1.0 is supported; migrations are infrastructure and unsupported source versions fail explicitly.",
+        "Asset URIs are resolved as logical references; binary fetching/import is outside this core milestone."
+      ],
+      "validation": {
+        "skill_preflight": "PASS: python scripts/skill_gate.py prepare and python scripts/skill_gate.py validate completed in GitHub Actions.",
+        "storyscript_contract": "PASS: Draft 2020-12 schema and existing StoryScript semantic validation passed.",
+        "python_json": "PASS: Python syntax and all tracked JSON manifests validated.",
+        "javascript_syntax": "PASS: npm run check.",
+        "unit_tests": "PASS: npm test — 23 tests, 23 passed, 0 failed."
+      },
+      "ci": {
+        "project_core": {
+          "run_id": 46562234876,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234876",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        },
+        "storyscript_contract": {
+          "run_id": 46562234877,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234877",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        },
+        "skill_governance": {
+          "run_id": 46562234843,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234843",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        },
+        "third_party_skill_audit": {
+          "run_id": 46562234933,
+          "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46562234933",
+          "conclusion": "success",
+          "sha": "33ba2d12c57933aa6950668ad50ef37edf8ea709"
+        }
+      }
     }
   ]
 }
