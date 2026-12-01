@@ -18,11 +18,11 @@ export function createPixiAdapter({ PIXI, resolveAsset, applyStyle, container, w
     const app = new PIXI.Application();
     await app.init({ width, height, backgroundColor, preference: "webgl", autoStart: false, sharedTicker: false });
     app.stage.sortableChildren = true;
-    await applyStyle({ PIXI, app, stage: app.stage, stylePackage: plan.stylePackage, anchors: plan.visualBible.anchors });
-    if (container?.appendChild) container.appendChild(app.canvas);
     const sprites = new Map();
     const resources = new Map();
     try {
+      await applyStyle({ PIXI, app, stage: app.stage, stylePackage: plan.stylePackage, anchors: plan.visualBible.anchors });
+      if (container?.appendChild) container.appendChild(app.canvas);
       for (const item of plan.entities) {
         const resolved = await resolveAsset(item.asset, { PIXI, purpose: item.kind });
         const resource = resolved?.resource ?? resolved;
