@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "ochun-shango-visual-bible-v1",
+  "storyProjectId": "ochun-shango-short",
+  "title": "Biblia visual persistente — Ochún y Shangó",
+  "sourceMode": "hybrid",
+  "seed": 2401,
+  "visualRules": {
+    "globalAnchorIds": [
+      "style-master"
+    ],
+    "requireStyleAnchor": true,
+    "allowUnapprovedOverrides": false,
+    "continuityNotes": "Conservar identidad, vestuario y paleta entre escenas. Los cambios intencionales requieren override aprobado."
+  },
+  "referenceImages": [
+    {
+      "id": "ref-ochun-front",
+      "assetId": "reference-ochun-front",
+      "targetKind": "character",
+      "targetRef": "ochun",
+      "view": "front",
+      "role": "identity",
+      "notes": "Referencia inicial; añadir tres cuartos y cuerpo completo para cerrar diseño 3D."
+    },
+    {
+      "id": "ref-shango-front",
+      "assetId": "reference-shango-front",
+      "targetKind": "character",
+      "targetRef": "shango",
+      "view": "front",
+      "role": "identity",
+      "notes": "Referencia inicial; añadir tres cuartos y cuerpo completo para cerrar diseño 3D."
+    },
+    {
+      "id": "ref-river-style",
+      "assetId": "reference-river-style",
+      "targetKind": "project",
+      "targetRef": "ochun-shango-short",
+      "view": "moodboard",
+      "role": "style"
+    },
+    {
+      "id": "ref-fire-style",
+      "assetId": "reference-fire-style",
+      "targetKind": "project",
+      "targetRef": "ochun-shango-short",
+      "view": "moodboard",
+      "role": "lighting"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "style-master",
+      "type": "style",
+      "subjectKind": "project",
+      "subjectRef": "ochun-shango-short",
+      "lock": "locked",
+      "realization": "reference-only",
+      "referenceImageIds": [
+        "ref-river-style",
+        "ref-fire-style"
+      ],
+      "invariants": [
+        "paleta global",
+        "nivel de detalle",
+        "materiales",
+        "contraste y atmósfera"
+      ],
+      "requiresRenderableAsset": false
+    },
+    {
+      "id": "ochun-identity",
+      "type": "character",
+      "subjectKind": "character",
+      "subjectRef": "ochun",
+      "lock": "locked",
+      "realization": "asset-bound",
+      "assetRef": "char-ochun-glb",
+      "referenceImageIds": [
+        "ref-ochun-front"
+      ],
+      "invariants": [
+        "rostro",
+        "silueta y proporciones",
+        "peinado",
+        "vestuario y accesorios"
+      ],
+      "requiresRenderableAsset": true
+    },
+    {
+      "id": "shango-identity",
+      "type": "character",
+      "subjectKind": "character",
+      "subjectRef": "shango",
+      "lock": "locked",
+      "realization": "asset-bound",
+      "assetRef": "char-shango-glb",
+      "referenceImageIds": [
+        "ref-shango-front"
+      ],
+      "invariants": [
+        "rostro",
+        "silueta y proporciones",
+        "peinado",
+        "vestuario y accesorios"
+      ],
+      "requiresRenderableAsset": true
+    },
+    {
+      "id": "river-environment",
+      "type": "environment",
+      "subjectKind": "asset",
+      "subjectRef": "river-environment",
+      "lock": "guided",
+      "realization": "asset-bound",
+      "assetRef": "river-environment",
+      "referenceImageIds": [
+        "ref-river-style"
+      ],
+      "invariants": [
+        "geografía del río",
+        "elementos principales"
+      ],
+      "requiresRenderableAsset": true
+    },
+    {
+      "id": "fire-environment",
+      "type": "environment",
+      "subjectKind": "asset",
+      "subjectRef": "fire-environment",
+      "lock": "guided",
+      "realization": "asset-bound",
+      "assetRef": "fire-environment",
+      "referenceImageIds": [
+        "ref-fire-style"
+      ],
+      "invariants": [
+        "composición",
+        "fuentes principales de luz"
+      ],
+      "requiresRenderableAsset": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-river-wide",
+      "sceneId": "river-meeting",
+      "startUs": 0,
+      "durationUs": 4000000,
+      "subjectRefs": [
+        "ochun",
+        "shango"
+      ],
+      "anchorIds": [
+        "style-master",
+        "ochun-identity",
+        "shango-identity",
+        "river-environment"
+      ],
+      "overrides": []
+    },
+    {
+      "id": "shot-river-dialogue",
+      "sceneId": "river-meeting",
+      "startUs": 4000000,
+      "durationUs": 4000000,
+      "subjectRefs": [
+        "ochun",
+        "shango"
+      ],
+      "anchorIds": [
+        "style-master",
+        "ochun-identity",
+        "shango-identity",
+        "river-environment"
+      ],
+      "overrides": []
+    },
+    {
+      "id": "shot-fire-response",
+      "sceneId": "fire-response",
+      "startUs": 0,
+      "durationUs": 4000000,
+      "subjectRefs": [
+        "shango"
+      ],
+      "anchorIds": [
+        "style-master",
+        "shango-identity",
+        "fire-environment"
+      ],
+      "overrides": []
+    }
+  ],
+  "codePlan": [
+    {
+      "id": "scene-direction",
+      "kind": "procedural-scene",
+      "parameters": {
+        "timebase": "microseconds",
+        "evaluation": "absolute-time",
+        "rendererNeutral": true
+      }
+    },
+    {
+      "id": "camera-language",
+      "kind": "camera",
+      "parameters": {
+        "shotSizes": [
+          "wide",
+          "medium",
+          "close-up"
+        ],
+        "continuity": "preserve-screen-direction"
+      }
+    },
+    {
+      "id": "character-motion",
+      "kind": "motion",
+      "parameters": {
+        "source": "reusable-rig-clips",
+        "seededSecondaryMotion": true
+      }
+    }
+  ]
+}

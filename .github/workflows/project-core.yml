@@ -6,7 +6,9 @@ on:
       - "src/core/**"
       - "tests/**"
       - "contracts/storyscript/**"
+      - "contracts/visual-consistency/**"
       - "scripts/validate_storyscript.py"
+      - "scripts/validate_visual_consistency.py"
       - "scripts/skill_gate.py"
       - ".governance/preflight.json"
       - ".governance/skill-audit.json"
@@ -33,17 +35,21 @@ jobs:
         shell: bash
         run: |
           cp .governance/preflight.json "$RUNNER_TEMP/preflight-approved.json"
-          python scripts/skill_gate.py prepare --task-id hito-3-inventario-tecnologias --task "Build an evidence-based engine-neutral inventory for 2D, 2.5D, 3D, procedural animation, character rigging and mocap, audio, editing, compositing, rendering/export, mobile runtimes and optional AI candidates; compare license, offline/free fit, maturity and device constraints without integrating engines or services."
+          TASK_ID="$(python -c 'import json; print(json.load(open(".governance/preflight.json"))["task_id"])')"
+          TASK_SUMMARY="$(python -c 'import json; print(json.load(open(".governance/preflight.json"))["task"])')"
+          python scripts/skill_gate.py prepare --task-id "$TASK_ID" --task "$TASK_SUMMARY"
           cp "$RUNNER_TEMP/preflight-approved.json" .governance/preflight.json
           python scripts/skill_gate.py validate
       - name: Validate StoryScript schema and example semantics
         run: |
           python -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
           python scripts/validate_storyscript.py
+          python scripts/validate_visual_consistency.py
       - name: Validate Python syntax and repository JSON
         shell: bash
         run: |
-          python -m py_compile scripts/skill_gate.py scripts/validate_storyscript.py
+          python -m py_compile scripts/skill_gate.py scripts/validate_storyscript.py scripts/validate_visual_consistency.py
+          python tests/test_visual_consistency.py
           while IFS= read -r file; do python -m json.tool "$file" >/dev/null; done < <(git ls-files '*.json')
       - name: Check JavaScript syntax
         run: npm run check

@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jedl-pro-studio.local/contracts/visual-consistency/0.1.0/schema.json",
+  "title": "JEDL Visual Consistency Bible",
+  "description": "Engine-neutral visual anchors and per-shot continuity; no executable code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "storyProjectId",
+    "sourceMode",
+    "visualRules",
+    "referenceImages",
+    "anchors",
+    "shots"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "storyProjectId": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "sourceMode": {
+      "enum": [
+        "code",
+        "reference-images",
+        "hybrid"
+      ]
+    },
+    "visualRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "globalAnchorIds",
+        "requireStyleAnchor",
+        "allowUnapprovedOverrides"
+      ],
+      "properties": {
+        "globalAnchorIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "requireStyleAnchor": {
+          "type": "boolean"
+        },
+        "allowUnapprovedOverrides": {
+          "type": "boolean"
+        },
+        "continuityNotes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "referenceImages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/referenceImage"
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/anchor"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "codePlan": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/codeStep"
+      }
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "referenceImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetId",
+        "targetKind",
+        "targetRef",
+        "view",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "assetId": {
+          "$ref": "#/$defs/id"
+        },
+        "targetKind": {
+          "enum": [
+            "character",
+            "asset",
+            "project"
+          ]
+        },
+        "targetRef": {
+          "$ref": "#/$defs/id"
+        },
+        "view": {
+          "enum": [
+            "front",
+            "three-quarter",
+            "profile",
+            "full-body",
+            "detail",
+            "environment",
+            "moodboard",
+            "other"
+          ]
+        },
+        "role": {
+          "enum": [
+            "identity",
+            "wardrobe",
+            "location",
+            "style",
+            "lighting",
+            "palette",
+            "composition",
+            "prop"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "subjectKind",
+        "subjectRef",
+        "lock",
+        "realization",
+        "referenceImageIds",
+        "invariants",
+        "requiresRenderableAsset"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "character",
+            "wardrobe",
+            "environment",
+            "prop",
+            "style",
+            "lighting",
+            "camera",
+            "palette"
+          ]
+        },
+        "subjectKind": {
+          "enum": [
+            "character",
+            "asset",
+            "project"
+          ]
+        },
+        "subjectRef": {
+          "$ref": "#/$defs/id"
+        },
+        "lock": {
+          "enum": [
+            "locked",
+            "guided",
+            "free"
+          ]
+        },
+        "realization": {
+          "enum": [
+            "reference-only",
+            "asset-bound",
+            "approved-asset"
+          ]
+        },
+        "assetRef": {
+          "$ref": "#/$defs/id"
+        },
+        "referenceImageIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        },
+        "requiresRenderableAsset": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sceneId",
+        "startUs",
+        "durationUs",
+        "subjectRefs",
+        "anchorIds",
+        "overrides"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sceneId": {
+          "$ref": "#/$defs/id"
+        },
+        "startUs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "durationUs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "subjectRefs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "anchorIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchorId",
+        "field",
+        "reason",
+        "approval"
+      ],
+      "properties": {
+        "anchorId": {
+          "$ref": "#/$defs/id"
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "approval": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        }
+      }
+    },
+    "codeStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "procedural-scene",
+            "camera",
+            "motion",
+            "material",
+            "compositing",
+            "typography"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    }
+  }
+}

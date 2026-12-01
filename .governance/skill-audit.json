@@ -438,6 +438,156 @@
         "No physical iPhone or Android test was performed; iPhone 11 Pro Max on iOS 18.4.1 remains a target for Hito 4.",
         "No final renderer, video encoder, DCC workflow, mocap pipeline or AI model is selected."
       ]
+    },
+    {
+      "task_id": "hito-4-prototipos-consistencia-visual",
+      "status": "ci-passed-pr-open",
+      "summary": "Hito 4 first tranche: engine-neutral Visual Bible for code-first, reference-image-first and hybrid production; persistent visual anchors, per-shot inheritance, rights/provenance, approved overrides, semantic validator and negative tests. No renderer/model/provider selected or integrated.",
+      "consulted_skills": [
+        {
+          "id": "video-reference-analysis",
+          "path": "skills/core/video-reference-analysis/SKILL.md",
+          "sha256": "bee21e49ff7b339754fb42934f9de97811380e9c92dd4a3caba2f44cfb53341c",
+          "applied_guidance": "Record reference provenance/rights, distinguish observation from interpretation, and derive original visual grammar.",
+          "applies_to": [
+            "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+            "contracts/visual-consistency/0.1.0/schema.json",
+            "contracts/visual-consistency/0.1.0/example-project.json"
+          ],
+          "evidence_summary": "Complete approved Skill read in full before source inspection; reference-only, never executed."
+        },
+        {
+          "id": "ai-video-workflows",
+          "path": "skills/core/ai-video-workflows/SKILL.md",
+          "sha256": "f20541fa0806bc05b061b1b3c4d2f8d09ebbcdb7b36935303ca4258379296dab",
+          "applied_guidance": "Maintain a reusable visual bible and track references, prompts, seeds, model versions and identity drift.",
+          "applies_to": [
+            "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+            "contracts/visual-consistency/0.1.0/schema.json",
+            "contracts/visual-consistency/0.1.0/example-project.json"
+          ],
+          "evidence_summary": "Complete approved Skill read in full before source inspection; reference-only, never executed."
+        },
+        {
+          "id": "character-rigging-animation",
+          "path": "skills/core/character-rigging-animation/SKILL.md",
+          "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+          "applied_guidance": "Bind character identity to versioned rig assets and validate skeleton, clips, morphs and GLB.",
+          "applies_to": [
+            "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+            "contracts/visual-consistency/0.1.0/schema.json",
+            "contracts/visual-consistency/0.1.0/example-project.json"
+          ],
+          "evidence_summary": "Complete approved Skill read in full before source inspection; reference-only, never executed."
+        },
+        {
+          "id": "audiovisual-threejs",
+          "path": "skills/core/audiovisual-threejs/SKILL.md",
+          "sha256": "05b4f0dc43c505db958d7317beec7576fe86e3032c4cc9dad5f9095e3dba3fda",
+          "applied_guidance": "Keep story/reference data renderer-neutral; evaluate frames at absolute time and test GLB, camera, lighting, audio and subtitles.",
+          "applies_to": [
+            "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+            "contracts/visual-consistency/0.1.0/schema.json",
+            "contracts/visual-consistency/0.1.0/example-project.json"
+          ],
+          "evidence_summary": "Complete approved Skill read in full before source inspection; reference-only, never executed."
+        },
+        {
+          "id": "procedural-animation",
+          "path": "skills/core/procedural-animation/SKILL.md",
+          "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
+          "applied_guidance": "Separate motion intent from renderer; use deterministic time, seeded randomness and device profiling.",
+          "applies_to": [
+            "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+            "contracts/visual-consistency/0.1.0/schema.json",
+            "contracts/visual-consistency/0.1.0/example-project.json"
+          ],
+          "evidence_summary": "Complete approved Skill read in full before source inspection; reference-only, never executed."
+        },
+        {
+          "id": "production-pipeline-asset-management",
+          "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+          "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
+          "applied_guidance": "Version source/reference/derived assets with hashes, licenses, dependencies and review state.",
+          "applies_to": [
+            "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+            "contracts/visual-consistency/0.1.0/schema.json",
+            "contracts/visual-consistency/0.1.0/example-project.json"
+          ],
+          "evidence_summary": "Complete approved Skill read in full before source inspection; reference-only, never executed."
+        },
+        {
+          "id": "render-qa-delivery",
+          "path": "skills/core/render-qa-delivery/SKILL.md",
+          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
+          "applied_guidance": "Define continuity gates before render; inspect frames for identity drift/flicker and validate delivery independently.",
+          "applies_to": [
+            "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+            "contracts/visual-consistency/0.1.0/schema.json",
+            "contracts/visual-consistency/0.1.0/example-project.json"
+          ],
+          "evidence_summary": "Complete approved Skill read in full before source inspection; reference-only, never executed."
+        }
+      ],
+      "applied_decisions": [
+        "Code-first uses declarative StoryScript plus bounded procedural parameters; JSON is not arbitrary executable code.",
+        "Reference images persist as project assets with stable IDs and provenance/rights; one image is an initial anchor, not proof of unseen views or 3D rigging.",
+        "Hybrid mode is preferred: references establish approved design and reusable assets; code directs shots, motion, camera and timing.",
+        "Every shot inherits global style anchors and declares identity/environment anchors; locked changes require a reason and approval.",
+        "Reference-to-video consistency is model-specific; no generic guarantee of cross-shot identity is assumed.",
+        "Renderer comparisons use identical StoryScript, Visual Bible, authored GLB, camera, lighting, frame rate and seed.",
+        "Skills remain reference-only; no Skill execution, dependency installation, model download or paid provider activation."
+      ],
+      "changed_files": [
+        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
+        "contracts/visual-consistency/0.1.0/schema.json",
+        "contracts/visual-consistency/0.1.0/example-project.json",
+        "scripts/validate_visual_consistency.py",
+        "tests/test_visual_consistency.py",
+        "contracts/storyscript/0.1.0/example-project.json",
+        "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
+        "docs/architecture/IMPLEMENTATION_ROADMAP.md",
+        "README.md",
+        ".github/workflows/project-core.yml",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "validation": {
+        "preflight": "Task-specific preflight approved; CI runs prepare from task ID and summary in preflight, restores approved evidence, then validates.",
+        "required": "Visual Bible schema/semantics; Python syntax; positive/negative continuity tests; tracked JSON; StoryScript validation; npm check and npm test.",
+        "limitations": "No renderer benchmark, physical-device test, image-conditioning model or MP4 export is claimed in this tranche.",
+        "ci_pre_audit_record_update": {
+          "validated_sha": "2e8cb014ccd8fbca4df3178c177cd99f70f9ebb7",
+          "project_core": {
+            "run_id": 46564966426,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46564966426",
+            "conclusion": "success",
+            "details": "Task-specific prepare/validate; StoryScript valid; Visual Bible valid; 7 Python continuity tests; 23 existing Node tests."
+          },
+          "skill_governance": {
+            "run_id": 46564966372,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46564966372",
+            "conclusion": "success"
+          },
+          "storyscript_contract": {
+            "run_id": 46564966562,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46564966562",
+            "conclusion": "success"
+          },
+          "third_party_skill_audit": {
+            "run_id": 46564966313,
+            "url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46564966313",
+            "conclusion": "success"
+          }
+        },
+        "note": "These checks passed on the implementation head immediately before this audit evidence update. The audit-only commit triggers the same PR checks again; final-head run IDs are recorded in the PR description."
+      },
+      "limitations": [
+        "A reference image alone does not create a rigged 3D asset or guarantee unseen views.",
+        "Generative multi-shot identity depends on specific model reference features and requires shot-by-shot evaluation.",
+        "Example image entries are placeholders with unverified rights; replace with user-provided/licensed media before production.",
+        "Physical iPhone/Android render and export evidence remains pending."
+      ]
     }
   ]
 }
