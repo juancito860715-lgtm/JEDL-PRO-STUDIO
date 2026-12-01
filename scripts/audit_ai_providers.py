@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the human-authored AI model/provider review against the pending manifest."""
+"""Validate the human-authored AI model/provider review against the pending manifest.
+
+This checks inventory consistency only; it does not certify model licenses or provider safety.
+"""
 from __future__ import annotations
 import json, pathlib, sys
 
