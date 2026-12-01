@@ -48,7 +48,7 @@
     },
     {
       "path": "plugins/playcanvas/skills/configure-animation/references/direct-engine.md",
-      "sha256": "18d90df405cca46c313ecbd6569b3c1281df1482537c2ec5e9ab36324c4641e0"
+      "sha256": "a2210c661267f34dc40c43ee1812f7d9b67f9a0c16dbb7f38952432589899a76"
     }
   ],
   "import_policy": "Curated paraphrase only; no executable scripts, hooks, MCP servers, React/Web Components workflows, or editor/cloud services imported. Upstream commit and MIT notice retained."
