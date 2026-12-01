@@ -1,110 +1,56 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-4-prototipos-consistencia-visual",
-  "task": "Hito 4: define and validate a reference-driven visual consistency system for whole-video production from either authored code or one/more user-provided reference images. Create a reusable visual bible with immutable character/wardrobe/environment/prop/style/camera anchors, per-shot inheritance and explicit overrides, asset provenance and hashes, continuity diagnostics, and deterministic code-driven rendering requirements. Prepare comparable renderer capability fixtures without selecting or integrating an engine, AI model, hosted provider, paid service or runtime dependency. Keep image-reference generation claims honest: a reference is a production anchor, not a guarantee that an unselected generative model preserves identity.",
+  "task_id": "hito-4-skills-art-direction-camera",
+  "task": "Add a curated, MIT-attributed reference Skill for reusable visual-style families and cinematic camera direction; update registry and audit; do not add renderer, model, paid service, runtime dependency or executable tools.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
-    "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-    "contracts/visual-consistency/0.1.0/schema.json",
-    "contracts/visual-consistency/0.1.0/example-project.json",
-    "scripts/validate_visual_consistency.py",
-    "tests/test_visual_consistency.py",
-    ".github/workflows/project-core.yml",
+    "skills/imported/art-direction/SKILL.md",
+    "skills/imported/art-direction/README.md",
+    "skills/imported/art-direction/LICENSE",
+    "skill-registry.json",
     ".governance/preflight.json",
-    ".governance/skill-audit.json",
-    "README.md",
-    "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+    ".governance/skill-audit.json"
   ],
-  "risk_level": "medium",
+  "risk_level": "low",
   "tests_required": [
-    "Run task-specific Skill preflight prepare and validate in GitHub Actions.",
-    "Validate the visual-consistency Draft 2020-12 JSON Schema and example project.",
-    "Run semantic validation for stable IDs, references, visual anchor inheritance, per-shot overrides, asset provenance and unsupported renderer claims.",
-    "Run Python syntax checks, tracked JSON validation, npm syntax check and existing core unit tests.",
-    "Verify no runtime dependency, engine, model, paid API, hosted service or large binary asset is added.",
-    "Document the same reference-driven fixture and measurable acceptance criteria for later PixiJS, Three.js, Babylon.js and other adapter spikes; do not claim physical-device or generative-model performance without a real test."
+    "Run Skill gate prepare/validate in CI.",
+    "Validate imported Skill registry path and SHA-256.",
+    "Verify MIT attribution and pinned source provenance.",
+    "Run third-party Skill audit and existing project checks.",
+    "Confirm no runtime dependency, renderer, model, paid API or MCP server is added."
   ],
   "consulted_skills": [
-    {
-      "id": "video-reference-analysis",
-      "path": "skills/core/video-reference-analysis/SKILL.md",
-      "sha256": "bee21e49ff7b339754fb42934f9de97811380e9c92dd4a3caba2f44cfb53341c",
-      "applied_guidance": "Treat reference images as evidence-bearing visual inputs: record provenance/rights, separate observation from interpretation, derive an original visual grammar, and preserve references with confidence and scope rather than copying protected expression.",
-      "applies_to": [
-        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-        "contracts/visual-consistency/0.1.0/schema.json",
-        "contracts/visual-consistency/0.1.0/example-project.json"
-      ],
-      "evidence_summary": "Read the complete approved Skill before inspecting or editing application source; used as reference-only guidance."
-    },
-    {
-      "id": "ai-video-workflows",
-      "path": "skills/core/ai-video-workflows/SKILL.md",
-      "sha256": "f20541fa0806bc05b061b1b3c4d2f8d09ebbcdb7b36935303ca4258379296dab",
-      "applied_guidance": "Keep a reusable visual bible for character, wardrobe, environment, lighting, lens, palette and motion; link references/prompts/seeds/model versions/outputs in a manifest; treat generated clips as separate shots and flag identity drift.",
-      "applies_to": [
-        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-        "contracts/visual-consistency/0.1.0/schema.json",
-        "contracts/visual-consistency/0.1.0/example-project.json"
-      ],
-      "evidence_summary": "Read the complete approved Skill before inspecting or editing application source; no model workflow was executed."
-    },
-    {
-      "id": "character-rigging-animation",
-      "path": "skills/core/character-rigging-animation/SKILL.md",
-      "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
-      "applied_guidance": "Lock canonical character identity to versioned rig/model assets; record axes, rest pose, skeleton, reusable clips, morph/viseme naming and GLB validation; never treat a text description as a substitute for a real rig.",
-      "applies_to": [
-        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-        "contracts/visual-consistency/0.1.0/schema.json"
-      ],
-      "evidence_summary": "Read the complete approved Skill before inspecting or editing application source; no rig or asset dependency was installed."
-    },
-    {
-      "id": "audiovisual-threejs",
-      "path": "skills/core/audiovisual-threejs/SKILL.md",
-      "sha256": "05b4f0dc43c505db958d7317beec7576fe86e3032c4cc9dad5f9095e3dba3fda",
-      "applied_guidance": "Keep story and reference data independent from renderer code; evaluate every frame from absolute timeline time and test GLB characters, camera, lighting, depth, materials, audio and subtitle sync.",
-      "applies_to": [
-        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-        "contracts/visual-consistency/0.1.0/schema.json"
-      ],
-      "evidence_summary": "Read the complete approved Skill before inspecting or editing application source; Three.js is only one candidate."
-    },
     {
       "id": "procedural-animation",
       "path": "skills/core/procedural-animation/SKILL.md",
       "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
-      "applied_guidance": "Separate motion intent, parameters, timeline and renderer; require deterministic absolute-time evaluation, seeded randomness, art-directable parameters and mobile profiling.",
+      "applied_guidance": "Keep camera and character motion data-driven, deterministic at absolute timeline time, seeded and renderer-neutral.",
       "applies_to": [
-        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-        "contracts/visual-consistency/0.1.0/schema.json"
+        "skills/imported/art-direction/SKILL.md"
       ],
-      "evidence_summary": "Read the complete approved Skill before inspecting or editing application source."
+      "evidence_summary": "Complete approved local Skill read; used for camera-track timing and determinism guidance."
     },
     {
       "id": "production-pipeline-asset-management",
       "path": "skills/core/production-pipeline-asset-management/SKILL.md",
       "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
-      "applied_guidance": "Version visual anchors and source/derived assets independently; retain hashes, licenses, dependencies, approval states and relocatable references; avoid committing large image/model binaries.",
+      "applied_guidance": "Version style profiles and assets independently; preserve source, hashes, licenses, dependencies and approval states.",
       "applies_to": [
-        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-        "contracts/visual-consistency/0.1.0/schema.json",
-        "contracts/visual-consistency/0.1.0/example-project.json"
+        "skills/imported/art-direction/SKILL.md",
+        "skill-registry.json"
       ],
-      "evidence_summary": "Read the complete approved Skill before inspecting or editing application source."
+      "evidence_summary": "Complete approved local Skill read; used for provenance and versioning."
     },
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
       "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Set continuity and media acceptance gates before rendering; inspect representative frames and contact sheets for identity drift, flicker, missing assets, framing changes and audio/subtitle defects; validate final files independently.",
+      "applied_guidance": "Require representative rendered frames and continuity QA before marking a style or camera profile supported.",
       "applies_to": [
-        "docs/architecture/HITO4_PROTOTYPE_PLAN.md",
-        "contracts/visual-consistency/0.1.0/schema.json"
+        "skills/imported/art-direction/SKILL.md"
       ],
-      "evidence_summary": "Read the complete approved Skill before inspecting or editing application source."
+      "evidence_summary": "Complete approved local Skill read; used for acceptance and rendering evidence."
     }
   ]
 }
