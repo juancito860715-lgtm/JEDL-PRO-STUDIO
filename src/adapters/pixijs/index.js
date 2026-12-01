@@ -6,9 +6,9 @@ function getTexture(resource) {
   return null;
 }
 
-export function createPixiAdapter({ PIXI, resolveAsset, container, width = 1280, height = 720, backgroundColor = 0x101018 }) {
-  if (!PIXI?.Application || !PIXI?.Sprite || typeof resolveAsset !== "function") {
-    throw new TypeError("PixiJS v8 Application, Sprite and an offline asset resolver are required.");
+export function createPixiAdapter({ PIXI, resolveAsset, applyStyle, container, width = 1280, height = 720, backgroundColor = 0x101018 }) {
+  if (!PIXI?.Application || !PIXI?.Sprite || typeof resolveAsset !== "function" || typeof applyStyle !== "function") {
+    throw new TypeError("PixiJS v8 Application, Sprite, offline asset resolver and StylePackage binder are required.");
   }
   let session = null;
 
@@ -18,6 +18,7 @@ export function createPixiAdapter({ PIXI, resolveAsset, container, width = 1280,
     const app = new PIXI.Application();
     await app.init({ width, height, backgroundColor, preference: "webgl", autoStart: false, sharedTicker: false });
     app.stage.sortableChildren = true;
+    await applyStyle({ PIXI, app, stage: app.stage, stylePackage: plan.stylePackage, anchors: plan.visualBible.anchors });
     if (container?.appendChild) container.appendChild(app.canvas);
     const sprites = new Map();
     const resources = new Map();
