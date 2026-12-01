@@ -2,6 +2,84 @@
   "schema_version": "1.0.0",
   "completed_tasks": [
     {
+      "task_id": "charactercreator-cc0-glb-export",
+      "status": "implementation-submitted-for-ci",
+      "summary": "Added an isolated, pinned CI route that exports two distinct fully clothed MakeHuman-derived GLB characters from CharacterCreator commit 852e48f316b90a0937234886630e4fb4cdfd1f78, checks rig/skin weights/inverse bind matrices/idle-walk-run clip durations/CC0 metadata/SHA-256, and loads each file with PlayCanvas Engine 2.24.2. Generated binaries remain workflow artifacts, not Git-tracked assets.",
+      "consulted_skills": [
+        {
+          "id": "character-rigging-animation",
+          "path": "skills/core/character-rigging-animation/SKILL.md",
+          "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+          "applied_guidance": "Validate the exported deformation skeleton, parent hierarchy, inverse bind matrices, normalized skin weights and actual named clips from GLB bytes; review playback at runtime.",
+          "applies_to": [
+            "scripts/export_character_assets.mjs",
+            "scripts/validate_character_glb.mjs",
+            "scripts/playcanvas_validate.html"
+          ],
+          "evidence_summary": "Complete Skill contents read from the current main branch; applied to GLB export and structural/runtime validation."
+        },
+        {
+          "id": "production-pipeline-asset-management",
+          "path": "skills/core/production-pipeline-asset-management/SKILL.md",
+          "sha256": "e5e401223b02831c9d0f5e1e9055e3eb474c54162009ebbaaf74c3d04cc2b492",
+          "applied_guidance": "Pin source versions and record source commit, licenses, generated derivatives, hashes and validation state; publish large binaries as workflow artifacts rather than adding them to Git.",
+          "applies_to": [
+            ".github/workflows/character-assets.yml",
+            "scripts/export_character_assets.mjs",
+            "scripts/validate_character_glb.mjs",
+            "docs/architecture/CHARACTER_ASSET_EXPORT.md"
+          ],
+          "evidence_summary": "Complete Skill contents read from the current main branch; governs provenance, artifact storage and reproducibility."
+        },
+        {
+          "id": "security-supply-chain",
+          "path": "skills/core/security-supply-chain/SKILL.md",
+          "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+          "applied_guidance": "Pin the upstream commit and tool versions, inspect the executed source, use read-only workflow permissions, avoid secrets and preserve the distinct code/output license boundary.",
+          "applies_to": [
+            ".github/workflows/character-assets.yml",
+            "scripts/export_character_assets.mjs",
+            "docs/architecture/CHARACTER_ASSET_EXPORT.md"
+          ],
+          "evidence_summary": "Complete Skill contents read from the current main branch; governs upstream pinning, workflow permissions, source review and license handling."
+        }
+      ],
+      "decisions": [
+        "CharacterCreator source is pinned to exact commit 852e48f316b90a0937234886630e4fb4cdfd1f78; its GPL-3.0-or-later code is executed only in an isolated CI workspace and is not vendored.",
+        "Generated GLB outputs are declared CC0-1.0 in upstream license notes and embedded metadata; the validator checks the embedded CC0 statement and source credits before accepting files.",
+        "The export profile uses two distinct, fully clothed character configurations and only the nonviolent idle, walk and run clips.",
+        "The exact PlayCanvas Engine version under test is 2.24.2; structural validation alone is not treated as a substitute for the runtime load/playback test.",
+        "Generated GLBs and screenshots are uploaded as a time-limited workflow artifact, not committed to Git.",
+        "No final audiovisual render is started and no production approval or merge is implied."
+      ],
+      "changed_files": [
+        ".governance/preflight.json",
+        ".governance/skill-audit.json",
+        ".github/workflows/character-assets.yml",
+        "scripts/export_character_assets.mjs",
+        "scripts/validate_character_glb.mjs",
+        "scripts/playcanvas_validate.html",
+        "docs/architecture/CHARACTER_ASSET_EXPORT.md"
+      ],
+      "validation": {
+        "status": "pending-github-actions",
+        "required": [
+          "Skill governance prepare/validate",
+          "Pinned source fetch and license boundary check",
+          "Headless browser export of both GLBs",
+          "GLB structural and SHA-256 validation",
+          "PlayCanvas Engine 2.24.2 load and named-clip playback",
+          "Existing project core checks"
+        ],
+        "note": "No export, test, PlayCanvas pass or CI success is claimed before GitHub Actions runs on the final PR head SHA."
+      },
+      "limitations": [
+        "No generated GLB bytes exist in this session yet; the workflow must produce them.",
+        "Visual recognition and clothing/deformation quality require review of the uploaded screenshots and files.",
+        "A CI PlayCanvas pass does not establish target-device performance or iPhone 11 Pro Max acceptance."
+      ]
+    },
+    {
       "task_id": "hito-5-review-corrections",
       "status": "implementation-submitted-for-review",
       "summary": "Correcciones de Hito 5 más endurecimiento de escaneo de decodificación, validación CFR basada en timestamps reales, pruebas completas de audio, verificación no destructiva de preflight y recuperación de Skills oficiales PlayCanvas/PixiJS. Los flags FFmpeg por plataforma siguen pendientes hasta verificar una versión fijada.",

@@ -1,0 +1,135 @@
+name: Character GLB export and PlayCanvas validation
+
+on:
+  push:
+    branches: [charactercreator-cc0-glb-export]
+  pull_request:
+    branches: [main]
+    paths:
+      - ".governance/preflight.json"
+      - ".governance/skill-audit.json"
+      - ".github/workflows/character-assets.yml"
+      - "scripts/export_character_assets.mjs"
+      - "scripts/validate_character_glb.mjs"
+      - "scripts/playcanvas_validate.html"
+      - "docs/architecture/CHARACTER_ASSET_EXPORT.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CHARACTER_CREATOR_COMMIT: "852e48f316b90a0937234886630e4fb4cdfd1f78"
+      CHARACTER_SOURCE_COMMIT: "852e48f316b90a0937234886630e4fb4cdfd1f78"
+      CHARACTER_OUTPUT_DIR: "${{ runner.temp }}/charactercreator-runner/artifacts"
+      CHARACTER_VIEWER_URL: "http://127.0.0.1:8000/build/site/?lang=en&underwear=0&outfit=tshirt,jeans,shoes&cloth=0&hairCollide=0&blink=0&look=off&idleVary=0"
+
+    steps:
+      - name: Checkout JEDL-PRO-STUDIO
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install isolated, pinned build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/charactercreator-runner"
+          cd "$RUNNER_TEMP/charactercreator-runner"
+          npm init -y
+          npm install --no-save --no-package-lock --ignore-scripts \
+            playwright@1.56.1 three@0.170.0 playcanvas@2.24.2
+          npx playwright install --with-deps chromium
+          test -f node_modules/three/build/three.module.js
+          test -f node_modules/playcanvas/build/playcanvas.mjs
+          echo "ISOLATED_TOOLS_OK three=0.170.0 playwright=1.56.1 playcanvas=2.24.2"
+
+      - name: Fetch pinned CharacterCreator source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/CharacterCreator"
+          git -C "$RUNNER_TEMP/CharacterCreator" remote add origin https://github.com/kblood/CharacterCreator.git
+          git -C "$RUNNER_TEMP/CharacterCreator" fetch --depth 1 origin "$CHARACTER_CREATOR_COMMIT"
+          git -C "$RUNNER_TEMP/CharacterCreator" checkout --detach FETCH_HEAD
+          ACTUAL="$(git -C "$RUNNER_TEMP/CharacterCreator" rev-parse HEAD)"
+          test "$ACTUAL" = "$CHARACTER_CREATOR_COMMIT"
+          echo "CHARACTER_CREATOR_SOURCE_OK commit=$ACTUAL"
+
+      - name: Stage the upstream viewer and CC0 output assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUNNER="$RUNNER_TEMP/charactercreator-runner"
+          UPSTREAM="$RUNNER_TEMP/CharacterCreator"
+          mkdir -p "$RUNNER/build/site" "$RUNNER/artifacts"
+          cp -R "$UPSTREAM/web/." "$RUNNER/build/site/"
+          cp "$UPSTREAM"/output/*.glb "$RUNNER/build/site/"
+          cp "$UPSTREAM"/output/*.json "$RUNNER/build/site/"
+          python3 - "$RUNNER/build/site/index.html" <<'PY'
+          from pathlib import Path
+          import sys
+          p = Path(sys.argv[1])
+          text = p.read_text(encoding="utf-8")
+          text = text.replace(
+              "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+              "/node_modules/three/build/three.module.js"
+          )
+          text = text.replace(
+              "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+              "/node_modules/three/examples/jsm/"
+          )
+          if "cdn.jsdelivr.net" in text:
+              raise SystemExit("Unpinned external CDN reference remains in the staged viewer")
+          p.write_text(text, encoding="utf-8")
+          PY
+          cp "$GITHUB_WORKSPACE/scripts/export_character_assets.mjs" "$RUNNER/export_character_assets.mjs"
+          cp "$GITHUB_WORKSPACE/scripts/playcanvas_validate.html" "$RUNNER/playcanvas_validate.html"
+          echo "CHARACTER_VIEWER_STAGED"
+
+      - name: Start local static server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8000 --directory "$RUNNER_TEMP/charactercreator-runner" \
+            > "$RUNNER_TEMP/charactercreator-http.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/charactercreator-http.pid"
+          python3 - <<'PY'
+          import time
+          import urllib.request
+          url = "http://127.0.0.1:8000/build/site/"
+          for _ in range(60):
+              try:
+                  with urllib.request.urlopen(url, timeout=2) as response:
+                      if response.status == 200:
+                          print("LOCAL_VIEWER_HTTP_OK")
+                          break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Local static server did not become ready")
+          PY
+
+      - name: Export two distinct characters and validate in PlayCanvas 2.24.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$RUNNER_TEMP/charactercreator-runner/export_character_assets.mjs"
+          node scripts/validate_character_glb.mjs \
+            "$CHARACTER_OUTPUT_DIR/jedl-character-01.glb" \
+            "$CHARACTER_OUTPUT_DIR/jedl-character-02.glb"
+
+      - name: Upload GLBs, validation manifest and visual captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: jedl-character-glbs-playcanvas-2.24.2
+          path: ${{ runner.temp }}/charactercreator-runner/artifacts/
+          if-no-files-found: error
+          retention-days: 14

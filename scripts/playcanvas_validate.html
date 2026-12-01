@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PlayCanvas GLB validation</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #242832; }
+    canvas { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+<canvas id="application"></canvas>
+<script type="module">
+import * as pc from '/node_modules/playcanvas/build/playcanvas.mjs';
+
+const canvas = document.getElementById('application');
+const params = new URLSearchParams(location.search);
+const file = params.get('file') || '';
+const requiredClips = ['idle', 'walk', 'run'];
+
+function report(value) {
+  window.__validation = value;
+}
+function fail(error) {
+  report({ loaded: false, error: String(error?.stack || error) });
+}
+
+if (!/^artifacts\/[a-z0-9-]+\.glb$/.test(file)) {
+  fail(new Error('Invalid GLB artifact path'));
+} else {
+  try {
+    const app = new pc.Application(canvas, {
+      graphicsDeviceOptions: {
+        antialias: true,
+        alpha: false,
+        preserveDrawingBuffer: true,
+        powerPreference: 'low-power'
+      }
+    });
+    app.setCanvasFillMode(pc.FILLMODE_NONE);
+    app.setCanvasResolution(pc.RESOLUTION_FIXED, 640, 640);
+    app.scene.ambientLight = new pc.Color(0.35, 0.35, 0.4);
+
+    const camera = new pc.Entity('ValidationCamera');
+    camera.addComponent('camera', {
+      clearColor: new pc.Color(0.12, 0.13, 0.16),
+      fov: 38,
+      nearClip: 0.05,
+      farClip: 100
+    });
+    camera.setPosition(0, 1.05, 4.4);
+    camera.lookAt(0, 0.95, 0);
+    app.root.addChild(camera);
+
+    const light = new pc.Entity('ValidationLight');
+    light.addComponent('light', {
+      type: 'directional',
+      intensity: 1.5,
+      castShadows: true
+    });
+    light.setEulerAngles(45, 35, 0);
+    app.root.addChild(light);
+
+    app.start();
+
+    const asset = new pc.Asset('character-fixture', 'container', { url: '/' + file });
+    const loaded = new Promise((resolve, reject) => {
+      asset.on('error', error => reject(error || new Error('PlayCanvas container load failed')));
+      asset.ready(async () => {
+        try {
+          const entity = asset.resource.instantiateRenderEntity({ castShadows: true });
+          app.root.addChild(entity);
+          entity.addComponent('anim', { activate: true });
+
+          const animations = asset.resource.animations.map(animation => ({
+            name: animation.resource.name,
+            duration: animation.resource.duration
+          }));
+          for (const animation of asset.resource.animations) {
+            entity.anim.assignAnimation(animation.resource.name, animation.resource);
+          }
+
+          const renderComponents = entity.findComponents('render');
+          const meshInstances = renderComponents.flatMap(component => component.meshInstances || []);
+          const skinned = meshInstances.filter(meshInstance => meshInstance.skinInstance);
+          const boneCount = skinned[0]?.skinInstance?.bones?.length || 0;
+
+          const playback = [];
+          for (const name of requiredClips) {
+            entity.anim.baseLayer.play(name);
+            await new Promise(resolveFrame => setTimeout(resolveFrame, 350));
+            playback.push({
+              requested: name,
+              active: entity.anim.baseLayer.activeState,
+              passed: entity.anim.baseLayer.activeState === name
+            });
+          }
+
+          resolve({
+            loaded: true,
+            engine: 'PlayCanvas 2.24.2',
+            file,
+            renderComponents: renderComponents.length,
+            meshInstances: meshInstances.length,
+            skinnedMeshInstances: skinned.length,
+            boneCount,
+            animations,
+            playback
+          });
+        } catch (error) {
+          reject(error);
+        }
+      });
+      app.assets.add(asset);
+      app.assets.load(asset);
+    });
+
+    loaded.then(report).catch(fail);
+  } catch (error) {
+    fail(error);
+  }
+}
+</script>
+</body>
+</html>
