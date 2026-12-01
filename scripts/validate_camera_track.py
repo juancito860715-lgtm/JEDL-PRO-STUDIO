@@ -13,6 +13,8 @@ def validate(track:dict[str,Any],schema:dict[str,Any],story:dict[str,Any],bible:
   errors.append(f"schema {'/'.join(map(str,e.absolute_path)) or '<root>'}: {e.message}")
  if errors:return errors
  if track["projectId"]!=story["project"]["id"]:errors.append("CameraTrack points to a different StoryScript project")
+ if track["timebase"]["unit"]!=story["settings"]["timebase"]["unit"]:errors.append("CameraTrack timebase differs from StoryScript timebase")
+ if bible["storyProjectId"]!=track["projectId"]:errors.append("CameraTrack and Visual Bible project IDs differ")
  scenes={x["id"]:x for x in story["scenes"]}; bible_shots={x["id"]:x for x in bible["shots"]}
  grouped={}
  for shot in track["shots"]:
@@ -29,7 +31,7 @@ def validate(track:dict[str,Any],schema:dict[str,Any],story:dict[str,Any],bible:
   elif vb["sceneId"]!=shot["sceneId"] or vb["startUs"]!=shot["startUs"] or vb["durationUs"]!=shot["durationUs"]:errors.append(f"shot {shot['id']} timing/scene differs from its Visual Bible shot")
   event=next((e for e in scene["events"] if e["id"]==shot["storyEventId"]),None)
   if event is None:errors.append(f"shot {shot['id']} references missing StoryScript event {shot['storyEventId']}")
-  elif event["type"]!="camera.shot" or event["cameraId"]!=shot["cameraId"] or event["atUs"]!=shot["startUs"] or event.get("durationUs",0)!=shot["durationUs"]:errors.append(f"shot {shot['id']} does not match its StoryScript camera event")
+  elif event["type"]!="camera.shot" or event["cameraId"]!=shot["cameraId"] or event["atUs"]!=shot["startUs"] or event.get("durationUs",0)!=shot["durationUs"] or event.get("shotSize")!=shot["shotSize"] or event.get("movement")!=shot["movement"]["type"] or event.get("lensMm")!=shot["lens"]["focalLengthMm"]:errors.append(f"shot {shot['id']} does not match its StoryScript camera event")
   frames=shot["keyframes"];end=shot["startUs"]+shot["durationUs"]
   if frames[0]["atUs"]!=shot["startUs"] or frames[-1]["atUs"]!=end:errors.append(f"shot {shot['id']} keyframes must cover exact shot start and end")
   previous=-1
