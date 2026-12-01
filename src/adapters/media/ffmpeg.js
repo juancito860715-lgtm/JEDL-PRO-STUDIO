@@ -21,7 +21,7 @@ const validateProfile = (profile) => {
     videoEncoder: encoderFor(profile.platform) };
 };
 export function buildFfprobeArgs(inputUri) {
-  return Object.freeze(["-v", "error", "-show_streams", "-show_format", "-of", "json", nonEmpty(inputUri, "inputUri")]);
+  return Object.freeze(["-v", "error", "-count_frames", "-show_streams", "-show_format", "-show_frames", "-show_entries", "stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames,nb_read_frames:format=duration:frame=media_type,best_effort_timestamp_time", "-of", "json", nonEmpty(inputUri, "inputUri")]);
 }
 export function buildFfmpegTranscodeArgs({ inputUri, outputUri, profile }) {
   nonEmpty(inputUri, "inputUri"); nonEmpty(outputUri, "outputUri");
@@ -51,16 +51,41 @@ export function createFfmpegAdapter({ runTool }) {
     if (video.width !== p.width || video.height !== p.height) throw new Error("Output dimensions do not match the selected profile.");
     if (video.codec_name !== "h264") throw new Error("Output video codec metadata is missing or is not H.264.");
     const expectedRate = `${p.numerator}/${p.denominator}`;
-    if (video.r_frame_rate !== expectedRate) throw new Error("Output frame-rate metadata is missing or does not match the selected profile.");
+    if (video.r_frame_rate !== expectedRate || video.avg_frame_rate !== expectedRate) {
+      throw new Error("Output frame-rate metadata is missing or does not match the selected constant frame rate.");
+    }
     if (requireAudio && !audio) throw new Error("Output is missing its required audio stream.");
     if (audio && audio.codec_name !== "aac") throw new Error("Output audio codec metadata is missing or is not AAC.");
-    if (expectedDurationUs !== undefined) {
-      const duration = Number(metadata.format?.duration), expected = expectedDurationUs / 1_000_000;
-      const frameTolerance = p.denominator / p.numerator;
-      if (!Number.isFinite(duration) || Math.abs(duration - expected) > frameTolerance) throw new Error("Output duration is outside one-frame tolerance.");
+    const duration = Number(metadata.format?.duration);
+    if (!Number.isFinite(duration) || duration <= 0) throw new Error("Output duration metadata is missing or invalid.");
+    const expectedDuration = expectedDurationUs === undefined ? duration : expectedDurationUs / 1_000_000;
+    const frameDuration = p.denominator / p.numerator;
+    if (Math.abs(duration - expectedDuration) > frameDuration) throw new Error("Output duration is outside one-frame tolerance.");
+    const exactFrameCount = expectedDuration * p.numerator / p.denominator;
+    const expectedFrames = Math.round(exactFrameCount);
+    if (!Number.isSafeInteger(expectedFrames) || expectedFrames <= 0 || Math.abs(exactFrameCount - expectedFrames) > 1e-6) {
+      throw new Error("Expected duration does not resolve to an integral frame count at the selected frame rate.");
     }
-    await invoke("ffmpeg", ["-nostdin", "-v", "error", "-i", nonEmpty(inputUri, "inputUri"), "-f", "null", "-"]);
-    return Object.freeze({ valid: true, metadata, video, audio: audio ?? null, decodeScan: "passed" });
+    const decodedFrameCount = Number(video.nb_read_frames);
+    if (!Number.isSafeInteger(decodedFrameCount) || decodedFrameCount !== expectedFrames) {
+      throw new Error("Decoded video frame count is missing or does not match the expected constant-frame-rate output.");
+    }
+    const videoFrames = Array.isArray(metadata.frames) ? metadata.frames.filter((frame) => frame.media_type === "video") : [];
+    if (videoFrames.length !== expectedFrames) throw new Error("Per-frame timestamp list is missing or does not match the expected video frame count.");
+    const timestamps = videoFrames.map((frame) => Number(frame.best_effort_timestamp_time));
+    if (timestamps.some((timestamp) => !Number.isFinite(timestamp))) throw new Error("A video frame is missing a valid presentation timestamp.");
+    const cadenceTolerance = Math.max(1e-6, frameDuration * 0.01);
+    for (let index = 1; index < timestamps.length; index += 1) {
+      const delta = timestamps[index] - timestamps[index - 1];
+      if (Math.abs(delta - frameDuration) > cadenceTolerance) {
+        throw new Error("Video frame cadence is not constant at frame " + index + ".");
+      }
+    }
+    const decodeResult = await invoke("ffmpeg", ["-nostdin", "-xerror", "-v", "error", "-i", nonEmpty(inputUri, "inputUri"), "-f", "null", "-"]);
+    if (typeof decodeResult.stderr === "string" && decodeResult.stderr.trim()) {
+      throw new Error("FFmpeg decode scan reported stderr: " + decodeResult.stderr.trim());
+    }
+    return Object.freeze({ valid: true, metadata, video, audio: audio ?? null, frameCount: decodedFrameCount, decodeScan: "passed" });
   }
   async function transcode({ inputUri, outputUri, profile, expectedDurationUs, requireAudio = false }) {
     await invoke("ffmpeg", buildFfmpegTranscodeArgs({ inputUri, outputUri, profile }));
