@@ -1,65 +1,89 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-5-review-corrections",
-  "task": "Correct Hito 5 decision documentation, LGPL/no-GPL FFmpeg profile and fail-closed media metadata checks; define the first real PlayCanvas audiovisual device acceptance fixture.",
+  "task_id": "hito-5-review-fixes-h1-h2-m3-m6",
+  "task": "Corregir escaneo de decodificación fail-closed, validar CFR con avg_frame_rate/recuento/timestamps, probar audio ausente y codec incorrecto, eliminar la restauración circular de preflight, recuperar Skills de PlayCanvas/PixiJS y dejar los flags FFmpeg por plataforma pendientes hasta verificar la versión fijada.",
   "status": "approved",
-  "exception_reason": "The repository's GitHub Actions workflow performs the required task-specific skill_gate.py prepare step and restores this reviewed, task-specific approved evidence before validation. A read-only inspection of ffmpeg.js and its test preceded completion of this record; no project code was executed or changed before approval. This procedural deviation is disclosed for reviewer awareness.",
+  "exception_reason": "Desviación de secuencia declarada: la inspección de solo lectura de código fuente para identificar el alcance exacto de H1/H2/M4/M5/M6 ocurrió antes de completar este nuevo registro. No se ejecutó ni modificó código del proyecto antes de registrar esta aprobación. GitHub Actions recomputa el borrador en RUNNER_TEMP y valida el archivo aprobado sin sobrescribirlo ni restaurarlo; esto verifica hashes y evidencia, pero la aprobación de alcance sigue siendo una decisión registrada para revisión humana.",
   "intended_changes": [
-    "README.md",
-    "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
-    "docs/architecture/ENGINE_DECISION_RECORD.md",
-    "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md",
-    "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
     "src/adapters/media/ffmpeg.js",
     "tests/adapters/media-pipeline.test.js",
+    "scripts/skill_gate.py",
+    ".github/workflows/project-core.yml",
+    "docs/architecture/ENGINE_DECISION_RECORD.md",
     ".governance/preflight.json",
     ".governance/skill-audit.json"
   ],
-  "risk_level": "medium",
+  "risk_level": "high",
   "tests_required": [
-    "Skill gate prepare/validate in GitHub Actions",
-    "FFmpeg argv profile tests prove no libx264 and explicit iOS/Android encoder selection",
-    "Validation rejects missing/wrong H.264 codec metadata, missing/wrong frame-rate metadata and missing AAC metadata",
-    "npm run check and npm test",
-    "JSON/Python syntax checks in existing project-core workflow",
-    "No runtime dependency or binary changes; no device/MP4 success claim"
+    "Prueba negativa de escaneo: stderr no vacío con exitCode 0 y argv contiene -xerror",
+    "Validación de r_frame_rate y avg_frame_rate exactos",
+    "Validación de nb_read_frames y lista de timestamps frente al recuento esperado de cuadros",
+    "Pruebas negativas de cadencia variable y timestamp ausente",
+    "Pruebas de audio ausente con requireAudio=true y codec distinto de AAC",
+    "Skill gate prepara borrador en RUNNER_TEMP sin alterar preflight aprobado y valida hashes/evidencia",
+    "npm run check y npm test; sintaxis Python/JSON",
+    "No instalar dependencias de runtime ni binarios; no afirmar compatibilidad de encoders no compilados"
   ],
   "consulted_skills": [
     {
       "id": "security-supply-chain",
       "path": "skills/core/security-supply-chain/SKILL.md",
-      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-      "applied_guidance": "Keep runtime dependencies explicit, preserve license and provenance evidence, and do not install or bundle unreviewed binaries or codecs.",
+      "sha256": "f60df1ec35ac561067e67e863ef97d7a97ea055c",
+      "applied_guidance": "Conservar el perfil de dependencias mínimo, revisar los límites de seguridad del proceso multimedia y no introducir binarios ni componentes sin verificar.",
       "applies_to": [
         "src/adapters/media/ffmpeg.js",
         "docs/architecture/ENGINE_DECISION_RECORD.md",
-        "README.md"
+        ".github/workflows/project-core.yml"
       ],
-      "evidence_summary": "Complete local Skill read; governs dependency/license constraints and the no-binary/no-runtime-install scope."
+      "evidence_summary": "Skill core leído completo; aplicado a la integridad del escaneo, el puente de host y las afirmaciones de compatibilidad/licencia."
     },
     {
       "id": "video-engineering",
       "path": "skills/core/video-engineering/SKILL.md",
-      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "Use explicit codec/timebase profiles, keep media processing independent, and require stream metadata plus a full decode scan before claiming delivery.",
+      "sha256": "26eb19cc3fd05506f999c235a6c0c853e7848426",
+      "applied_guidance": "Usar timebase racional, comprobar tasa media, recuento de cuadros y timestamps reales, y exigir un escaneo de decodificación completo con errores tratados como fallo.",
       "applies_to": [
         "src/adapters/media/ffmpeg.js",
         "tests/adapters/media-pipeline.test.js",
-        "docs/architecture/ENGINE_DECISION_RECORD.md",
         "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
       ],
-      "evidence_summary": "Complete local Skill read; governs FFmpeg profile, metadata validation and output acceptance evidence."
+      "evidence_summary": "Skill core leído completo; gobierna la validación CFR y el escaneo estricto de decodificación."
     },
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
-      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Define measurable acceptance before rendering and require representative frames, independent media validation and a reproducible delivery manifest.",
+      "sha256": "a158c20397fbd5a2bcbaf0372fccd39a2fa0f391",
+      "applied_guidance": "No declarar integridad de entrega sin comprobar metadatos, número de cuadros, timestamps, decodificación y evidencia reproducible.",
       "applies_to": [
-        "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md",
+        "src/adapters/media/ffmpeg.js",
+        "tests/adapters/media-pipeline.test.js",
+        "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
+      ],
+      "evidence_summary": "Skill core leído completo; aplicado a los criterios medibles de aceptación y pruebas negativas."
+    },
+    {
+      "id": "playcanvas-engine-reference",
+      "path": "skills/imported/playcanvas-engine/SKILL.md",
+      "sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
+      "applied_guidance": "Mantener PlayCanvas como runtime 3D seleccionado sin inferir compatibilidad móvil; exigir versión exacta, rig real y validación en dispositivo.",
+      "applies_to": [
+        ".governance/preflight.json",
+        ".governance/skill-audit.json",
         "docs/architecture/ENGINE_DECISION_RECORD.md"
       ],
-      "evidence_summary": "Complete local Skill read; governs device thresholds, visual QA and the evidence package."
+      "evidence_summary": "Skill importada oficial leída completa; recuperada como evidencia de la decisión de motor y sus límites."
+    },
+    {
+      "id": "pixijs-engine-reference",
+      "path": "skills/imported/pixijs/SKILL.md",
+      "sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
+      "applied_guidance": "Mantener PixiJS en el ámbito 2D/2.5D, separado de PlayCanvas, y documentar el alcance real de su adapter.",
+      "applies_to": [
+        ".governance/preflight.json",
+        ".governance/skill-audit.json",
+        "docs/architecture/ENGINE_DECISION_RECORD.md"
+      ],
+      "evidence_summary": "Skill importada oficial leída completa; recuperada en la evidencia task-specific que faltaba en #16."
     }
   ]
 }

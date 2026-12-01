@@ -32,7 +32,12 @@ Official references reviewed:
 - FFmpeg license and external-library compatibility (including the GPL status of libx264): https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md
 - FFmpeg codec registry declarations for the H.264 MediaCodec and VideoToolbox encoder implementations: https://github.com/FFmpeg/FFmpeg/blob/master/libavcodec/allcodecs.c
 
-The precise encoder availability and build flags must still be checked against the pinned FFmpeg source revision actually selected for a release.
+Platform configure requirements remain **pending verification**, because this repository has not pinned an FFmpeg release or source commit. The following are candidate requirements to verify against that exact source revision, not confirmed build instructions:
+
+- iOS VideoToolbox candidate: `--enable-videotoolbox`.
+- Android MediaCodec candidate: `--enable-jni --enable-mediacodec`.
+
+Before declaring either platform supported, pin the FFmpeg tag/commit, inspect that revision's `configure --help` and configure probes, build with the candidate flags, inspect the resulting configuration, confirm the encoder appears in `ffmpeg -encoders`, and run an actual encode/decode fixture on the target OS. If a flag is absent, renamed, or requires additional SDK/toolchain options, update the profile from that build evidence. Until then, the adapter's encoder names are requested targets only; platform compatibility is not established.
 
 This is a target profile only. No FFmpeg build, codec pack, native library or WASM artifact is included or claimed as tested.
 

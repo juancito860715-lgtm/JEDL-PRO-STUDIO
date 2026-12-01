@@ -3,51 +3,77 @@
   "completed_tasks": [
     {
       "task_id": "hito-5-review-corrections",
-      "status": "pending-pr-ci",
-      "summary": "Corrected the formal PlayCanvas/PixiJS/FFmpeg decision, removed stale shortlist language, defined an LGPL/no-GPL hardware-encoder profile, made media metadata validation fail closed, and specified the first real PlayCanvas device acceptance fixture. No engine runtime or binary was installed.",
+      "status": "implementation-submitted-for-review",
+      "summary": "Correcciones de Hito 5 más endurecimiento de escaneo de decodificación, validación CFR basada en timestamps reales, pruebas completas de audio, verificación no destructiva de preflight y recuperación de Skills oficiales PlayCanvas/PixiJS. Los flags FFmpeg por plataforma siguen pendientes hasta verificar una versión fijada.",
       "consulted_skills": [
         {
           "id": "security-supply-chain",
           "path": "skills/core/security-supply-chain/SKILL.md",
-          "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-          "applied_guidance": "Keep runtime dependencies explicit, preserve license and provenance evidence, and do not install or bundle unreviewed binaries or codecs.",
+          "sha256": "f60df1ec35ac561067e67e863ef97d7a97ea055c",
+          "applied_guidance": "Conservar el perfil de dependencias mínimo, revisar los límites de seguridad del proceso multimedia y no introducir binarios ni componentes sin verificar.",
           "applies_to": [
             "src/adapters/media/ffmpeg.js",
             "docs/architecture/ENGINE_DECISION_RECORD.md",
-            "README.md"
+            ".github/workflows/project-core.yml"
           ],
-          "evidence_summary": "Complete local Skill read; governs dependency/license constraints and the no-binary/no-runtime-install scope."
+          "evidence_summary": "Skill core leído completo; aplicado a la integridad del escaneo, el puente de host y las afirmaciones de compatibilidad/licencia."
         },
         {
           "id": "video-engineering",
           "path": "skills/core/video-engineering/SKILL.md",
-          "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-          "applied_guidance": "Use explicit codec/timebase profiles, keep media processing independent, and require stream metadata plus a full decode scan before claiming delivery.",
+          "sha256": "26eb19cc3fd05506f999c235a6c0c853e7848426",
+          "applied_guidance": "Usar timebase racional, comprobar tasa media, recuento de cuadros y timestamps reales, y exigir un escaneo de decodificación completo con errores tratados como fallo.",
           "applies_to": [
             "src/adapters/media/ffmpeg.js",
             "tests/adapters/media-pipeline.test.js",
-            "docs/architecture/ENGINE_DECISION_RECORD.md",
             "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
           ],
-          "evidence_summary": "Complete local Skill read; governs FFmpeg profile, metadata validation and output acceptance evidence."
+          "evidence_summary": "Skill core leído completo; gobierna la validación CFR y el escaneo estricto de decodificación."
         },
         {
           "id": "render-qa-delivery",
           "path": "skills/core/render-qa-delivery/SKILL.md",
-          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-          "applied_guidance": "Define measurable acceptance before rendering and require representative frames, independent media validation and a reproducible delivery manifest.",
+          "sha256": "a158c20397fbd5a2bcbaf0372fccd39a2fa0f391",
+          "applied_guidance": "No declarar integridad de entrega sin comprobar metadatos, número de cuadros, timestamps, decodificación y evidencia reproducible.",
           "applies_to": [
-            "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md",
+            "src/adapters/media/ffmpeg.js",
+            "tests/adapters/media-pipeline.test.js",
+            "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
+          ],
+          "evidence_summary": "Skill core leído completo; aplicado a los criterios medibles de aceptación y pruebas negativas."
+        },
+        {
+          "id": "playcanvas-engine-reference",
+          "path": "skills/imported/playcanvas-engine/SKILL.md",
+          "sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
+          "applied_guidance": "Mantener PlayCanvas como runtime 3D seleccionado sin inferir compatibilidad móvil; exigir versión exacta, rig real y validación en dispositivo.",
+          "applies_to": [
+            ".governance/preflight.json",
+            ".governance/skill-audit.json",
             "docs/architecture/ENGINE_DECISION_RECORD.md"
           ],
-          "evidence_summary": "Complete local Skill read; governs device thresholds, visual QA and the evidence package."
+          "evidence_summary": "Skill importada oficial leída completa; recuperada como evidencia de la decisión de motor y sus límites."
+        },
+        {
+          "id": "pixijs-engine-reference",
+          "path": "skills/imported/pixijs/SKILL.md",
+          "sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
+          "applied_guidance": "Mantener PixiJS en el ámbito 2D/2.5D, separado de PlayCanvas, y documentar el alcance real de su adapter.",
+          "applies_to": [
+            ".governance/preflight.json",
+            ".governance/skill-audit.json",
+            "docs/architecture/ENGINE_DECISION_RECORD.md"
+          ],
+          "evidence_summary": "Skill importada oficial leída completa; recuperada en la evidencia task-specific que faltaba en #16."
         }
       ],
       "decisions": [
-        "PlayCanvas 2.24.2 remains the sole selected 3D runtime target; PixiJS 8.23.0 remains 2D/2.5D; Three.js and Babylon.js are comparison-only.",
-        "FFmpeg target is LGPL 2.1+ shared/dynamic, GPL and nonfree disabled, no libx264; platform H.264 wrappers are selected by explicit iOS/Android profile.",
-        "Host media-tool bridge must be in-process on iOS and Android; this PR does not implement either native bridge.",
-        "First real acceptance fixture is iPhone 11 Pro Max / iOS 18.4.1, 30s 1280x720 30fps, two authored rigged GLBs, three shots, dialogue/music/SFX/subtitles, <=10min export, <=1GiB peak memory, <=80ms sync."
+        "PlayCanvas sigue siendo el runtime 3D seleccionado y PixiJS el runtime 2D/2.5D; las Skills importadas se conservan como evidencia de decisión, no como dependencias.",
+        "El escaneo FFmpeg requiere -xerror y falla también si stderr contiene mensajes aunque el host informe exitCode 0.",
+        "CFR se valida mediante r_frame_rate, avg_frame_rate, nb_read_frames, cantidad de timestamps y deltas entre timestamps.",
+        "Los casos de audio ausente con requireAudio=true y codec distinto de AAC son pruebas negativas independientes.",
+        "Los flags configure de VideoToolbox/MediaCodec son candidatos pendientes hasta fijar y compilar una revisión concreta de FFmpeg.",
+        "CI genera el borrador de preflight en RUNNER_TEMP y valida la evidencia aprobada sin copiarla, sobrescribirla ni restaurarla."
       ],
       "changed_files": [
         "README.md",
@@ -58,14 +84,19 @@
         "src/adapters/media/ffmpeg.js",
         "tests/adapters/media-pipeline.test.js",
         ".governance/preflight.json",
-        ".governance/skill-audit.json"
+        ".governance/skill-audit.json",
+        "scripts/skill_gate.py",
+        ".github/workflows/project-core.yml"
       ],
       "validation": {
-        "status": "pending"
+        "status": "ci-evidence-recorded-in-pull-request",
+        "note": "Los IDs, URLs, conclusiones y SHA exacto de las ejecuciones finales se registran en la descripción del PR, no en este archivo, para evitar una referencia circular al SHA del propio commit."
       },
       "limitations": [
-        "No real PlayCanvas device rendering, native host bridge, FFmpeg binary or actual MP4 is implemented or proven.",
-        "A read-only source inspection preceded preflight approval and is disclosed in .governance/preflight.json."
+        "No se ha fijado ni compilado FFmpeg; los flags y disponibilidad de los encoders por plataforma siguen pendientes.",
+        "No hay prueba de decodificación con un binario FFmpeg real; las pruebas unitarias simulan el puente del host.",
+        "No se ha verificado transcode en iOS/Android ni generado un MP4 real.",
+        "No se ha medido rendimiento ni compatibilidad del renderer en dispositivo."
       ]
     },
     {
