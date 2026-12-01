@@ -1,97 +1,137 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-4-vetted-engine-skills-and-candidates",
-  "task": "Audit proven engine candidates and vendor only relevant official engine-specific Skills for PixiJS 2D and PlayCanvas 3D as pinned reference material; update the technology matrix with independent benchmark evidence and explicit limits; do not add runtime dependencies or select/integrate an engine.",
+  "task_id": "hito-5-render-adapters",
+  "task": "Integrate normalized render-plan compilation; PlayCanvas 3D and PixiJS 2D/2.5D adapters; an independent FFmpeg/ffprobe process boundary; and a single-selected-3D-runtime registry. Read-only implementation inspection preceded this preflight record; no source execution or writes occurred before the branch was created. This procedural deviation is disclosed for review.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
-    "skills/imported/pixijs/SKILL.md",
-    "skills/imported/pixijs/README.md",
-    "skills/imported/pixijs/LICENSE",
-    "skills/imported/playcanvas-engine/SKILL.md",
-    "skills/imported/playcanvas-engine/README.md",
-    "skills/imported/playcanvas-engine/LICENSE",
-    "skill-registry.json",
-    ".governance/preflight.json",
-    ".governance/skill-audit.json",
+    "src/adapters/engine-neutral/render-plan.js",
+    "src/adapters/playcanvas/index.js",
+    "src/adapters/pixijs/index.js",
+    "src/adapters/media/ffmpeg.js",
+    "src/adapters/registry.js",
+    "tests/adapters/render-plan.test.js",
+    "tests/adapters/runtime-adapters.test.js",
+    "tests/adapters/media-pipeline.test.js",
+    "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+    "docs/architecture/ENGINE_ADAPTER_CONTRACT.md",
     "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
     "docs/architecture/IMPLEMENTATION_ROADMAP.md",
     "README.md",
-    "skills/imported/pixijs/SOURCE-MANIFEST.json",
-    "skills/imported/playcanvas-engine/SOURCE-MANIFEST.json",
-    "scripts/verify_imported_skills.py",
-    ".github/workflows/skill-audit.yml",
-    "docs/architecture/ENGINE_CANDIDATE_AUDIT.md"
+    "package.json",
+    ".github/workflows/project-core.yml",
+    ".governance/preflight.json",
+    ".governance/skill-audit.json"
   ],
-  "risk_level": "medium",
+  "risk_level": "high",
   "tests_required": [
-    "Run task-specific Skill gate prepare/validate in GitHub Actions.",
-    "Verify every imported Skill path and SHA-256 against the registry and pinned upstream source commits.",
-    "Verify MIT license notices and provenance for both upstream Skill repositories.",
-    "Run third-party Skill audit and confirm imported files contain no executable scripts, hooks, MCP servers or automatic dependency installation.",
-    "Validate JSON manifests, Python syntax and existing project checks.",
-    "Confirm no runtime engine, npm package, renderer, model, paid API or external service is added.",
-    "Confirm technology matrix distinguishes independent benchmark evidence from target-device validation.",
-    "Run scripts/verify_imported_skills.py to check curated Skill SHA-256, source-manifest SHA-256, upstream MIT notice and pinned commit."
+    "Task-specific Skill gate prepare/validate in GitHub Actions.",
+    "Cross-contract StoryScript, Visual Bible, StylePackage and CameraTrack positive/negative tests.",
+    "PlayCanvas runtime lifecycle, GLB container, clip seek, camera, style callback and disposal tests.",
+    "PixiJS v8 initialization, 2D asset, depth/parallax, absolute-time sprite frame and disposal tests.",
+    "FFmpeg/ffprobe argv allowlist, metadata checks and independent decode scan tests through a fake process bridge.",
+    "Verify only PlayCanvas is selected as 3D runtime; Three.js and Babylon.js remain comparison-only and are not imported or installed.",
+    "Python syntax, tracked JSON syntax, npm check and npm test on final PR head.",
+    "No physical-device performance or real MP4 output claim without device/output evidence."
   ],
   "consulted_skills": [
+    {
+      "id": "playcanvas-engine-reference",
+      "path": "skills/imported/playcanvas-engine/SKILL.md",
+      "sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
+      "applied_guidance": "Use the direct Engine lifecycle and container GLB path; validate rig, clip names, deterministic seek, lighting, resource ownership and target-device limits.",
+      "applies_to": [
+        "src/adapters/**",
+        "tests/adapters/**",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "package.json",
+        ".github/workflows/project-core.yml"
+      ],
+      "evidence_summary": "Complete Skill contents read; the listed guidance governs the corresponding adapter implementation and tests."
+    },
+    {
+      "id": "pixijs-engine-reference",
+      "path": "skills/imported/pixijs/SKILL.md",
+      "sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
+      "applied_guidance": "Use PixiJS v8 async initialization, WebGL baseline, explicit layer depth/parallax, absolute-time sprite seeking and owned-resource teardown.",
+      "applies_to": [
+        "src/adapters/**",
+        "tests/adapters/**",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "package.json",
+        ".github/workflows/project-core.yml"
+      ],
+      "evidence_summary": "Complete Skill contents read; the listed guidance governs the corresponding adapter implementation and tests."
+    },
     {
       "id": "video-engineering",
       "path": "skills/core/video-engineering/SKILL.md",
       "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "Keep the media pipeline engine-independent; separate preview, render, encode, mux and independent file validation; pin versions and measure mobile memory/thermal budgets.",
+      "applied_guidance": "Keep probe/process/encode/mux/validation independent of render engines; use integer microsecond timing and independent decode checks.",
       "applies_to": [
-        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md",
-        "docs/architecture/IMPLEMENTATION_ROADMAP.md"
+        "src/adapters/**",
+        "tests/adapters/**",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "package.json",
+        ".github/workflows/project-core.yml"
       ],
-      "evidence_summary": "Complete local Skill read; used to separate renderer candidates from encoding and final delivery."
-    },
-    {
-      "id": "security-supply-chain",
-      "path": "skills/core/security-supply-chain/SKILL.md",
-      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-      "applied_guidance": "Pin exact upstream commits, verify root licenses and hashes, review all imported instructions, and treat Skills as untrusted reference-only material.",
-      "applies_to": [
-        "skills/imported/pixijs/",
-        "skills/imported/playcanvas-engine/",
-        "skill-registry.json",
-        ".governance/skill-audit.json"
-      ],
-      "evidence_summary": "Complete local Skill read; governed source pinning, license retention and import scope."
-    },
-    {
-      "id": "2d-animation",
-      "path": "skills/core/2d-animation/SKILL.md",
-      "sha256": "ae1f051f53e3ea397a47b18c46110cd2eb3fb80e897cf4dfe2b785ee70c52adc",
-      "applied_guidance": "Select sprite/cutout/puppet and 2.5D workflows by art needs; preserve depth, occlusion, parallax and frame timing; validate visual continuity.",
-      "applies_to": [
-        "skills/imported/pixijs/SKILL.md",
-        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
-      ],
-      "evidence_summary": "Complete local Skill read; informed PixiJS's limited role as a 2D/2.5D renderer, not a general 3D character engine."
+      "evidence_summary": "Complete Skill contents read; the listed guidance governs the corresponding adapter implementation and tests."
     },
     {
       "id": "character-rigging-animation",
       "path": "skills/core/character-rigging-animation/SKILL.md",
       "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
-      "applied_guidance": "Require real rig, skin, clips, morph targets and validated glTF paths; never infer animated character quality from primitive demos or a model filename.",
+      "applied_guidance": "Bind only actual GLB rig clips and morphs; validate skeleton semantics and never infer character animation from asset names.",
       "applies_to": [
-        "skills/imported/playcanvas-engine/SKILL.md",
-        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
+        "src/adapters/**",
+        "tests/adapters/**",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "package.json",
+        ".github/workflows/project-core.yml"
       ],
-      "evidence_summary": "Complete local Skill read; governs PlayCanvas character suitability and GLB acceptance."
+      "evidence_summary": "Complete Skill contents read; the listed guidance governs the corresponding adapter implementation and tests."
+    },
+    {
+      "id": "2d-animation",
+      "path": "skills/core/2d-animation/SKILL.md",
+      "sha256": "ae1f051f53e3ea397a47b18c46110cd2eb3fb80e897cf4dfe2b785ee70c52adc",
+      "applied_guidance": "Preserve 2D layer order, occlusion, parallax and deterministic sprite timing.",
+      "applies_to": [
+        "src/adapters/**",
+        "tests/adapters/**",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "package.json",
+        ".github/workflows/project-core.yml"
+      ],
+      "evidence_summary": "Complete Skill contents read; the listed guidance governs the corresponding adapter implementation and tests."
     },
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
       "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Define measurable render acceptance, capture representative frames, inspect temporal defects and independently decode final exports; CI alone is not visual proof.",
+      "applied_guidance": "Define acceptance before rendering; require representative captures, independent media decode validation and a delivery manifest.",
       "applies_to": [
-        "skills/imported/pixijs/SKILL.md",
-        "skills/imported/playcanvas-engine/SKILL.md",
-        "docs/architecture/ENGINE_TECHNOLOGY_MATRIX.md"
+        "src/adapters/**",
+        "tests/adapters/**",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "package.json",
+        ".github/workflows/project-core.yml"
       ],
-      "evidence_summary": "Complete local Skill read; used to define evidence gates and avoid claims of device support without real captures."
+      "evidence_summary": "Complete Skill contents read; the listed guidance governs the corresponding adapter implementation and tests."
+    },
+    {
+      "id": "security-supply-chain",
+      "path": "skills/core/security-supply-chain/SKILL.md",
+      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+      "applied_guidance": "Keep runtime dependencies explicit, do not install automatically, pin versions and isolate process execution from untrusted JSON.",
+      "applies_to": [
+        "src/adapters/**",
+        "tests/adapters/**",
+        "docs/architecture/ADAPTER_RUNTIME_INTEGRATION.md",
+        "package.json",
+        ".github/workflows/project-core.yml"
+      ],
+      "evidence_summary": "Complete Skill contents read; the listed guidance governs the corresponding adapter implementation and tests."
     }
   ]
 }

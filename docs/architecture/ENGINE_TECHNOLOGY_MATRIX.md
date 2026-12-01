@@ -2,7 +2,7 @@
 
 **Review date:** 2026-11-30  
 **Detailed audit:** [Engine candidate audit and benchmark evidence](ENGINE_CANDIDATE_AUDIT.md)  
-**Status:** evidence-based candidate assessment updated with independent 2026 benchmarks and official engine Skills; no renderer or production dependency is selected or integrated.  
+**Status:** PlayCanvas is the selected 3D adapter target; PixiJS is the 2D/2.5D adapter; FFmpeg/ffprobe remains a separate media boundary. Three.js and Babylon.js remain comparison-only. Runtime modules are host-injected; target-device validation is pending.  
 **Policy:** baseline must work without subscriptions, paid APIs, credits or hosted GPU services. A free source license does not prove that every codec, model, asset, exporter or commercial use is free.
 
 ## 1. Decision summary
@@ -152,3 +152,13 @@ Official or primary sources reviewed on 2026-11-30:
 - [PlayCanvas Engine reference Skill](../../skills/imported/playcanvas-engine/SKILL.md): selected official Engine Skills curated for direct Engine integration, GLB inspection, animation, lighting, performance and pixel QA; upstream commit and MIT license are pinned.
 - Existing core Skills remain authoritative for engine-neutral video engineering, rigging, audio, cinematography, asset rights and delivery QA.
 - No Babylon-specific third-party Skill was installed: the discovered Babylon Toolkit package is not the Babylon.js Engine Skill and brings Unity/Blender assumptions. Babylon remains supported by its official documentation and the existing core Skills until a suitable first-party Skill is verified.
+
+
+## 9. Adapter integration boundary — Hito 5
+
+- **PlayCanvas 2.24.2** is the selected 3D adapter target. The host owns the single Engine application and supplies its runtime module, registered component systems (camera, render, anim, container) and offline GLB asset resolver. The adapter binds actual container resources and named animation tracks; missing rigs/clips fail explicitly.
+- **PixiJS 8.23.0** is the 2D/2.5D adapter target. The host supplies the runtime and image/texture resolver. WebGL is the requested baseline; WebGPU is not required. Depth order, parallax and sprite frame selection use scene data and absolute microsecond time.
+- **Three.js and Babylon.js** remain comparison-only adapter candidates. They are not installed, imported or loaded concurrently. A future comparison must use the same render plan and authored assets.
+- **FFmpeg/ffprobe** is an independent media-processing and validation adapter. It accepts generated argument arrays through a host process bridge; it has no dependency on PlayCanvas/PixiJS and never evaluates project-provided shell commands. The actual FFmpeg build and LGPL/GPL configuration must be audited before distribution.
+- Runtime versions are pinned as host integration targets: PlayCanvas 2.24.2 and PixiJS 8.23.0. No engine is bundled by this core package; the host injects the single runtime it owns.
+- CI validates translation, lifecycle contracts and fake-runtime behavior. It does not prove real WebGL output, mobile performance, thermal stability, real ffmpeg availability or a valid exported MP4. Those remain device/integration gates.
