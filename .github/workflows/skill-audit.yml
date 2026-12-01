@@ -7,6 +7,7 @@ on:
       - "scripts/audit_skills.py"
       - "scripts/audit_ai_providers.py"
       - ".governance/ai-model-provider-review.json"
+      - ".governance/skill-audit.json"
       - ".github/workflows/skill-audit.yml"
   workflow_dispatch:
 permissions:
