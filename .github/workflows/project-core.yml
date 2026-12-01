@@ -36,15 +36,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run task-specific Skill preflight prepare and validate approved evidence
+      - name: Recompute Skill preflight draft without modifying approved evidence
         shell: bash
         run: |
-          cp .governance/preflight.json "$RUNNER_TEMP/preflight-approved.json"
           TASK_ID="$(python -c 'import json; print(json.load(open(".governance/preflight.json"))["task_id"])')"
           TASK_SUMMARY="$(python -c 'import json; print(json.load(open(".governance/preflight.json"))["task"])')"
-          python scripts/skill_gate.py prepare --task-id "$TASK_ID" --task "$TASK_SUMMARY"
-          cp "$RUNNER_TEMP/preflight-approved.json" .governance/preflight.json
-          python scripts/skill_gate.py validate
+          python scripts/skill_gate.py prepare --task-id "$TASK_ID" --task "$TASK_SUMMARY" --output "$RUNNER_TEMP/preflight-draft.json"
+          python -c 'import json,sys; p=json.load(open(".governance/preflight.json")); d=json.load(open(sys.argv[1])); assert p["task_id"] == d["task_id"] and p["task"] == d["task"], "preflight task identity differs from recomputed draft"; print("PREFLIGHT_TASK_IDENTITY_OK")' "$RUNNER_TEMP/preflight-draft.json"
+          python scripts/skill_gate.py validate --preflight .governance/preflight.json
       - name: Validate StoryScript schema and example semantics
         run: |
           python -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"

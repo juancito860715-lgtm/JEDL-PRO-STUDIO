@@ -9,7 +9,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
-def prepare(task_id: str, task: str):
+def prepare(task_id: str, task: str, output_path: str | None = None):
     registry = load(REGISTRY)
     words = set(re.findall(r"[a-z0-9+#.-]+", task.lower()))
     scored = []
@@ -23,13 +23,14 @@ def prepare(task_id: str, task: str):
         "consulted_skills":[{"id":s["id"],"path":s["path"],"sha256":digest(ROOT/s["path"]),
           "applied_guidance":"","applies_to":[],"evidence_summary":""} for s in selected]
     }
-    PREFLIGHT.parent.mkdir(parents=True,exist_ok=True)
-    PREFLIGHT.write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
+    destination = pathlib.Path(output_path) if output_path else PREFLIGHT
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    destination.write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
     print("Preflight draft created. Read every listed Skill in full, then record real evidence and set status=approved.")
     for s in selected: print(f"- {s['id']}: {s['path']}")
-def validate():
+def validate(preflight_path: str | None = None):
     errors=[]
-    registry=load(REGISTRY); pre=load(PREFLIGHT); skills=pre.get("consulted_skills",[])
+    registry=load(REGISTRY); pre=load(pathlib.Path(preflight_path) if preflight_path else PREFLIGHT); skills=pre.get("consulted_skills",[])
     bootstrap=pre.get("status")=="bootstrap-exception"
     if bootstrap and os.environ.get("GITHUB_HEAD_REF")!="governance/bootstrap-clean-slate":
         errors.append("bootstrap exception is restricted to governance/bootstrap-clean-slate PR")
@@ -60,8 +61,9 @@ def validate():
     return 0
 def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest="command",required=True)
-    q=sub.add_parser("prepare"); q.add_argument("--task-id",required=True); q.add_argument("--task",required=True)
-    sub.add_parser("validate"); a=p.parse_args()
-    if a.command=="prepare": prepare(a.task_id,a.task); return 0
-    return validate()
+    q=sub.add_parser("prepare"); q.add_argument("--task-id",required=True); q.add_argument("--task",required=True); q.add_argument("--output")
+    v=sub.add_parser("validate"); v.add_argument("--preflight")
+    a=p.parse_args()
+    if a.command=="prepare": prepare(a.task_id,a.task,a.output); return 0
+    return validate(a.preflight)
 if __name__=="__main__": sys.exit(main())

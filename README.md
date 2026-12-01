@@ -9,7 +9,7 @@
 
 A reference image is not automatically a rigged 3D character and cannot guarantee a generative model preserves identity across clips. Reference-only subjects need approved reusable assets before they count as renderable 3D characters.
 
-Three.js is one candidate, not the exclusive engine. PlayCanvas and Babylon.js are also being compared for 3D; PixiJS is scoped to 2D/2.5D. Polytale remains excluded. The baseline must not depend on paid APIs, subscriptions, credits or hosted GPU. Mobile authoring, preview, capture and final rendering are evaluated separately.
+**Renderer decision (Hito 5):** PlayCanvas Engine 2.24.2 is the selected 3D runtime target; PixiJS 8.23.0 is the selected 2D/2.5D runtime target. FFmpeg/ffprobe is an independent media-processing boundary, not a renderer. Three.js and Babylon.js are comparison-only and are not installed or loaded alongside PlayCanvas. Polytale remains excluded. This is an architecture selection, not proof of device rendering or export. The baseline must not depend on paid APIs, subscriptions, credits or hosted GPU. See [formal engine decision](docs/architecture/ENGINE_DECISION_RECORD.md) and [first device acceptance fixture](docs/architecture/AUDIOVISUAL_ACCEPTANCE.md).
 
 ## Start here
 - [Product architecture](docs/architecture/PRODUCT_ARCHITECTURE.md)
