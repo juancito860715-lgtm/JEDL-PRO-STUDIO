@@ -423,35 +423,33 @@
   ],
   "recommended_admission": {
     "keep_as_reference": [
-      "huggingface-best",
-      "huggingface-papers",
-      "huggingface-gradio",
-      "video-prompt-dialects",
-      "video-gen-cost-gate",
-      "video-production",
-      "video-refs-continuity",
-      "avatar-spokesperson-production",
-      "reverse-engineer-any-video"
+      "huggingface-skills-skills-huggingface-best",
+      "huggingface-skills-skills-huggingface-papers",
+      "huggingface-skills-skills-huggingface-gradio",
+      "konradre-video-production-skills-skills-video-prompt-dialects",
+      "konradre-video-production-skills-skills-video-gen-cost-gate",
+      "konradre-video-production-skills-skills-video-production",
+      "konradre-video-production-skills-skills-video-refs-continuity",
+      "calesthio-generative-media-skills-skills-production-content-formats-avatar-spokesperson-production",
+      "lisn0-reverse-engineer-any-video-plugins-reverse-engineer-any-video-skills-reverse-engineer-any-video"
     ],
     "conditional_external_only": [
-      "huggingface-datasets",
-      "huggingface-lora-space-builder",
-      "huggingface-spaces",
-      "huggingface-zerogpu",
-      "huggingface-trackio",
-      "assemblyai-transcription",
-      "scenario-image-editing",
-      "apify-youtube-transcript-scraper"
+      "huggingface-skills-skills-huggingface-datasets",
+      "huggingface-skills-skills-huggingface-lora-space-builder",
+      "huggingface-skills-skills-huggingface-spaces",
+      "huggingface-skills-skills-huggingface-zerogpu",
+      "huggingface-skills-skills-huggingface-trackio",
+      "calesthio-generative-media-skills-skills-providers-speech-to-text-assemblyai-transcription",
+      "scenario-labs-skills-skills-scenario-image-editing",
+      "sickn33-agentic-awesome-skills-plugins-agentic-awesome-skills-claude-skills-apify-youtube-transcript-scraper"
     ],
     "exclude_from_default_mobile_free_pipeline": [
-      "ai-image-generation-studio",
-      "huggingface-vision-trainer",
-      "hf-cloud-python-env-setup",
-      "hf-cloud-sagemaker-production-defaults",
-      "hf-cloud-serving-image-selection"
-    ],
-    "never_auto_execute": true,
-    "no_paid_or_cloud_calls_without_explicit_approval": true
+      "sickn33-agentic-awesome-skills-plugins-agentic-awesome-skills-claude-skills-ai-image-generation-studio",
+      "huggingface-skills-skills-huggingface-vision-trainer",
+      "huggingface-skills-skills-hf-cloud-python-env-setup",
+      "huggingface-skills-skills-hf-cloud-sagemaker-production-defaults",
+      "huggingface-skills-skills-hf-cloud-serving-image-selection"
+    ]
   },
   "limitations": [
     "This is a documented Skill-level review, not a penetration test or a legal opinion.",
