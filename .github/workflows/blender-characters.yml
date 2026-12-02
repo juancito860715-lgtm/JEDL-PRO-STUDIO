@@ -1,10 +1,11 @@
-name: Blender characters — Phase 0 governance
+name: Blender characters and render proof
 on:
   pull_request:
     branches: [main]
     paths:
       - ".governance/preflight.json"
       - ".github/workflows/blender-characters.yml"
+      - "scripts/blender/**"
       - "skills/core/**"
       - "scripts/skill_gate.py"
       - "skill-registry.json"
@@ -29,18 +30,11 @@ jobs:
           python scripts/skill_gate.py prepare --task-id blender-clip-ci --task "personajes y clip de prueba con Blender en GitHub Actions"
           cp .governance/preflight.json "$RUNNER_TEMP/preflight-prepare-draft.json"
           cp "$RUNNER_TEMP/preflight-approved.json" .governance/preflight.json
-      - name: Verify exact SHA-256 of the six requested Skills
-        shell: bash
+      - name: Verify six requested Skills SHA-256
         run: |
           set -euo pipefail
-          sha256sum \
-            skills/core/blender-production/SKILL.md \
-            skills/core/character-rigging-animation/SKILL.md \
-            skills/core/json-contracts/SKILL.md \
-            skills/core/python-engineering/SKILL.md \
-            skills/core/render-qa-delivery/SKILL.md \
-            skills/core/security-supply-chain/SKILL.md | tee "$RUNNER_TEMP/blender-skills-sha256.txt"
-      - name: Validate approved preflight and registry
+          sha256sum skills/core/blender-production/SKILL.md skills/core/character-rigging-animation/SKILL.md skills/core/json-contracts/SKILL.md skills/core/python-engineering/SKILL.md skills/core/render-qa-delivery/SKILL.md skills/core/security-supply-chain/SKILL.md | tee "$RUNNER_TEMP/blender-skills-sha256.txt"
+      - name: Validate approved preflight
         run: python scripts/skill_gate.py validate
       - name: Validate preflight JSON
         run: python -m json.tool .governance/preflight.json >/dev/null
@@ -51,4 +45,144 @@ jobs:
           path: |
             ${{ runner.temp }}/preflight-prepare-draft.json
             ${{ runner.temp }}/blender-skills-sha256.txt
+          if-no-files-found: error
+
+  characters:
+    needs: [phase-0]
+    if: needs.phase-0.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Runner diagnostics
+        run: nproc && free -h && df -h
+      - name: Install pinned Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg
+          blender --version | tee out-blender-version.txt
+          ffmpeg -version | head -n 1 | tee out-ffmpeg-version.txt
+      - name: Generate two procedural skinned characters and GLB
+        run: |
+          mkdir -p out
+          blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/
+      - name: Validate GLB independently
+        run: python3 scripts/blender/validate_glb.py out/characters.glb --report out/glb-verification.json
+      - name: Upload phase 1 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blender-phase1-characters
+          path: |
+            out/
+            out-blender-version.txt
+            out-ffmpeg-version.txt
+          if-no-files-found: warn
+
+  cycles:
+    needs: [characters]
+    if: needs.characters.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg
+          blender --version
+          ffmpeg -version | head -n 1
+      - name: Download phase 1 scene artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: blender-phase1-characters
+          path: out/
+      - name: Render Cycles CPU proof
+        run: |
+          blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles
+      - name: Verify Cycles MP4
+        run: python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-phase2-cycles
+          path: out/cycles/
+          if-no-files-found: warn
+
+  eevee:
+    needs: [characters]
+    if: needs.characters.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Blender, FFmpeg and software OpenGL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg xvfb libgl1-mesa-dri libegl1
+          blender --version
+          ffmpeg -version | head -n 1
+      - name: Download phase 1 scene artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: blender-phase1-characters
+          path: out/
+      - name: Render EEVEE with Mesa software context
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          xvfb-run -a blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee
+      - name: Verify EEVEE MP4
+        run: python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-phase2-eevee
+          path: out/eevee/
+          if-no-files-found: warn
+
+  report:
+    needs: [phase-0, characters, cycles, eevee]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Write final report without partial success claims
+        env:
+          PHASE0: ${{ needs.phase-0.result }}
+          CHARACTERS: ${{ needs.characters.result }}
+          CYCLES: ${{ needs.cycles.result }}
+          EEVEE: ${{ needs.eevee.result }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import json, os, pathlib
+          results = {
+              "phase_0_governance": os.environ["PHASE0"],
+              "phase_1_characters_glb": os.environ["CHARACTERS"],
+              "phase_2_cycles_cpu": os.environ["CYCLES"],
+              "phase_2_eevee_software": os.environ["EEVEE"],
+          }
+          passed = all(value == "success" for value in results.values())
+          report = {
+              "schema_version": "1.0.0",
+              "overall_status": "passed" if passed else "failed",
+              "criteria": results,
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "github_run_id": os.environ["RUN_ID"],
+              "limitations": ["No external GLB/models/images/videos", "No audio", "No Redmi device test", "CI render is a test artifact, not a production character library"],
+              "failure_evidence": "Inspect the failed job's raw logs and its always-uploaded artifacts; this report does not invent an error message."
+          }
+          pathlib.Path("reports/blender-ci-report.json").write_text(json.dumps(report, indent=2)+"\n")
+          print(json.dumps(report, indent=2))
+          if not passed:
+              raise SystemExit("BLENDER_CI_NOT_ALL_PHASES_PASSED")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-final-report
+          path: reports/blender-ci-report.json
           if-no-files-found: error
