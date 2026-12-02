@@ -1,4 +1,5 @@
 name: Blender characters and render proof
+# The base branch also accepts PRs targeting blender-clip-ci-phase0 (stacked CI).
 on:
   pull_request:
     branches: [main, blender-clip-ci-phase0]
