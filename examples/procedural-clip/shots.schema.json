@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jedl.studio/schemas/procedural-clip-shots-1.0.0.json",
+  "title": "JEDL procedural clip shot script",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "title",
+    "duration_frames",
+    "width",
+    "height",
+    "fps_num",
+    "fps_den",
+    "seed",
+    "arm_bpm",
+    "camera_pan",
+    "shots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "duration_frames": {
+      "type": "integer",
+      "const": 72
+    },
+    "width": {
+      "type": "integer",
+      "const": 1280
+    },
+    "height": {
+      "type": "integer",
+      "const": 720
+    },
+    "fps_num": {
+      "type": "integer",
+      "const": 24
+    },
+    "fps_den": {
+      "type": "integer",
+      "const": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "arm_bpm": {
+      "type": "integer",
+      "minimum": 40,
+      "maximum": 180
+    },
+    "camera_pan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_frame",
+        "end_frame",
+        "start_offset_px",
+        "end_offset_px",
+        "easing"
+      ],
+      "properties": {
+        "start_frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 71
+        },
+        "end_frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 71
+        },
+        "start_offset_px": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 250
+        },
+        "end_offset_px": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 250
+        },
+        "easing": {
+          "enum": [
+            "smoothstep"
+          ]
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start_frame",
+          "end_frame",
+          "framing",
+          "subtitle"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 71
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 71
+          },
+          "framing": {
+            "enum": [
+              "wide",
+              "medium"
+            ]
+          },
+          "subtitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      }
+    }
+  }
+}
