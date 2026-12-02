@@ -1,7 +1,7 @@
 name: Blender characters and render proof
 on:
   pull_request:
-    branches: [main]
+    branches: [main, blender-clip-ci-phase0]
     paths:
       - ".governance/preflight.json"
       - ".github/workflows/blender-characters.yml"
