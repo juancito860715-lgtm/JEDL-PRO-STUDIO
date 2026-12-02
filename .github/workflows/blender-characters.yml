@@ -244,7 +244,7 @@ jobs:
         with:
           pattern: blender-phase*
           path: evidence/
-          merge-multiple: true
+          # Keep artifacts in separate named folders; avoids collisions between cycles and eevee evidence.
       - name: Write final report without partial success claims
         env:
           PHASE0: ${{ needs.phase-0.result }}
@@ -265,15 +265,23 @@ jobs:
           }
           passed = all(value == "success" for value in results.values())
           evidence_root = pathlib.Path("evidence")
+          failed_artifacts = set()
+          if results["phase_1_characters_glb"] != "success":
+              failed_artifacts.add("blender-phase1-characters")
+          if results["phase_2_cycles_cpu"] != "success":
+              failed_artifacts.add("blender-phase2-cycles")
+          if results["phase_2_eevee_software"] != "success":
+              failed_artifacts.add("blender-phase2-eevee")
           failure_logs = []
           if evidence_root.exists():
               for path in sorted(evidence_root.rglob("*.log")):
+                  if not any(part in failed_artifacts for part in path.parts):
+                      continue
                   try:
                       content = path.read_text(errors="replace")
                   except OSError as exc:
                       content = f"LOG_READ_FAILED: {exc}"
-                  if any(marker in content for marker in ("Error:", "ERROR", "Traceback", "FAILED", "failed")):
-                      failure_logs.append({"path": str(path), "literal_output": content[-12000:]})
+                  failure_logs.append({"path": str(path), "literal_output": content[-12000:]})
           report = {
               "schema_version": "1.0.0",
               "overall_status": "passed" if passed else "failed",
