@@ -165,6 +165,8 @@ jobs:
         run: |
           set -euo pipefail
           test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "CYCLES_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 31; }
+          blender --version | tee out/cycles-blender-version.txt
+          ffmpeg -version | head -n 1 | tee out/cycles-ffmpeg-version.txt
       - name: Render Cycles CPU proof
         run: |
           set -o pipefail
@@ -204,6 +206,8 @@ jobs:
         run: |
           set -euo pipefail
           test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "EEVEE_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 41; }
+          blender --version | tee out/eevee-blender-version.txt
+          ffmpeg -version | head -n 1 | tee out/eevee-ffmpeg-version.txt
       - name: Render EEVEE with Mesa software context
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
