@@ -39,7 +39,8 @@
     "Render Blender debe producir exactamente 60 PNG no vacíos con patrón frame_#### antes de invocar FFmpeg",
     "El render debe activar NLA de forma explícita: EMBER_gesture y MINT_walk; ningún personaje puede quedar con todas sus pistas silenciadas",
     "Verificar que los clips de acción cubran los 60 cuadros de la prueba de 2 segundos",
-    "Guardar logs de render/verificación y versiones de Blender/FFmpeg dentro del artefacto específico de cada motor"
+    "Guardar logs de render/verificación y versiones de Blender/FFmpeg dentro del artefacto específico de cada motor",
+    "Verificar por ffprobe que el MP4 dure 2.0 segundos con tolerancia máxima de un cuadro (1/30 s)"
   ],
   "risks": [
     "La versión de Blender disponible en Ubuntu 24.04 debe fijarse y registrarse; no asumir que apt instala siempre la misma versión.",
@@ -136,8 +137,8 @@
     },
     {
       "date": "2026-12-02",
-      "change": "Corrección propuesta: filepath frame_####, conteo estricto de 60 PNG, limpieza de frames antiguos, NLA activa para dos acciones de personajes y clips de 60 cuadros.",
-      "evidence": "scripts/blender/render_clip.py; scripts/blender/make_characters.py"
+      "change": "Corrección aplicada: filepath frame_####, eliminación de cuadros antiguos, conteo estricto de 60 PNG no vacíos, activación explícita de NLA EMBER_gesture y MINT_walk, acciones extendidas a 60 cuadros, verificación de duración y captura de logs/versiones dentro de cada artefacto de motor.",
+      "evidence": "scripts/blender/render_clip.py; scripts/blender/make_characters.py; scripts/blender/verify_render.py; .github/workflows/blender-characters.yml"
     }
   ]
 }
