@@ -11,6 +11,7 @@
     "scripts/verify_procedural_clip.py",
     "scripts/test_procedural_clip.py",
     ".github/workflows/procedural-clip.yml",
+    "scripts/run_procedural_clip_ci.py",
     "reports/procedural-clip.mp4 (artefacto CI)",
     "reports/procedural-clip-ffprobe.json",
     "reports/procedural-clip-decode-scan.json",

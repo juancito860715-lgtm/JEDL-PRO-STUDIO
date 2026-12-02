@@ -9,6 +9,7 @@ on:
       - "scripts/render_procedural_clip.py"
       - "scripts/verify_procedural_clip.py"
       - "scripts/test_procedural_clip.py"
+      - "scripts/run_procedural_clip_ci.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,3 +31,38 @@ jobs:
           python scripts/skill_gate.py prepare --task-id procedural-clip-3s-implementation --task "Implementar video procedural de 3 segundos desde JSON con Pillow y FFmpeg, validación y QA"
           cp "$RUNNER_TEMP/preflight-approved.json" .governance/preflight.json
           python scripts/skill_gate.py validate
+  render:
+    needs: preflight
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+      - name: Install pinned Python dependencies
+        run: python -m pip install --disable-pip-version-check --no-input "Pillow==11.1.0" "jsonschema==4.23.0"
+      - name: Run tests, render and verify
+        env:
+          GIT_COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/run_procedural_clip_ci.py
+      - name: Upload MP4 and QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: procedural-clip-3s-${{ github.run_id }}
+          path: |
+            reports/procedural-clip.mp4
+            reports/procedural-clip-ffprobe.json
+            reports/procedural-clip-decode-scan.json
+            reports/procedural-clip-determinism.json
+            reports/procedural-clip-contact-sheet.png
+            reports/procedural-clip-render-report.json
+            reports/procedural-clip-manifest.json
+            reports/procedural-clip-failure.json
+          if-no-files-found: warn
