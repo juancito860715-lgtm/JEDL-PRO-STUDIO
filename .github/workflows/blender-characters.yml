@@ -1,4 +1,5 @@
 name: Blender characters and render proof
+# The base branch also accepts PRs targeting blender-clip-ci-phase0 (stacked CI).
 on:
   pull_request:
     branches: [main, blender-clip-ci-phase0]
@@ -12,6 +13,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   phase-0:
     runs-on: ubuntu-24.04
@@ -22,72 +24,95 @@ jobs:
         with:
           python-version: "3.12"
       - name: Preserve approved preflight
-        run: cp .governance/preflight.json "$RUNNER_TEMP/preflight-approved.json"
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp .governance/preflight.json "$RUNNER_TEMP/preflight-approved.json"
+          echo "PREFLIGHT_APPROVED_COPY_OK" | tee evidence/preserve-approved-preflight.log
       - name: Execute requested skill_gate prepare command
         shell: bash
         run: |
           set -euo pipefail
-          python scripts/skill_gate.py prepare --task-id blender-clip-ci --task "personajes y clip de prueba con Blender en GitHub Actions"
-          cp .governance/preflight.json "$RUNNER_TEMP/preflight-prepare-draft.json"
+          mkdir -p evidence
+          python scripts/skill_gate.py prepare --task-id blender-ci-install-evidence --task "corregir workflow y scripts de CI de Blender: instalación oficial versionada, logs literales, FFmpeg y manifiesto" 2>&1 | tee evidence/skill-gate-prepare.log
+          cp .governance/preflight.json evidence/preflight-prepare-draft.json
           cp "$RUNNER_TEMP/preflight-approved.json" .governance/preflight.json
-      - name: Verify six requested Skills SHA-256
+          echo "SKILL_GATE_PREPARE_CAPTURED" | tee -a evidence/skill-gate-prepare.log
+      - name: Verify blender-production Skill SHA-256
         run: |
           set -euo pipefail
-          sha256sum skills/core/blender-production/SKILL.md skills/core/character-rigging-animation/SKILL.md skills/core/json-contracts/SKILL.md skills/core/python-engineering/SKILL.md skills/core/render-qa-delivery/SKILL.md skills/core/security-supply-chain/SKILL.md | tee "$RUNNER_TEMP/blender-skills-sha256.txt"
+          mkdir -p evidence
+          sha256sum skills/core/blender-production/SKILL.md | tee evidence/blender-production-skill-sha256.log
+          grep -q "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8" evidence/blender-production-skill-sha256.log
+          echo "BLENDER_PRODUCTION_SKILL_SHA256_OK" | tee -a evidence/blender-production-skill-sha256.log
       - name: Validate approved preflight
-        run: python scripts/skill_gate.py validate
+        run: |
+          set -euo pipefail
+          python scripts/skill_gate.py validate 2>&1 | tee evidence/skill-gate-validate.log
       - name: Validate preflight JSON
-        run: python -m json.tool .governance/preflight.json >/dev/null
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        run: |
+          set -euo pipefail
+          python -m json.tool .governance/preflight.json >/dev/null
+          echo "PREFLIGHT_JSON_OK" | tee evidence/preflight-json-validation.log
+      - name: Upload phase 0 governance evidence
         if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: blender-phase0-governance-evidence
-          path: |
-            ${{ runner.temp }}/preflight-prepare-draft.json
-            ${{ runner.temp }}/blender-skills-sha256.txt
-          if-no-files-found: error
+          path: evidence/
+          if-no-files-found: warn
 
   characters:
     needs: [phase-0]
     if: needs.phase-0.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Runner diagnostics
-        run: nproc && free -h && df -h
-      - name: Install pinned Blender and FFmpeg
-        timeout-minutes: 20
-        env:
-          DEBIAN_FRONTEND: noninteractive
         run: |
           set -euo pipefail
-          sudo apt-get update -y
-          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy
-          mkdir -p out
-          blender --version | tee out/blender-version.txt
-          ffmpeg -version | head -n 1 | tee out/ffmpeg-version.txt
-          python3 --version | tee out/runner-python-version.txt
+          mkdir -p evidence
+          { nproc; free -h; df -h; } 2>&1 | tee evidence/runner-diagnostics.log
+      - name: Install official Blender 4.0.2 and Ubuntu FFmpeg
+        id: install_blender
+        timeout-minutes: 25
+        run: bash scripts/blender/ci_install.sh base
+      - name: Record installation step conclusion
+        if: always()
+        env:
+          INSTALL_OUTCOME: ${{ steps.install_blender.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf 'install_step_outcome=%s\n' "$INSTALL_OUTCOME" | tee evidence/install-step-status.log
       - name: Generate two procedural skinned characters and GLB
+        if: success()
         run: |
-          mkdir -p out
-          set -o pipefail
-          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/ 2>&1 | tee out/characters-build.log
+          set -euo pipefail
+          mkdir -p out evidence
+          "$BLENDER_BIN" -b --factory-startup -P scripts/blender/make_characters.py -- --out out/ 2>&1 | tee evidence/generate-characters.log
       - name: Validate GLB independently
+        if: success()
         run: |
-          set -o pipefail
-          python3 scripts/blender/validate_glb.py out/characters.glb --report out/glb-verification.json 2>&1 | tee out/glb-validation.log
+          set -euo pipefail
+          python3 scripts/blender/validate_glb.py out/characters.glb --report out/glb-verification.json 2>&1 | tee evidence/validate-glb.log
       - name: Assert phase 1 deliverables
+        if: success()
         run: |
           set -euo pipefail
           test -s out/characters.blend || { echo "PHASE1_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 21; }
           test -s out/characters.glb || { echo "PHASE1_GLB_MISSING_OR_EMPTY:out/characters.glb"; exit 22; }
+          echo "PHASE1_DELIVERABLES_OK" | tee evidence/assert-phase1-deliverables.log
       - name: Write phase 1 manifest
+        if: success()
         env:
           COMMIT_SHA: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          python3 - <<'PY'
+          set -euo pipefail
+          mkdir -p out evidence
+          python3 - <<'PY' 2>&1 | tee evidence/write-phase1-manifest.log
           import hashlib, json, os, pathlib, platform, subprocess
           root = pathlib.Path("out")
           def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -95,35 +120,26 @@ jobs:
             "phase": 1,
             "commit_sha": os.environ["COMMIT_SHA"],
             "github_run_id": os.environ["RUN_ID"],
-            "blender_version": subprocess.check_output(["blender", "--version"], text=True).splitlines()[0],
-            "blender_python": subprocess.check_output(["blender", "-b", "--python-expr", "import sys; print(sys.version)"], text=True).splitlines()[-1],
+            "blender_version": subprocess.check_output([os.environ["BLENDER_BIN"], "--version"], text=True).splitlines()[0],
             "runner_python": platform.python_version(),
             "ffmpeg_version": subprocess.check_output(["ffmpeg", "-version"], text=True).splitlines()[0],
-            "command": "PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/",
             "glb_sha256": sha(root / "characters.glb"),
             "blend_sha256": sha(root / "characters.blend"),
-            "artifact_inventory_file": "artifact-inventory.json",
-            "tool_versions": {
-              "blender": (root / "blender-version.txt").read_text().strip(),
-              "ffmpeg": (root / "ffmpeg-version.txt").read_text().strip(),
-              "runner_python": (root / "runner-python-version.txt").read_text().strip()
-            },
-            "skills": {
-              "blender-production": "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8",
-              "character-rigging-animation": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
-              "json-contracts": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-              "python-engineering": "9b00e0bdf894237667b782234c10edcabdb8591c1c5e16258acdce2c6ebafcd",
-              "render-qa-delivery": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-              "security-supply-chain": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750"
-            },
-            "limitations": ["Procedural proof characters only", "No external assets", "No device test"]
+            "blender_tarball_sha256": pathlib.Path("evidence/blender-sha256.txt").read_text().strip(),
+            "blender_install_duration_seconds": int(pathlib.Path("evidence/install-duration-seconds.txt").read_text().strip()),
+            "ffmpeg_build_configuration": pathlib.Path("evidence/ffmpeg-buildconf.txt").read_text(),
+            "ffmpeg_license_classification": "Ubuntu FFmpeg GPL/libx264 build; CI media is a non-distributable test artifact",
+            "artifact_distribution": "test-artifact-not-distributable",
+            "limitations": ["No external assets", "No audio", "No device test"]
           }
           (root / "blender-ci-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          print(json.dumps(manifest, indent=2))
           PY
       - name: Create complete artifact inventory
+        if: success()
         run: |
           set -euo pipefail
-          python3 - <<'PY'
+          python3 - <<'PY' 2>&1 | tee evidence/artifact-inventory.log
           import hashlib, json, pathlib
           root = pathlib.Path("out")
           rows = []
@@ -141,43 +157,46 @@ jobs:
           name: blender-phase1-characters
           path: out/
           if-no-files-found: warn
+      - name: Upload phase 1 logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blender-phase1-evidence
+          path: evidence/
+          if-no-files-found: warn
 
   cycles:
     needs: [characters]
     if: needs.characters.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Install pinned Blender and FFmpeg
-        timeout-minutes: 20
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          set -euo pipefail
-          sudo apt-get update -y
-          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg
-          blender --version
-          ffmpeg -version | head -n 1
+      - name: Install official Blender 4.0.2 and Ubuntu FFmpeg
+        id: install_cycles
+        timeout-minutes: 25
+        run: bash scripts/blender/ci_install.sh base
       - name: Download phase 1 scene artifact
+        if: success()
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: blender-phase1-characters
           path: out/
       - name: Assert downloaded Blender scene exists
+        if: success()
         run: |
           set -euo pipefail
-          test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "CYCLES_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 31; }
-          mkdir -p out/cycles
-          blender --version | tee out/cycles/blender-version.txt
-          ffmpeg -version | head -n 1 | tee out/cycles/ffmpeg-version.txt
+          test -s out/characters.blend || { find out -maxdepth 4 -type f -print || true; echo "CYCLES_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 31; }
+          mkdir -p out/cycles evidence
+          echo "CYCLES_INPUT_SCENE_OK" | tee evidence/assert-cycles-input.log
       - name: Render Cycles CPU proof
+        if: success()
         run: |
           set -euo pipefail
-          PYTHONPATH=/usr/lib/python3/dist-packages blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee out/cycles/cycles-render.log
-          grep -q '^BLENDER_RENDER_OK$' out/cycles/cycles-render.log || { echo "CYCLES_RENDER_SUCCESS_SENTINEL_MISSING"; exit 51; }
-          if grep -q 'Traceback (most recent call last)' out/cycles/cycles-render.log; then echo "CYCLES_RENDER_TRACEBACK_DETECTED"; exit 52; fi
-          python3 - <<'PY'
+          "$BLENDER_BIN" -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee evidence/cycles-render.log
+          grep -q '^BLENDER_RENDER_OK$' evidence/cycles-render.log || { echo "CYCLES_RENDER_SUCCESS_SENTINEL_MISSING"; exit 51; }
+          if grep -q 'Traceback (most recent call last)' evidence/cycles-render.log; then echo "CYCLES_RENDER_TRACEBACK_DETECTED"; exit 52; fi
+          python3 - <<'PY' 2>&1 | tee evidence/cycles-frame-assertions.log
           import json, pathlib
           root = pathlib.Path("out/cycles")
           expected = [f"frame_{i:04d}.png" for i in range(1, 61)]
@@ -195,11 +214,12 @@ jobs:
           print("CYCLES_RENDER_OUTPUTS_OK:60_consecutive_nonempty_pngs+mp4")
           PY
       - name: Verify Cycles MP4
+        if: success()
         run: |
           set -euo pipefail
           test -s out/cycles/clip.mp4 || { echo "CYCLES_MP4_MISSING_BEFORE_VERIFY"; exit 53; }
-          python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json 2>&1 | tee out/cycles/verify-render.log
-          python3 - <<'PY'
+          python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json 2>&1 | tee evidence/cycles-verify-render.log
+          python3 - <<'PY' 2>&1 | tee evidence/cycles-verify-assertions.log
           import json, pathlib
           report = json.loads(pathlib.Path("out/cycles/video-verification.json").read_text())
           if report.get("status") != "passed" or not all(report.get("criteria", {}).values()) or report.get("decode_scan", {}).get("status") != "passed":
@@ -212,45 +232,48 @@ jobs:
           name: blender-phase2-cycles
           path: out/cycles/
           if-no-files-found: warn
+      - name: Upload Cycles logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blender-phase2-cycles-evidence
+          path: evidence/
+          if-no-files-found: warn
 
   eevee:
     needs: [characters]
     if: needs.characters.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Install pinned Blender, FFmpeg and software OpenGL
-        timeout-minutes: 20
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          set -euo pipefail
-          sudo apt-get update -y
-          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy xvfb libgl1-mesa-dri libegl1
-          blender --version
-          ffmpeg -version | head -n 1
+      - name: Install official Blender 4.0.2, Ubuntu FFmpeg and software OpenGL
+        id: install_eevee
+        timeout-minutes: 25
+        run: bash scripts/blender/ci_install.sh eevee
       - name: Download phase 1 scene artifact
+        if: success()
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: blender-phase1-characters
           path: out/
       - name: Assert downloaded Blender scene exists
+        if: success()
         run: |
           set -euo pipefail
-          test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "EEVEE_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 41; }
-          mkdir -p out/eevee
-          blender --version | tee out/eevee/blender-version.txt
-          ffmpeg -version | head -n 1 | tee out/eevee/ffmpeg-version.txt
+          test -s out/characters.blend || { find out -maxdepth 4 -type f -print || true; echo "EEVEE_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 41; }
+          mkdir -p out/eevee evidence
+          echo "EEVEE_INPUT_SCENE_OK" | tee evidence/assert-eevee-input.log
       - name: Render EEVEE with Mesa software context
+        if: success()
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -euo pipefail
-          PYTHONPATH=/usr/lib/python3/dist-packages LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee/eevee-render.log
-          grep -q '^BLENDER_RENDER_OK$' out/eevee/eevee-render.log || { echo "EEVEE_RENDER_SUCCESS_SENTINEL_MISSING"; exit 61; }
-          if grep -q 'Traceback (most recent call last)' out/eevee/eevee-render.log; then echo "EEVEE_RENDER_TRACEBACK_DETECTED"; exit 62; fi
-          python3 - <<'PY'
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a "$BLENDER_BIN" --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee evidence/eevee-render.log
+          grep -q '^BLENDER_RENDER_OK$' evidence/eevee-render.log || { echo "EEVEE_RENDER_SUCCESS_SENTINEL_MISSING"; exit 61; }
+          if grep -q 'Traceback (most recent call last)' evidence/eevee-render.log; then echo "EEVEE_RENDER_TRACEBACK_DETECTED"; exit 62; fi
+          python3 - <<'PY' 2>&1 | tee evidence/eevee-frame-assertions.log
           import json, pathlib
           root = pathlib.Path("out/eevee")
           expected = [f"frame_{i:04d}.png" for i in range(1, 61)]
@@ -268,11 +291,12 @@ jobs:
           print("EEVEE_RENDER_OUTPUTS_OK:60_consecutive_nonempty_pngs+mp4")
           PY
       - name: Verify EEVEE MP4
+        if: success()
         run: |
           set -euo pipefail
           test -s out/eevee/clip.mp4 || { echo "EEVEE_MP4_MISSING_BEFORE_VERIFY"; exit 63; }
-          python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json 2>&1 | tee out/eevee/verify-render.log
-          python3 - <<'PY'
+          python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json 2>&1 | tee evidence/eevee-verify-render.log
+          python3 - <<'PY' 2>&1 | tee evidence/eevee-verify-assertions.log
           import json, pathlib
           report = json.loads(pathlib.Path("out/eevee/video-verification.json").read_text())
           if report.get("status") != "passed" or not all(report.get("criteria", {}).values()) or report.get("decode_scan", {}).get("status") != "passed":
@@ -285,21 +309,42 @@ jobs:
           name: blender-phase2-eevee
           path: out/eevee/
           if-no-files-found: warn
+      - name: Upload EEVEE logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blender-phase2-eevee-evidence
+          path: evidence/
+          if-no-files-found: warn
 
   report:
     needs: [phase-0, characters, cycles, eevee]
     if: always()
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Download all phase artifacts for failure evidence
         if: always()
+        continue-on-error: true
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           pattern: blender-phase*
           path: evidence/
-          # Keep artifacts in separate named folders; avoids collisions between cycles and eevee evidence.
+      - name: Capture literal GitHub runner step errors
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          if gh run view "$GITHUB_RUN_ID" --log > evidence/github-actions-run.log 2> evidence/github-actions-run-download.stderr; then
+            echo "GITHUB_ACTIONS_RUN_LOG_CAPTURED" | tee evidence/github-actions-run-capture.log
+          else
+            cat evidence/github-actions-run-download.stderr | tee evidence/github-actions-run-capture.log
+          fi
       - name: Write final report without partial success claims
+        if: always()
         env:
           PHASE0: ${{ needs.phase-0.result }}
           CHARACTERS: ${{ needs.characters.result }}
@@ -310,53 +355,14 @@ jobs:
           SERVER_URL: ${{ github.server_url }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          mkdir -p reports
-          python3 - <<'PY'
-          import json, os, pathlib
-          results = {
-              "phase_0_governance": os.environ["PHASE0"],
-              "phase_1_characters_glb": os.environ["CHARACTERS"],
-              "phase_2_cycles_cpu": os.environ["CYCLES"],
-              "phase_2_eevee_software": os.environ["EEVEE"],
-          }
-          passed = all(value == "success" for value in results.values())
-          evidence_root = pathlib.Path("evidence")
-          failed_artifacts = set()
-          if results["phase_1_characters_glb"] != "success":
-              failed_artifacts.add("blender-phase1-characters")
-          if results["phase_2_cycles_cpu"] != "success":
-              failed_artifacts.add("blender-phase2-cycles")
-          if results["phase_2_eevee_software"] != "success":
-              failed_artifacts.add("blender-phase2-eevee")
-          failure_logs = []
-          if evidence_root.exists():
-              for path in sorted(evidence_root.rglob("*.log")):
-                  if not any(part in failed_artifacts for part in path.parts):
-                      continue
-                  try:
-                      content = path.read_text(errors="replace")
-                  except OSError as exc:
-                      content = f"LOG_READ_FAILED: {exc}"
-                  failure_logs.append({"path": str(path), "literal_output": content[-12000:]})
-          report = {
-              "schema_version": "1.0.0",
-              "overall_status": "passed" if passed else "failed",
-              "criteria": results,
-              "commit_sha": os.environ["COMMIT_SHA"],
-              "github_run_id": os.environ["RUN_ID"],
-              "workflow_run_url": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
-              "commit_url": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/commit/{os.environ["COMMIT_SHA"]}',
-              "limitations": ["No external GLB/models/images/videos", "No audio", "No Redmi device test", "CI render is a test artifact, not a production character library"],
-              "failure_evidence": failure_logs if failure_logs else (None if passed else "No matching failure log was present in downloaded artifacts; consult raw GitHub job logs.")
-          }
-          pathlib.Path("reports/blender-ci-report.json").write_text(json.dumps(report, indent=2)+"\n")
-          print(json.dumps(report, indent=2))
-          if not passed:
-              raise SystemExit("BLENDER_CI_NOT_ALL_PHASES_PASSED")
-          PY
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          set -o pipefail
+          python3 scripts/blender/write_ci_report.py 2>&1 | tee evidence/report-generation.log
+      - name: Upload final report and complete evidence
         if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: blender-final-report
-          path: reports/blender-ci-report.json
-          if-no-files-found: error
+          path: |
+            reports/blender-ci-report.json
+            evidence/
+          if-no-files-found: warn
