@@ -72,7 +72,7 @@ def validate(path: pathlib.Path):
         animation_results.append({"name": name, "duration_seconds": round(duration, 6)})
     names = [item["name"].lower() for item in animation_results]
     for prefix in ("ember", "mint"):
-        for clip in ("idle", "strike", "walk"):
+        for clip in ("idle", "gesture", "walk"):
             if not any(name.startswith(prefix) and clip in name for name in names):
                 raise ValueError(f"MISSING_CLIP:{prefix}_{clip}")
     result = {
