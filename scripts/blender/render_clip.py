@@ -34,7 +34,6 @@ def main():
     # Remove stale files so the frame-count assertion cannot pass on leftovers.
     for stale in frames.glob("frame_*.png"):
         stale.unlink()
-    scene.render.filepath = str(frames / "frame_####")
     scene.render.image_settings.color_mode = "RGB"
     if args.engine == "CYCLES":
         scene.cycles.device = "CPU"
@@ -59,11 +58,18 @@ def main():
 
     for frame in range(1, 61):
         scene.frame_set(frame)
+        # write_still does not expand frame markers in a manually driven loop.
+        # Give every render its final, explicit filename to prevent overwrites.
+        scene.render.filepath = str(frames / f"frame_{frame:04d}.png")
         bpy.ops.render.render(write_still=True)
 
+    expected_names = [f"frame_{frame:04d}.png" for frame in range(1, 61)]
     rendered_frames = sorted(frames.glob("frame_*.png"))
-    if len(rendered_frames) != 60:
-        raise RuntimeError(f"RENDER_FRAME_SEQUENCE_INVALID:expected=60:found={len(rendered_frames)}")
+    actual_names = [path.name for path in rendered_frames]
+    if actual_names != expected_names:
+        raise RuntimeError(
+            f"RENDER_FRAME_SEQUENCE_INVALID:expected={expected_names}:actual={actual_names}"
+        )
     empty_frames = [str(path) for path in rendered_frames if path.stat().st_size == 0]
     if empty_frames:
         raise RuntimeError(f"RENDER_EMPTY_FRAME_FILES:{empty_frames}")
