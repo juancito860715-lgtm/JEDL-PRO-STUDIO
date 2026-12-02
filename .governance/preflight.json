@@ -1,107 +1,116 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "procedural-clip-mechanism",
-  "task": "clip procedural de prueba desde JSON",
+  "task_id": "blender-clip-ci",
+  "task": "personajes y clip de prueba con Blender en GitHub Actions",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
-    "examples/procedural-clip/shots.json",
-    "examples/procedural-clip/shots.schema.json",
-    "scripts/render_procedural_clip.py",
-    "scripts/verify_procedural_clip.py",
-    "scripts/test_procedural_clip.py",
-    "scripts/run_procedural_clip_ci.py",
-    ".github/workflows/procedural-clip.yml",
-    "reports/procedural-clip.mp4",
-    "reports/procedural-clip-ffprobe.json",
-    "reports/procedural-clip-decode-scan.json",
-    "reports/procedural-clip-determinism.json",
-    "reports/procedural-clip-manifest.json",
-    "reports/procedural-clip-failure.json (solo si falla)"
+    "scripts/blender/make_characters.py",
+    "scripts/blender/validate_glb.py",
+    "scripts/blender/render_clip.py",
+    "scripts/blender/verify_render.py",
+    "examples/blender-clip/characters.schema.json",
+    "examples/blender-clip/scene.json",
+    ".github/workflows/blender-characters.yml",
+    "reports/blender-ci-report.json (generado en CI)",
+    "reports/blender-glb-verification.json (generado en CI)",
+    "reports/blender-video-verification.json (generado en CI)",
+    "reports/blender-ci-manifest.json (generado en CI)"
   ],
-  "risk_level": "low",
+  "risk_level": "medium",
   "tests_required": [
-    "Validación JSON Schema Draft 2020-12 antes de renderizar; additionalProperties=false",
-    "Rechazo de campos desconocidos y tiempos no enteros",
-    "Función pura frame(index) y hash estable al evaluar cuadros en orden inverso",
-    "Pruebas JSON válido/inválido, frame fuera de rango y determinismo",
-    "Reapertura con ffprobe JSON: resolución, fps, duración y número de cuadros",
-    "Escaneo completo ffmpeg -xerror -v error -i clip.mp4 -f null - con stderr vacío",
-    "SHA-256 del MP4 y manifiesto de versiones/comando/run/commit",
-    "No usar GLB ni descargar recursos externos; no ejecutar skills/pending-review"
+    "Ejecutar literalmente python scripts/skill_gate.py prepare --task-id blender-clip-ci --task \"personajes y clip de prueba con Blender en GitHub Actions\" y conservar su salida como evidencia",
+    "Verificar SHA-256 de las seis Skills core contra sus archivos reales",
+    "Ejecutar skill_gate.py validate con status approved y evidencia por Skill",
+    "Fase 1: Blender background smoke test; dos personajes diferenciados, armatures, skin weights y tres acciones nombradas por personaje",
+    "Validación independiente del contenedor GLB, skins, joints, animaciones, duraciones y SHA-256",
+    "Fase 2 solo después de Fase 1 aprobada: Cycles CPU, 1280x720, 30 fps, 60 cuadros",
+    "Fase 3: ffprobe JSON y escaneo completo de decodificación con stderr vacío",
+    "Fase 4: informe if always() con resultado y error literal por criterio",
+    "No descargar modelos, GLB, imágenes ni videos; no ejecutar skills/pending-review",
+    "No usar libx264 como salida distribuible; etiquetar artefactos de prueba si aparece en el runner"
+  ],
+  "risks": [
+    "La versión de Blender disponible en Ubuntu 24.04 debe fijarse y registrarse; no asumir que apt instala siempre la misma versión.",
+    "El Blender del paquete apt puede incorporar una versión de Python distinta a la de python3 del runner; bpy no debe instalarse con pip sin comprobar una rueda compatible.",
+    "La exportación glTF/GLB depende de la API de Blender fijada; las opciones deben ser explícitas y verificadas contra esa versión.",
+    "Cycles CPU puede superar el límite de tiempo o memoria del runner; reducir muestras y mantener resolución/fps de prueba.",
+    "Un GLB sintético de prueba valida la cadena técnica, no demuestra calidad artística ni sustituye personajes finales.",
+    "GitHub-hosted runners no garantizan GPU; esta prueba no debe depender de EEVEE ni de GPU.",
+    "El uso de un encoder con libx264 obliga a marcar el MP4 como artefacto de prueba no distribuible según la política indicada."
   ],
   "consulted_skills": [
+    {
+      "id": "blender-production",
+      "path": "skills/core/blender-production/SKILL.md",
+      "sha256": "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8",
+      "applied_guidance": "Preparar escenas, colecciones, materiales, rigs y acciones reutilizables; fijar Blender y validar en modo background con opciones explícitas de exportación.",
+      "applies_to": [
+        "scripts/blender/make_characters.py",
+        "scripts/blender/render_clip.py",
+        ".github/workflows/blender-characters.yml"
+      ],
+      "evidence_summary": "Skill completa consultada; sus requisitos de pipeline versionado, APIs bpy compatibles y smoke tests background gobiernan el flujo de Blender."
+    },
+    {
+      "id": "character-rigging-animation",
+      "path": "skills/core/character-rigging-animation/SKILL.md",
+      "sha256": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+      "applied_guidance": "Definir escala, ejes, jerarquía de huesos, pesos de piel y clips separados; validar deformación, nombres y duración de acciones antes de exportar.",
+      "applies_to": [
+        "scripts/blender/make_characters.py",
+        "scripts/blender/validate_glb.py"
+      ],
+      "evidence_summary": "Skill completa consultada; gobierna armatures, skinning, clips idle/strike/walk y comprobaciones independientes del GLB."
+    },
     {
       "id": "json-contracts",
       "path": "skills/core/json-contracts/SKILL.md",
       "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Definir un contrato JSON versionado con tipos, unidades y tiempos enteros; validar contra JSON Schema Draft 2020-12 y rechazar campos desconocidos antes de renderizar.",
+      "applied_guidance": "Versionar el contrato de escena, declarar campos y unidades, validar antes de ejecutar y rechazar campos desconocidos o tiempos ambiguos.",
       "applies_to": [
-        "examples/procedural-clip/shots.json",
-        "examples/procedural-clip/shots.schema.json",
-        "scripts/render_procedural_clip.py"
+        "examples/blender-clip/characters.schema.json",
+        "examples/blender-clip/scene.json",
+        "scripts/blender/make_characters.py"
       ],
-      "evidence_summary": "Skill leída completa desde la ruta core; el esquema fija propiedades y additionalProperties=false y el renderer valida antes de abrir FFmpeg."
+      "evidence_summary": "Skill completa consultada; gobierna el esquema de configuración y la validación previa del generador."
     },
     {
       "id": "python-engineering",
       "path": "skills/core/python-engineering/SKILL.md",
       "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
-      "applied_guidance": "Usar pathlib, anotaciones, funciones pequeñas, subprocess con argv y manejo explícito de errores; cubrir datos malformados y límites con tests.",
+      "applied_guidance": "Usar pathlib, funciones tipadas, dependencias justificadas, subprocess con argv y manejo explícito de errores y límites.",
       "applies_to": [
-        "scripts/render_procedural_clip.py",
-        "scripts/verify_procedural_clip.py",
-        "scripts/test_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py"
+        "scripts/blender/make_characters.py",
+        "scripts/blender/validate_glb.py",
+        "scripts/blender/render_clip.py",
+        "scripts/blender/verify_render.py"
       ],
-      "evidence_summary": "Skill leída completa; scripts tipados, procesos invocados con listas y tests de validación, límites y fallos."
-    },
-    {
-      "id": "procedural-animation",
-      "path": "skills/core/procedural-animation/SKILL.md",
-      "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
-      "applied_guidance": "Evaluar cada cuadro de forma determinista desde su índice y parámetros; fijar semilla, unidades temporales y easing declarado sin estado acumulado.",
-      "applies_to": [
-        "examples/procedural-clip/shots.json",
-        "scripts/render_procedural_clip.py",
-        "scripts/test_procedural_clip.py"
-      ],
-      "evidence_summary": "Skill leída completa; el cuadro es función pura del índice, BPM y semilla fija, con comparación de hashes en orden normal e inverso."
-    },
-    {
-      "id": "cinematography-editing",
-      "path": "skills/core/cinematography-editing/SKILL.md",
-      "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
-      "applied_guidance": "Separar dos planos con intención y límites de cuadro, corte en frame entero y paneo motivado con curva smoothstep explícita.",
-      "applies_to": [
-        "examples/procedural-clip/shots.json",
-        "scripts/render_procedural_clip.py"
-      ],
-      "evidence_summary": "Skill leída completa; dos shot IDs temporizados, composición wide/medium, corte exacto y paneo ease-in-out reproducible."
-    },
-    {
-      "id": "video-engineering",
-      "path": "skills/core/video-engineering/SKILL.md",
-      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "Usar fps racional y cuadros enteros, codificar por stdin RGB sin PNG intermedios y reabrir con ffprobe más escaneo de decodificación completo.",
-      "applies_to": [
-        "scripts/render_procedural_clip.py",
-        "scripts/verify_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py"
-      ],
-      "evidence_summary": "Skill leída completa; base temporal racional, FFmpeg stdin/argv, ffprobe y decode scan estricto."
+      "evidence_summary": "Skill completa consultada; gobierna los scripts, las rutas de salida, los códigos de retorno y las pruebas negativas."
     },
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
       "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Fijar criterios antes del render y entregar checksum, versiones, comando, run, commit, datos ffprobe, escaneo y limitaciones.",
+      "applied_guidance": "Definir criterios de aceptación antes del render, inspeccionar fotogramas representativos y reabrir MP4/GLB con verificadores independientes; entregar hashes y manifiesto.",
       "applies_to": [
-        "scripts/verify_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py",
-        "reports/procedural-clip-manifest.json"
+        "scripts/blender/validate_glb.py",
+        "scripts/blender/verify_render.py",
+        ".github/workflows/blender-characters.yml"
       ],
-      "evidence_summary": "Skill leída completa; validación posterior independiente y manifiesto con huella, herramientas y límites explícitos."
+      "evidence_summary": "Skill completa consultada; gobierna los controles de calidad y el manifiesto de versiones, parámetros, checksums y limitaciones."
+    },
+    {
+      "id": "security-supply-chain",
+      "path": "skills/core/security-supply-chain/SKILL.md",
+      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+      "applied_guidance": "Fijar acciones y herramientas, usar permisos mínimos, no descargar ni ejecutar código de terceros y verificar dependencias y procedencia.",
+      "applies_to": [
+        ".github/workflows/blender-characters.yml",
+        "scripts/blender/make_characters.py",
+        "scripts/blender/validate_glb.py"
+      ],
+      "evidence_summary": "Skill completa consultada; gobierna el runner, las dependencias, el aislamiento de CI y la procedencia de los artefactos."
     }
   ]
 }
