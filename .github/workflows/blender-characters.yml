@@ -57,11 +57,17 @@ jobs:
       - name: Runner diagnostics
         run: nproc && free -h && df -h
       - name: Install pinned Blender and FFmpeg
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update
+          set -euo pipefail
+          sudo apt-get update -y
           sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy
-          blender --version | tee out-blender-version.txt
-          ffmpeg -version | head -n 1 | tee out-ffmpeg-version.txt
+          mkdir -p out
+          blender --version | tee out/blender-version.txt
+          ffmpeg -version | head -n 1 | tee out/ffmpeg-version.txt
+          python3 --version | tee out/runner-python-version.txt
       - name: Generate two procedural skinned characters and GLB
         run: |
           mkdir -p out
@@ -71,6 +77,22 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/blender/validate_glb.py out/characters.glb --report out/glb-verification.json 2>&1 | tee out/glb-validation.log
+      - name: Assert and inventory phase 1 deliverables
+        run: |
+          set -euo pipefail
+          test -s out/characters.blend || { echo "PHASE1_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 21; }
+          test -s out/characters.glb || { echo "PHASE1_GLB_MISSING_OR_EMPTY:out/characters.glb"; exit 22; }
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path("out")
+          rows = []
+          for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name != "artifact-inventory.json"):
+              data = path.read_bytes()
+              rows.append({"path": path.relative_to(root).as_posix(), "size_bytes": len(data),
+                           "sha256": hashlib.sha256(data).hexdigest()})
+          (root / "artifact-inventory.json").write_text(json.dumps({"files": rows}, indent=2) + "\\n")
+          print(json.dumps(rows, indent=2))
+          PY
       - name: Write phase 1 manifest
         env:
           COMMIT_SHA: ${{ github.sha }}
@@ -90,6 +112,13 @@ jobs:
             "ffmpeg_version": subprocess.check_output(["ffmpeg", "-version"], text=True).splitlines()[0],
             "command": "PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/",
             "glb_sha256": sha(root / "characters.glb"),
+            "blend_sha256": sha(root / "characters.blend"),
+            "artifact_inventory": json.loads((root / "artifact-inventory.json").read_text()),
+            "tool_versions": {
+              "blender": (root / "blender-version.txt").read_text().strip(),
+              "ffmpeg": (root / "ffmpeg-version.txt").read_text().strip(),
+              "runner_python": (root / "runner-python-version.txt").read_text().strip()
+            },
             "skills": {
               "blender-production": "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8",
               "character-rigging-animation": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
@@ -107,10 +136,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: blender-phase1-characters
-          path: |
-            out/
-            out-blender-version.txt
-            out-ffmpeg-version.txt
+          path: out/
           if-no-files-found: warn
 
   cycles:
@@ -121,8 +147,12 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install pinned Blender and FFmpeg
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update
+          set -euo pipefail
+          sudo apt-get update -y
           sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg
           blender --version
           ffmpeg -version | head -n 1
@@ -131,6 +161,10 @@ jobs:
         with:
           name: blender-phase1-characters
           path: out/
+      - name: Assert downloaded Blender scene exists
+        run: |
+          set -euo pipefail
+          test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "CYCLES_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 31; }
       - name: Render Cycles CPU proof
         run: |
           set -o pipefail
@@ -152,8 +186,12 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install pinned Blender, FFmpeg and software OpenGL
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update
+          set -euo pipefail
+          sudo apt-get update -y
           sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy xvfb libgl1-mesa-dri libegl1
           blender --version
           ffmpeg -version | head -n 1
@@ -162,6 +200,10 @@ jobs:
         with:
           name: blender-phase1-characters
           path: out/
+      - name: Assert downloaded Blender scene exists
+        run: |
+          set -euo pipefail
+          test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "EEVEE_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 41; }
       - name: Render EEVEE with Mesa software context
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
