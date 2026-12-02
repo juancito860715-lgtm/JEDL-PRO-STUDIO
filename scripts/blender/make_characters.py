@@ -109,7 +109,7 @@ def build_rig(spec):
     bpy.context.view_layer.objects.active = rig
 
     actions = []
-    for action_name in ("idle", "strike", "walk"):
+    for action_name in ("idle", "gesture", "walk"):
         action = bpy.data.actions.new(f'{spec["id"]}_{action_name}')
         rig.animation_data_create()
         rig.animation_data.action = action
@@ -122,7 +122,7 @@ def build_rig(spec):
             if action_name == "idle":
                 rig.pose.bones["spine"].rotation_euler[1] = 0.035 * math.sin(frame*math.pi/14)
                 rig.pose.bones["head"].rotation_euler[1] = -0.02 * math.sin(frame*math.pi/14)
-            elif action_name == "strike":
+            elif action_name == "gesture":
                 pulse = math.sin((frame-1)/(ACTION_FRAMES-1)*math.pi)
                 rig.pose.bones["upper_arm.R"].rotation_euler[1] = -0.85*pulse
                 rig.pose.bones["forearm.R"].rotation_euler[1] = -0.45*pulse
