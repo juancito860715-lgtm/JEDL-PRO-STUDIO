@@ -117,6 +117,8 @@ def build_rig(spec):
             pose_bone.rotation_mode = "XYZ"
         for frame in (1, 15, ACTION_FRAMES):
             bpy.context.scene.frame_set(frame)
+            for pose_bone in rig.pose.bones:
+                pose_bone.rotation_euler = (0.0, 0.0, 0.0)
             if action_name == "idle":
                 rig.pose.bones["spine"].rotation_euler[1] = 0.035 * math.sin(frame*math.pi/14)
                 rig.pose.bones["head"].rotation_euler[1] = -0.02 * math.sin(frame*math.pi/14)
@@ -156,6 +158,8 @@ def setup_scene():
     scene.render.fps = FPS
     scene.frame_start, scene.frame_end = 1, 60
     scene.render.image_settings.file_format = "PNG"
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("ProceduralWorld")
     scene.world.color = (0.025, 0.035, 0.08)
     floor_mat = material("Stage_Navy", (0.025, 0.045, 0.10, 1), roughness=0.9)
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -0.03))
@@ -215,6 +219,11 @@ def main():
     if missing_options:
         raise RuntimeError(f"GLTF_EXPORT_OPTIONS_UNAVAILABLE:{missing_options}")
     bpy.ops.export_scene.gltf(**export_options)
+    # Keep the .blend preview neutral; the GLB already contains the three exported NLA clips.
+    for rig_obj in (bpy.data.objects["EMBER_RIG"], bpy.data.objects["MINT_RIG"]):
+        if rig_obj.animation_data:
+            for track in rig_obj.animation_data.nla_tracks:
+                track.mute = True
     bpy.ops.object.select_all(action="DESELECT")
     bpy.ops.wm.save_as_mainfile(filepath=str(out / "characters.blend"))
     report = {
