@@ -1,89 +1,107 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hito-5-review-fixes-h1-h2-m3-m6",
-  "task": "Corregir escaneo de decodificación fail-closed, validar CFR con avg_frame_rate/recuento/timestamps, probar audio ausente y codec incorrecto, eliminar la restauración circular de preflight, recuperar Skills de PlayCanvas/PixiJS y dejar los flags FFmpeg por plataforma pendientes hasta verificar la versión fijada.",
+  "task_id": "procedural-clip-mechanism",
+  "task": "clip procedural de prueba desde JSON",
   "status": "approved",
-  "exception_reason": "Desviación de secuencia declarada: la inspección de solo lectura de código fuente para identificar el alcance exacto de H1/H2/M4/M5/M6 ocurrió antes de completar este nuevo registro. No se ejecutó ni modificó código del proyecto antes de registrar esta aprobación. GitHub Actions recomputa el borrador en RUNNER_TEMP y valida el archivo aprobado sin sobrescribirlo ni restaurarlo; esto verifica hashes y evidencia, pero la aprobación de alcance sigue siendo una decisión registrada para revisión humana.",
+  "exception_reason": "",
   "intended_changes": [
-    "src/adapters/media/ffmpeg.js",
-    "tests/adapters/media-pipeline.test.js",
-    "scripts/skill_gate.py",
-    ".github/workflows/project-core.yml",
-    "docs/architecture/ENGINE_DECISION_RECORD.md",
-    ".governance/preflight.json",
-    ".governance/skill-audit.json"
+    "examples/procedural-clip/shots.json",
+    "examples/procedural-clip/shots.schema.json",
+    "scripts/render_procedural_clip.py",
+    "scripts/verify_procedural_clip.py",
+    "scripts/test_procedural_clip.py",
+    "scripts/run_procedural_clip_ci.py",
+    ".github/workflows/procedural-clip.yml",
+    "reports/procedural-clip.mp4",
+    "reports/procedural-clip-ffprobe.json",
+    "reports/procedural-clip-decode-scan.json",
+    "reports/procedural-clip-determinism.json",
+    "reports/procedural-clip-manifest.json",
+    "reports/procedural-clip-failure.json (solo si falla)"
   ],
-  "risk_level": "high",
+  "risk_level": "low",
   "tests_required": [
-    "Prueba negativa de escaneo: stderr no vacío con exitCode 0 y argv contiene -xerror",
-    "Validación de r_frame_rate y avg_frame_rate exactos",
-    "Validación de nb_read_frames y lista de timestamps frente al recuento esperado de cuadros",
-    "Pruebas negativas de cadencia variable y timestamp ausente",
-    "Pruebas de audio ausente con requireAudio=true y codec distinto de AAC",
-    "Skill gate prepara borrador en RUNNER_TEMP sin alterar preflight aprobado y valida hashes/evidencia",
-    "npm run check y npm test; sintaxis Python/JSON",
-    "No instalar dependencias de runtime ni binarios; no afirmar compatibilidad de encoders no compilados"
+    "Validación JSON Schema Draft 2020-12 antes de renderizar; additionalProperties=false",
+    "Rechazo de campos desconocidos y tiempos no enteros",
+    "Función pura frame(index) y hash estable al evaluar cuadros en orden inverso",
+    "Pruebas JSON válido/inválido, frame fuera de rango y determinismo",
+    "Reapertura con ffprobe JSON: resolución, fps, duración y número de cuadros",
+    "Escaneo completo ffmpeg -xerror -v error -i clip.mp4 -f null - con stderr vacío",
+    "SHA-256 del MP4 y manifiesto de versiones/comando/run/commit",
+    "No usar GLB ni descargar recursos externos; no ejecutar skills/pending-review"
   ],
   "consulted_skills": [
     {
-      "id": "security-supply-chain",
-      "path": "skills/core/security-supply-chain/SKILL.md",
-      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
-      "applied_guidance": "Conservar el perfil de dependencias mínimo, revisar los límites de seguridad del proceso multimedia y no introducir binarios ni componentes sin verificar.",
+      "id": "json-contracts",
+      "path": "skills/core/json-contracts/SKILL.md",
+      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
+      "applied_guidance": "Definir un contrato JSON versionado con tipos, unidades y tiempos enteros; validar contra JSON Schema Draft 2020-12 y rechazar campos desconocidos antes de renderizar.",
       "applies_to": [
-        "src/adapters/media/ffmpeg.js",
-        "docs/architecture/ENGINE_DECISION_RECORD.md",
-        ".github/workflows/project-core.yml"
+        "examples/procedural-clip/shots.json",
+        "examples/procedural-clip/shots.schema.json",
+        "scripts/render_procedural_clip.py"
       ],
-      "evidence_summary": "Skill core leído completo; aplicado a la integridad del escaneo, el puente de host y las afirmaciones de compatibilidad/licencia."
+      "evidence_summary": "Skill leída completa desde la ruta core; el esquema fija propiedades y additionalProperties=false y el renderer valida antes de abrir FFmpeg."
+    },
+    {
+      "id": "python-engineering",
+      "path": "skills/core/python-engineering/SKILL.md",
+      "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
+      "applied_guidance": "Usar pathlib, anotaciones, funciones pequeñas, subprocess con argv y manejo explícito de errores; cubrir datos malformados y límites con tests.",
+      "applies_to": [
+        "scripts/render_procedural_clip.py",
+        "scripts/verify_procedural_clip.py",
+        "scripts/test_procedural_clip.py",
+        "scripts/run_procedural_clip_ci.py"
+      ],
+      "evidence_summary": "Skill leída completa; scripts tipados, procesos invocados con listas y tests de validación, límites y fallos."
+    },
+    {
+      "id": "procedural-animation",
+      "path": "skills/core/procedural-animation/SKILL.md",
+      "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
+      "applied_guidance": "Evaluar cada cuadro de forma determinista desde su índice y parámetros; fijar semilla, unidades temporales y easing declarado sin estado acumulado.",
+      "applies_to": [
+        "examples/procedural-clip/shots.json",
+        "scripts/render_procedural_clip.py",
+        "scripts/test_procedural_clip.py"
+      ],
+      "evidence_summary": "Skill leída completa; el cuadro es función pura del índice, BPM y semilla fija, con comparación de hashes en orden normal e inverso."
+    },
+    {
+      "id": "cinematography-editing",
+      "path": "skills/core/cinematography-editing/SKILL.md",
+      "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
+      "applied_guidance": "Separar dos planos con intención y límites de cuadro, corte en frame entero y paneo motivado con curva smoothstep explícita.",
+      "applies_to": [
+        "examples/procedural-clip/shots.json",
+        "scripts/render_procedural_clip.py"
+      ],
+      "evidence_summary": "Skill leída completa; dos shot IDs temporizados, composición wide/medium, corte exacto y paneo ease-in-out reproducible."
     },
     {
       "id": "video-engineering",
       "path": "skills/core/video-engineering/SKILL.md",
       "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "Usar timebase racional, comprobar tasa media, recuento de cuadros y timestamps reales, y exigir un escaneo de decodificación completo con errores tratados como fallo.",
+      "applied_guidance": "Usar fps racional y cuadros enteros, codificar por stdin RGB sin PNG intermedios y reabrir con ffprobe más escaneo de decodificación completo.",
       "applies_to": [
-        "src/adapters/media/ffmpeg.js",
-        "tests/adapters/media-pipeline.test.js",
-        "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
+        "scripts/render_procedural_clip.py",
+        "scripts/verify_procedural_clip.py",
+        "scripts/run_procedural_clip_ci.py"
       ],
-      "evidence_summary": "Skill core leído completo; gobierna la validación CFR y el escaneo estricto de decodificación."
+      "evidence_summary": "Skill leída completa; base temporal racional, FFmpeg stdin/argv, ffprobe y decode scan estricto."
     },
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
       "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "No declarar integridad de entrega sin comprobar metadatos, número de cuadros, timestamps, decodificación y evidencia reproducible.",
+      "applied_guidance": "Fijar criterios antes del render y entregar checksum, versiones, comando, run, commit, datos ffprobe, escaneo y limitaciones.",
       "applies_to": [
-        "src/adapters/media/ffmpeg.js",
-        "tests/adapters/media-pipeline.test.js",
-        "docs/architecture/AUDIOVISUAL_ACCEPTANCE.md"
+        "scripts/verify_procedural_clip.py",
+        "scripts/run_procedural_clip_ci.py",
+        "reports/procedural-clip-manifest.json"
       ],
-      "evidence_summary": "Skill core leído completo; aplicado a los criterios medibles de aceptación y pruebas negativas."
-    },
-    {
-      "id": "playcanvas-engine-reference",
-      "path": "skills/imported/playcanvas-engine/SKILL.md",
-      "sha256": "7f3aac9ca67963e6adf5831ecead1f582f31ac45d2d240ae4dacf4ae111cbfbe",
-      "applied_guidance": "Mantener PlayCanvas como runtime 3D seleccionado sin inferir compatibilidad móvil; exigir versión exacta, rig real y validación en dispositivo.",
-      "applies_to": [
-        ".governance/preflight.json",
-        ".governance/skill-audit.json",
-        "docs/architecture/ENGINE_DECISION_RECORD.md"
-      ],
-      "evidence_summary": "Skill importada oficial leída completa; recuperada como evidencia de la decisión de motor y sus límites."
-    },
-    {
-      "id": "pixijs-engine-reference",
-      "path": "skills/imported/pixijs/SKILL.md",
-      "sha256": "b7341900a53f32373a460691dffe080c60db7226db54081fbcc986be56f65d1a",
-      "applied_guidance": "Mantener PixiJS en el ámbito 2D/2.5D, separado de PlayCanvas, y documentar el alcance real de su adapter.",
-      "applies_to": [
-        ".governance/preflight.json",
-        ".governance/skill-audit.json",
-        "docs/architecture/ENGINE_DECISION_RECORD.md"
-      ],
-      "evidence_summary": "Skill importada oficial leída completa; recuperada en la evidencia task-specific que faltaba en #16."
+      "evidence_summary": "Skill leída completa; validación posterior independiente y manifiesto con huella, herramientas y límites explícitos."
     }
   ]
 }

@@ -1,0 +1,33 @@
+name: Procedural clip mechanism
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".governance/preflight.json"
+      - ".github/workflows/procedural-clip.yml"
+      - "examples/procedural-clip/**"
+      - "scripts/render_procedural_clip.py"
+      - "scripts/verify_procedural_clip.py"
+      - "scripts/test_procedural_clip.py"
+      - "scripts/run_procedural_clip_ci.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install preflight validator dependency
+        run: python -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
+      - name: Execute requested Skill gate prepare command
+        shell: bash
+        run: |
+          cp .governance/preflight.json "$RUNNER_TEMP/preflight-approved.json"
+          python scripts/skill_gate.py prepare --task-id procedural-clip-mechanism --task "clip procedural de prueba desde JSON"
+          cp "$RUNNER_TEMP/preflight-approved.json" .governance/preflight.json
+          python scripts/skill_gate.py validate
