@@ -35,7 +35,11 @@
     "Cycles y EEVEE: comprobar characters.blend inmediatamente después de descargarlo y fallar con error identificable antes de arrancar Blender",
     "Registrar versiones reales de Blender, FFmpeg y Python en los manifiestos de cada job",
     "Instalación apt no interactiva con DEBIAN_FRONTEND=noninteractive y timeout de 20 minutos",
-    "Documentar la ampliación de gobernanza: EEVEE por software es una ruta CI opcional y experimental; no es dependencia del producto ni se presupone disponible en Redmi Note 10."
+    "Documentar la ampliación de gobernanza: EEVEE por software es una ruta CI opcional y experimental; no es dependencia del producto ni se presupone disponible en Redmi Note 10.",
+    "Render Blender debe producir exactamente 60 PNG no vacíos con patrón frame_#### antes de invocar FFmpeg",
+    "El render debe activar NLA de forma explícita: EMBER_gesture y MINT_walk; ningún personaje puede quedar con todas sus pistas silenciadas",
+    "Verificar que los clips de acción cubran los 60 cuadros de la prueba de 2 segundos",
+    "Guardar logs de render/verificación y versiones de Blender/FFmpeg dentro del artefacto específico de cada motor"
   ],
   "risks": [
     "La versión de Blender disponible en Ubuntu 24.04 debe fijarse y registrarse; no asumir que apt instala siempre la misma versión.",
@@ -45,7 +49,10 @@
     "Un GLB sintético de prueba valida la cadena técnica, no demuestra calidad artística ni sustituye personajes finales.",
     "GitHub-hosted runners no garantizan GPU; Cycles se prueba por CPU. EEVEE se añade expresamente como ruta experimental con Mesa software OpenGL/Xvfb, no como dependencia de la aplicación distribuida.",
     "El uso de un encoder con libx264 obliga a marcar el MP4 como artefacto de prueba no distribuible según la política indicada.",
-    "EEVEE por software depende de Mesa, Xvfb y compatibilidad OpenGL del runner; su prueba es experimental y no demuestra disponibilidad en Android."
+    "EEVEE por software depende de Mesa, Xvfb y compatibilidad OpenGL del runner; su prueba es experimental y no demuestra disponibilidad en Android.",
+    "La primera ejecución confirmó que Blender renderizaba cuadros pero sobrescribía frame_.png porque filepath no incluía marcadores ####; FFmpeg esperaba frame_%04d.png y no encontró secuencia.",
+    "Las pistas NLA se guardaban silenciadas en characters.blend; el renderer debe habilitar una acción explícita por personaje y verificar su presencia.",
+    "Los logs y versiones deben residir dentro de los directorios subidos como artefactos para que el informe if: always() pueda conservar evidencia literal."
   ],
   "consulted_skills": [
     {
@@ -119,6 +126,18 @@
         "scripts/blender/validate_glb.py"
       ],
       "evidence_summary": "Skill completa consultada; gobierna el runner, las dependencias, el aislamiento de CI y la procedencia de los artefactos."
+    }
+  ],
+  "change_log": [
+    {
+      "date": "2026-12-02",
+      "change": "Diagnóstico basado en run 46803551418: Cycles y EEVEE completaron las llamadas de render, pero ambas escribieron repetidamente frames/frame_.png; FFmpeg buscó frames/frame_%04d.png y terminó con FFMPEG_EXIT_254. El fallo de ffprobe fue consecuencia de que clip.mp4 no llegó a generarse.",
+      "evidence": "Job logs 143196236861 y 143196236982; Blender 'Saved: .../frame_.png' repetido y FFMPEG_EXIT_254."
+    },
+    {
+      "date": "2026-12-02",
+      "change": "Corrección propuesta: filepath frame_####, conteo estricto de 60 PNG, limpieza de frames antiguos, NLA activa para dos acciones de personajes y clips de 60 cuadros.",
+      "evidence": "scripts/blender/render_clip.py; scripts/blender/make_characters.py"
     }
   ]
 }
