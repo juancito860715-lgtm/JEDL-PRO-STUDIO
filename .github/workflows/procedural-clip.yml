@@ -9,7 +9,6 @@ on:
       - "scripts/render_procedural_clip.py"
       - "scripts/verify_procedural_clip.py"
       - "scripts/test_procedural_clip.py"
-      - "scripts/run_procedural_clip_ci.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +27,6 @@ jobs:
         shell: bash
         run: |
           cp .governance/preflight.json "$RUNNER_TEMP/preflight-approved.json"
-          python scripts/skill_gate.py prepare --task-id procedural-clip-mechanism --task "clip procedural de prueba desde JSON"
+          python scripts/skill_gate.py prepare --task-id procedural-clip-3s-implementation --task "Implementar video procedural de 3 segundos desde JSON con Pillow y FFmpeg, validación y QA"
           cp "$RUNNER_TEMP/preflight-approved.json" .governance/preflight.json
           python scripts/skill_gate.py validate

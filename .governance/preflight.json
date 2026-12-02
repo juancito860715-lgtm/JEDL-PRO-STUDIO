@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "procedural-clip-mechanism",
-  "task": "clip procedural de prueba desde JSON",
+  "task_id": "procedural-clip-3s-implementation",
+  "task": "Implementar video procedural de 3 segundos desde JSON con Pillow y FFmpeg, validación y QA",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
@@ -10,98 +10,98 @@
     "scripts/render_procedural_clip.py",
     "scripts/verify_procedural_clip.py",
     "scripts/test_procedural_clip.py",
-    "scripts/run_procedural_clip_ci.py",
     ".github/workflows/procedural-clip.yml",
-    "reports/procedural-clip.mp4",
+    "reports/procedural-clip.mp4 (artefacto CI)",
     "reports/procedural-clip-ffprobe.json",
     "reports/procedural-clip-decode-scan.json",
     "reports/procedural-clip-determinism.json",
+    "reports/procedural-clip-contact-sheet.png",
     "reports/procedural-clip-manifest.json",
     "reports/procedural-clip-failure.json (solo si falla)"
   ],
   "risk_level": "low",
   "tests_required": [
-    "Validación JSON Schema Draft 2020-12 antes de renderizar; additionalProperties=false",
-    "Rechazo de campos desconocidos y tiempos no enteros",
-    "Función pura frame(index) y hash estable al evaluar cuadros en orden inverso",
-    "Pruebas JSON válido/inválido, frame fuera de rango y determinismo",
-    "Reapertura con ffprobe JSON: resolución, fps, duración y número de cuadros",
-    "Escaneo completo ffmpeg -xerror -v error -i clip.mp4 -f null - con stderr vacío",
-    "SHA-256 del MP4 y manifiesto de versiones/comando/run/commit",
-    "No usar GLB ni descargar recursos externos; no ejecutar skills/pending-review"
+    "JSON Schema Draft 2020-12 previo a renderizar; additionalProperties=false",
+    "Rechazo de propiedades desconocidas, tiempos no enteros y cuadro fuera de rango",
+    "72 cuadros a 24/1 y duración exacta de 3 segundos",
+    "Determinismo de 10 cuadros al evaluarlos en orden normal e inverso",
+    "Hash estable entre ejecuciones independientes",
+    "MP4 reabierto con ffprobe JSON: 1280x720, 24/1, 72 cuadros y 3.0 s",
+    "ffmpeg -xerror -v error -i clip.mp4 -f null - con código 0 y stderr vacío",
+    "SHA-256, versiones, comando, run ID, commit SHA y estado distributable",
+    "No descargar recursos visuales ni usar GLB; no ejecutar skills/pending-review"
   ],
   "consulted_skills": [
     {
       "id": "json-contracts",
       "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Definir un contrato JSON versionado con tipos, unidades y tiempos enteros; validar contra JSON Schema Draft 2020-12 y rechazar campos desconocidos antes de renderizar.",
+      "sha256": "09e1358aa68bf0883ccd74e6d6f5fe322f3f604bbfdb0af6e53638d95d29f84d",
+      "applied_guidance": "Tratar el guion como contrato versionado; validar JSON Schema 2020-12 antes de renderizar y rechazar propiedades adicionales y tiempos fraccionarios.",
       "applies_to": [
         "examples/procedural-clip/shots.json",
         "examples/procedural-clip/shots.schema.json",
         "scripts/render_procedural_clip.py"
       ],
-      "evidence_summary": "Skill leída completa desde la ruta core; el esquema fija propiedades y additionalProperties=false y el renderer valida antes de abrir FFmpeg."
+      "evidence_summary": "Se leyó el documento completo. El esquema declara tipos, unidades, rangos y additionalProperties=false; el renderer valida antes de iniciar FFmpeg."
     },
     {
       "id": "python-engineering",
       "path": "skills/core/python-engineering/SKILL.md",
-      "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
-      "applied_guidance": "Usar pathlib, anotaciones, funciones pequeñas, subprocess con argv y manejo explícito de errores; cubrir datos malformados y límites con tests.",
+      "sha256": "3ff56a82361b815d3d47080a8e2ff60893943a8cf4e07cd68f86253f2077eb10",
+      "applied_guidance": "Usar funciones pequeñas tipadas, pathlib, context managers, argv en listas, códigos de salida claros y tests de entradas malformadas y límites.",
       "applies_to": [
         "scripts/render_procedural_clip.py",
         "scripts/verify_procedural_clip.py",
-        "scripts/test_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py"
+        "scripts/test_procedural_clip.py"
       ],
-      "evidence_summary": "Skill leída completa; scripts tipados, procesos invocados con listas y tests de validación, límites y fallos."
+      "evidence_summary": "Se leyó el documento completo. Los procesos externos usan listas de argumentos, los archivos se gestionan con pathlib y se cubren errores y límites."
     },
     {
       "id": "procedural-animation",
       "path": "skills/core/procedural-animation/SKILL.md",
-      "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
-      "applied_guidance": "Evaluar cada cuadro de forma determinista desde su índice y parámetros; fijar semilla, unidades temporales y easing declarado sin estado acumulado.",
+      "sha256": "dc93682ad2d1b54d42e42f2a606809f0c722a1d27a9165d748303dcbec3062f3",
+      "applied_guidance": "Separar intención, parámetros y renderer; evaluar cada cuadro de forma determinista desde su índice y usar semilla fija sin estado temporal acumulado.",
       "applies_to": [
         "examples/procedural-clip/shots.json",
         "scripts/render_procedural_clip.py",
         "scripts/test_procedural_clip.py"
       ],
-      "evidence_summary": "Skill leída completa; el cuadro es función pura del índice, BPM y semilla fija, con comparación de hashes en orden normal e inverso."
+      "evidence_summary": "Se leyó el documento completo. render_frame(index) calcula poses y cámara directamente a partir del índice y los parámetros del guion."
     },
     {
       "id": "cinematography-editing",
       "path": "skills/core/cinematography-editing/SKILL.md",
-      "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
-      "applied_guidance": "Separar dos planos con intención y límites de cuadro, corte en frame entero y paneo motivado con curva smoothstep explícita.",
+      "sha256": "96d4d28d40cbbb0fd18be741d631140a90c15c1240b10e53b1e0e250eefb1088",
+      "applied_guidance": "Planificar dos coberturas distintas, corte en límite de cuadro entero y paneo motivado con aceleración/deceleración easing declarada.",
       "applies_to": [
         "examples/procedural-clip/shots.json",
         "scripts/render_procedural_clip.py"
       ],
-      "evidence_summary": "Skill leída completa; dos shot IDs temporizados, composición wide/medium, corte exacto y paneo ease-in-out reproducible."
+      "evidence_summary": "Se leyó el documento completo. El primer plano es abierto con paneo lateral y el segundo es un plano medio cerrado con corte exacto en el cuadro 36."
     },
     {
       "id": "video-engineering",
       "path": "skills/core/video-engineering/SKILL.md",
-      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "Usar fps racional y cuadros enteros, codificar por stdin RGB sin PNG intermedios y reabrir con ffprobe más escaneo de decodificación completo.",
+      "sha256": "a2b92040c7c7706e9775b22f0b8c2a5fc34a472bc607a36e5c1959b304e46761",
+      "applied_guidance": "Fijar timebase racional 24/1 y 72 cuadros; enviar RGB crudo por stdin y reabrir con ffprobe, comprobando metadatos y decodificación completa.",
       "applies_to": [
         "scripts/render_procedural_clip.py",
         "scripts/verify_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py"
+        ".github/workflows/procedural-clip.yml"
       ],
-      "evidence_summary": "Skill leída completa; base temporal racional, FFmpeg stdin/argv, ffprobe y decode scan estricto."
+      "evidence_summary": "Se leyó el documento completo. El render no escribe PNG intermedios; verificación independiente comprueba duración, dimensiones, fps, cuadros y scan."
     },
     {
       "id": "render-qa-delivery",
       "path": "skills/core/render-qa-delivery/SKILL.md",
-      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Fijar criterios antes del render y entregar checksum, versiones, comando, run, commit, datos ffprobe, escaneo y limitaciones.",
+      "sha256": "a24df074053bc4545e6610ed5c0ae8ee527929ad1a3cc09f24bff81edbeeb988",
+      "applied_guidance": "Definir criterios antes del render, inspeccionar cuadros representativos, reabrir el MP4 y entregar checksum, versiones, configuración y limitaciones.",
       "applies_to": [
         "scripts/verify_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py",
+        "scripts/test_procedural_clip.py",
         "reports/procedural-clip-manifest.json"
       ],
-      "evidence_summary": "Skill leída completa; validación posterior independiente y manifiesto con huella, herramientas y límites explícitos."
+      "evidence_summary": "Se leyó el documento completo. El pipeline guarda ffprobe, escaneo, hashes, manifiesto y hoja de contacto para revisión visual."
     }
   ]
 }
