@@ -15,7 +15,8 @@
     "reports/blender-ci-report.json (generado en CI)",
     "reports/blender-glb-verification.json (generado en CI)",
     "reports/blender-video-verification.json (generado en CI)",
-    "reports/blender-ci-manifest.json (generado en CI)"
+    "reports/blender-ci-manifest.json (generado en CI)",
+    "out/artifact-inventory.json (generado en CI con ruta, tamaño y SHA-256)"
   ],
   "risk_level": "medium",
   "tests_required": [
@@ -28,7 +29,13 @@
     "Fase 3: ffprobe JSON y escaneo completo de decodificación con stderr vacío",
     "Fase 4: informe if always() con resultado y error literal por criterio",
     "No descargar modelos, GLB, imágenes ni videos; no ejecutar skills/pending-review",
-    "No usar libx264 como salida distribuible; etiquetar artefactos de prueba si aparece en el runner"
+    "No usar libx264 como salida distribuible; etiquetar artefactos de prueba si aparece en el runner",
+    "Fase 1: exigir characters.blend y characters.glb existentes y no vacíos antes de publicar el artefacto",
+    "Registrar inventario completo de archivos del artefacto con tamaños y SHA-256",
+    "Cycles y EEVEE: comprobar characters.blend inmediatamente después de descargarlo y fallar con error identificable antes de arrancar Blender",
+    "Registrar versiones reales de Blender, FFmpeg y Python en los manifiestos de cada job",
+    "Instalación apt no interactiva con DEBIAN_FRONTEND=noninteractive y timeout de 20 minutos",
+    "Documentar la ampliación de gobernanza: EEVEE por software es una ruta CI opcional y experimental; no es dependencia del producto ni se presupone disponible en Redmi Note 10."
   ],
   "risks": [
     "La versión de Blender disponible en Ubuntu 24.04 debe fijarse y registrarse; no asumir que apt instala siempre la misma versión.",
@@ -36,8 +43,9 @@
     "La exportación glTF/GLB depende de la API de Blender fijada; las opciones deben ser explícitas y verificadas contra esa versión.",
     "Cycles CPU puede superar el límite de tiempo o memoria del runner; reducir muestras y mantener resolución/fps de prueba.",
     "Un GLB sintético de prueba valida la cadena técnica, no demuestra calidad artística ni sustituye personajes finales.",
-    "GitHub-hosted runners no garantizan GPU; esta prueba no debe depender de EEVEE ni de GPU.",
-    "El uso de un encoder con libx264 obliga a marcar el MP4 como artefacto de prueba no distribuible según la política indicada."
+    "GitHub-hosted runners no garantizan GPU; Cycles se prueba por CPU. EEVEE se añade expresamente como ruta experimental con Mesa software OpenGL/Xvfb, no como dependencia de la aplicación distribuida.",
+    "El uso de un encoder con libx264 obliga a marcar el MP4 como artefacto de prueba no distribuible según la política indicada.",
+    "EEVEE por software depende de Mesa, Xvfb y compatibilidad OpenGL del runner; su prueba es experimental y no demuestra disponibilidad en Android."
   ],
   "consulted_skills": [
     {
