@@ -77,22 +77,11 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/blender/validate_glb.py out/characters.glb --report out/glb-verification.json 2>&1 | tee out/glb-validation.log
-      - name: Assert and inventory phase 1 deliverables
+      - name: Assert phase 1 deliverables
         run: |
           set -euo pipefail
           test -s out/characters.blend || { echo "PHASE1_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 21; }
           test -s out/characters.glb || { echo "PHASE1_GLB_MISSING_OR_EMPTY:out/characters.glb"; exit 22; }
-          python3 - <<'PY'
-          import hashlib, json, pathlib
-          root = pathlib.Path("out")
-          rows = []
-          for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name != "artifact-inventory.json"):
-              data = path.read_bytes()
-              rows.append({"path": path.relative_to(root).as_posix(), "size_bytes": len(data),
-                           "sha256": hashlib.sha256(data).hexdigest()})
-          (root / "artifact-inventory.json").write_text(json.dumps({"files": rows}, indent=2) + "\\n")
-          print(json.dumps(rows, indent=2))
-          PY
       - name: Write phase 1 manifest
         env:
           COMMIT_SHA: ${{ github.sha }}
@@ -113,7 +102,7 @@ jobs:
             "command": "PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/",
             "glb_sha256": sha(root / "characters.glb"),
             "blend_sha256": sha(root / "characters.blend"),
-            "artifact_inventory": json.loads((root / "artifact-inventory.json").read_text()),
+            "artifact_inventory_file": "artifact-inventory.json",
             "tool_versions": {
               "blender": (root / "blender-version.txt").read_text().strip(),
               "ffmpeg": (root / "ffmpeg-version.txt").read_text().strip(),
@@ -130,6 +119,20 @@ jobs:
             "limitations": ["Procedural proof characters only", "No external assets", "No device test"]
           }
           (root / "blender-ci-manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n")
+          PY
+      - name: Create complete artifact inventory
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path("out")
+          rows = []
+          for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name != "artifact-inventory.json"):
+              data = path.read_bytes()
+              rows.append({"path": path.relative_to(root).as_posix(), "size_bytes": len(data),
+                           "sha256": hashlib.sha256(data).hexdigest()})
+          (root / "artifact-inventory.json").write_text(json.dumps({"files": rows}, indent=2) + "\\n")
+          print(json.dumps({"files": rows}, indent=2))
           PY
       - name: Upload phase 1 evidence
         if: always()
