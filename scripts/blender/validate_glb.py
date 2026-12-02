@@ -51,6 +51,12 @@ def validate(path: pathlib.Path):
         raise ValueError(f"EXPECTED_TWO_SKINS:found={len(skins)}")
     if len(skinned_nodes) < 2:
         raise ValueError(f"EXPECTED_TWO_SKINNED_MESH_NODES:found={len(skinned_nodes)}")
+    for node in skinned_nodes:
+        mesh = meshes[node["mesh"]]
+        for primitive in mesh.get("primitives", []):
+            attributes = primitive.get("attributes", {})
+            if "JOINTS_0" not in attributes or "WEIGHTS_0" not in attributes:
+                raise ValueError(f"SKIN_VERTEX_ATTRIBUTES_MISSING:{node.get('name')}")
     if any(not skin.get("joints") for skin in skins[:2]):
         raise ValueError("SKIN_WITHOUT_JOINTS")
     if len(animations) < 6:
