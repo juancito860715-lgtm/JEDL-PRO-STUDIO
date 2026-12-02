@@ -79,7 +79,8 @@ def main() -> int:
                 "blender_version": sibling("blender-version.txt"),
                 "ffmpeg_version": sibling("ffmpeg-version.txt"),
                 "duration_seconds": int(duration_value) if duration_value and duration_value.isdigit() else None,
-                "tarball_sha256": sibling("blender-sha256.txt"),
+                "tarball_sha256_calculated": sibling("blender-sha256.txt"),
+                "tarball_sha256_published": sibling("blender-official-sha256.txt"),
                 "tarball_size": sibling("blender-archive-size.txt"),
             })
 
@@ -94,6 +95,7 @@ def main() -> int:
         "blender": {
             "version": blender_version,
             "official_tarball_sha256_calculated": sha_text,
+            "official_tarball_sha256_published": first_text("blender-official-sha256.txt"),
             "archive_size": size_text,
             "install_duration_seconds": int(duration_text) if duration_text and duration_text.isdigit() else None,
             "version_command": "blender --version",
