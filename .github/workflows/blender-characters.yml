@@ -65,9 +65,43 @@ jobs:
       - name: Generate two procedural skinned characters and GLB
         run: |
           mkdir -p out
-          blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/
+          set -o pipefail
+          blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/ 2>&1 | tee out/characters-build.log
       - name: Validate GLB independently
-        run: python3 scripts/blender/validate_glb.py out/characters.glb --report out/glb-verification.json
+        run: |
+          set -o pipefail
+          python3 scripts/blender/validate_glb.py out/characters.glb --report out/glb-verification.json 2>&1 | tee out/glb-validation.log
+      - name: Write phase 1 manifest
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, platform, subprocess
+          root = pathlib.Path("out")
+          def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+          manifest = {
+            "phase": 1,
+            "commit_sha": os.environ["COMMIT_SHA"],
+            "github_run_id": os.environ["RUN_ID"],
+            "blender_version": subprocess.check_output(["blender", "--version"], text=True).splitlines()[0],
+            "blender_python": subprocess.check_output(["blender", "-b", "--python-expr", "import sys; print(sys.version)"], text=True).splitlines()[-1],
+            "runner_python": platform.python_version(),
+            "ffmpeg_version": subprocess.check_output(["ffmpeg", "-version"], text=True).splitlines()[0],
+            "command": "blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/",
+            "glb_sha256": sha(root / "characters.glb"),
+            "skills": {
+              "blender-production": "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8",
+              "character-rigging-animation": "06d8a9e40b09c953ad340ba53522d6eb36aa87bfffbe553126074562fcd7cc1f",
+              "json-contracts": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
+              "python-engineering": "9b00e0bdf894237667b782234c10edcabdb8591c1c5e16258acdce2c6ebafcd",
+              "render-qa-delivery": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
+              "security-supply-chain": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750"
+            },
+            "limitations": ["Procedural proof characters only", "No external assets", "No device test"]
+          }
+          (root / "blender-ci-manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n")
+          PY
       - name: Upload phase 1 evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -99,7 +133,8 @@ jobs:
           path: out/
       - name: Render Cycles CPU proof
         run: |
-          blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles
+          set -o pipefail
+          blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee out/cycles-render.log
       - name: Verify Cycles MP4
         run: python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -131,7 +166,8 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
-          xvfb-run -a blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee
+          set -o pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee-render.log
       - name: Verify EEVEE MP4
         run: python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -147,6 +183,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download all phase artifacts for failure evidence
+        if: always()
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: blender-phase*
+          path: evidence/
+          merge-multiple: true
       - name: Write final report without partial success claims
         env:
           PHASE0: ${{ needs.phase-0.result }}
@@ -166,6 +209,16 @@ jobs:
               "phase_2_eevee_software": os.environ["EEVEE"],
           }
           passed = all(value == "success" for value in results.values())
+          evidence_root = pathlib.Path("evidence")
+          failure_logs = []
+          if evidence_root.exists():
+              for path in sorted(evidence_root.rglob("*.log")):
+                  try:
+                      content = path.read_text(errors="replace")
+                  except OSError as exc:
+                      content = f"LOG_READ_FAILED: {exc}"
+                  if any(marker in content for marker in ("Error:", "ERROR", "Traceback", "FAILED", "failed")):
+                      failure_logs.append({"path": str(path), "literal_output": content[-12000:]})
           report = {
               "schema_version": "1.0.0",
               "overall_status": "passed" if passed else "failed",
@@ -173,7 +226,7 @@ jobs:
               "commit_sha": os.environ["COMMIT_SHA"],
               "github_run_id": os.environ["RUN_ID"],
               "limitations": ["No external GLB/models/images/videos", "No audio", "No Redmi device test", "CI render is a test artifact, not a production character library"],
-              "failure_evidence": "Inspect the failed job's raw logs and its always-uploaded artifacts; this report does not invent an error message."
+              "failure_evidence": failure_logs if failure_logs else (None if passed else "No matching failure log was present in downloaded artifacts; consult raw GitHub job logs.")
           }
           pathlib.Path("reports/blender-ci-report.json").write_text(json.dumps(report, indent=2)+"\n")
           print(json.dumps(report, indent=2))
