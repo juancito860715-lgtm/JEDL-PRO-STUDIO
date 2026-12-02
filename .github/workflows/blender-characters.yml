@@ -173,12 +173,424 @@ jobs:
           ffmpeg -version | head -n 1 | tee out/cycles/ffmpeg-version.txt
       - name: Render Cycles CPU proof
         run: |
-          set -o pipefail
+          set -euo pipefail
           PYTHONPATH=/usr/lib/python3/dist-packages blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee out/cycles/cycles-render.log
+          grep -q '^BLENDER_RENDER_OK      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-phase2-cycles
+          path: out/cycles/
+          if-no-files-found: warn
+
+  eevee:
+    needs: [characters]
+    if: needs.characters.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Blender, FFmpeg and software OpenGL
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy xvfb libgl1-mesa-dri libegl1
+          blender --version
+          ffmpeg -version | head -n 1
+      - name: Download phase 1 scene artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: blender-phase1-characters
+          path: out/
+      - name: Assert downloaded Blender scene exists
+        run: |
+          set -euo pipefail
+          test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "EEVEE_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 41; }
+          mkdir -p out/eevee
+          blender --version | tee out/eevee/blender-version.txt
+          ffmpeg -version | head -n 1 | tee out/eevee/ffmpeg-version.txt
+      - name: Render EEVEE with Mesa software context
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/usr/lib/python3/dist-packages LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee/eevee-render.log
+          grep -q '^BLENDER_RENDER_OK      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-phase2-eevee
+          path: out/eevee/
+          if-no-files-found: warn
+
+  report:
+    needs: [phase-0, characters, cycles, eevee]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download all phase artifacts for failure evidence
+        if: always()
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: blender-phase*
+          path: evidence/
+          # Keep artifacts in separate named folders; avoids collisions between cycles and eevee evidence.
+      - name: Write final report without partial success claims
+        env:
+          PHASE0: ${{ needs.phase-0.result }}
+          CHARACTERS: ${{ needs.characters.result }}
+          CYCLES: ${{ needs.cycles.result }}
+          EEVEE: ${{ needs.eevee.result }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import json, os, pathlib
+          results = {
+              "phase_0_governance": os.environ["PHASE0"],
+              "phase_1_characters_glb": os.environ["CHARACTERS"],
+              "phase_2_cycles_cpu": os.environ["CYCLES"],
+              "phase_2_eevee_software": os.environ["EEVEE"],
+          }
+          passed = all(value == "success" for value in results.values())
+          evidence_root = pathlib.Path("evidence")
+          failed_artifacts = set()
+          if results["phase_1_characters_glb"] != "success":
+              failed_artifacts.add("blender-phase1-characters")
+          if results["phase_2_cycles_cpu"] != "success":
+              failed_artifacts.add("blender-phase2-cycles")
+          if results["phase_2_eevee_software"] != "success":
+              failed_artifacts.add("blender-phase2-eevee")
+          failure_logs = []
+          if evidence_root.exists():
+              for path in sorted(evidence_root.rglob("*.log")):
+                  if not any(part in failed_artifacts for part in path.parts):
+                      continue
+                  try:
+                      content = path.read_text(errors="replace")
+                  except OSError as exc:
+                      content = f"LOG_READ_FAILED: {exc}"
+                  failure_logs.append({"path": str(path), "literal_output": content[-12000:]})
+          report = {
+              "schema_version": "1.0.0",
+              "overall_status": "passed" if passed else "failed",
+              "criteria": results,
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "github_run_id": os.environ["RUN_ID"],
+              "workflow_run_url": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
+              "commit_url": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/commit/{os.environ["COMMIT_SHA"]}',
+              "limitations": ["No external GLB/models/images/videos", "No audio", "No Redmi device test", "CI render is a test artifact, not a production character library"],
+              "failure_evidence": failure_logs if failure_logs else (None if passed else "No matching failure log was present in downloaded artifacts; consult raw GitHub job logs.")
+          }
+          pathlib.Path("reports/blender-ci-report.json").write_text(json.dumps(report, indent=2)+"\n")
+          print(json.dumps(report, indent=2))
+          if not passed:
+              raise SystemExit("BLENDER_CI_NOT_ALL_PHASES_PASSED")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-final-report
+          path: reports/blender-ci-report.json
+          if-no-files-found: error
+ out/cycles/cycles-render.log || { echo "CYCLES_RENDER_SUCCESS_SENTINEL_MISSING"; exit 51; }
+          if grep -q 'Traceback (most recent call last)' out/cycles/cycles-render.log; then echo "CYCLES_RENDER_TRACEBACK_DETECTED"; exit 52; fi
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("out/cycles")
+          expected = [f"frame_{i:04d}.png" for i in range(1, 61)]
+          actual = sorted(p.name for p in (root / "frames").glob("frame_*.png"))
+          if actual != expected:
+              raise SystemExit(f"CYCLES_PNG_SEQUENCE_INVALID:expected={expected}:actual={actual}")
+          empty = [name for name in expected if (root / "frames" / name).stat().st_size == 0]
+          if empty:
+              raise SystemExit(f"CYCLES_PNG_EMPTY:{empty}")
+          if not (root / "clip.mp4").is_file() or (root / "clip.mp4").stat().st_size == 0:
+              raise SystemExit("CYCLES_MP4_MISSING_OR_EMPTY")
+          render = json.loads((root / "render.json").read_text())
+          if render.get("status") != "rendered" or render.get("rendered_frame_files") != 60:
+              raise SystemExit(f"CYCLES_RENDER_MANIFEST_INVALID:{render}")
+          print("CYCLES_RENDER_OUTPUTS_OK:60_consecutive_nonempty_pngs+mp4")
+          PY
       - name: Verify Cycles MP4
         run: |
-          set -o pipefail
+          set -euo pipefail
+          test -s out/cycles/clip.mp4 || { echo "CYCLES_MP4_MISSING_BEFORE_VERIFY"; exit 53; }
           python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json 2>&1 | tee out/cycles/verify-render.log
+          python3 - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("out/cycles/video-verification.json").read_text())
+          if report.get("status") != "passed" or not all(report.get("criteria", {}).values()) or report.get("decode_scan", {}).get("status") != "passed":
+              raise SystemExit(f"CYCLES_VIDEO_VERIFICATION_NOT_PASSED:{report}")
+          print("CYCLES_FFPROBE_AND_FULL_DECODE_OK")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-phase2-cycles
+          path: out/cycles/
+          if-no-files-found: warn
+
+  eevee:
+    needs: [characters]
+    if: needs.characters.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Blender, FFmpeg and software OpenGL
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy xvfb libgl1-mesa-dri libegl1
+          blender --version
+          ffmpeg -version | head -n 1
+      - name: Download phase 1 scene artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: blender-phase1-characters
+          path: out/
+      - name: Assert downloaded Blender scene exists
+        run: |
+          set -euo pipefail
+          test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "EEVEE_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 41; }
+          mkdir -p out/eevee
+          blender --version | tee out/eevee/blender-version.txt
+          ffmpeg -version | head -n 1 | tee out/eevee/ffmpeg-version.txt
+      - name: Render EEVEE with Mesa software context
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          PYTHONPATH=/usr/lib/python3/dist-packages LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee/eevee-render.log
+      - name: Verify EEVEE MP4
+        run: |
+          set -o pipefail
+          python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json 2>&1 | tee out/eevee/verify-render.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-phase2-eevee
+          path: out/eevee/
+          if-no-files-found: warn
+
+  report:
+    needs: [phase-0, characters, cycles, eevee]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download all phase artifacts for failure evidence
+        if: always()
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: blender-phase*
+          path: evidence/
+          # Keep artifacts in separate named folders; avoids collisions between cycles and eevee evidence.
+      - name: Write final report without partial success claims
+        env:
+          PHASE0: ${{ needs.phase-0.result }}
+          CHARACTERS: ${{ needs.characters.result }}
+          CYCLES: ${{ needs.cycles.result }}
+          EEVEE: ${{ needs.eevee.result }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import json, os, pathlib
+          results = {
+              "phase_0_governance": os.environ["PHASE0"],
+              "phase_1_characters_glb": os.environ["CHARACTERS"],
+              "phase_2_cycles_cpu": os.environ["CYCLES"],
+              "phase_2_eevee_software": os.environ["EEVEE"],
+          }
+          passed = all(value == "success" for value in results.values())
+          evidence_root = pathlib.Path("evidence")
+          failed_artifacts = set()
+          if results["phase_1_characters_glb"] != "success":
+              failed_artifacts.add("blender-phase1-characters")
+          if results["phase_2_cycles_cpu"] != "success":
+              failed_artifacts.add("blender-phase2-cycles")
+          if results["phase_2_eevee_software"] != "success":
+              failed_artifacts.add("blender-phase2-eevee")
+          failure_logs = []
+          if evidence_root.exists():
+              for path in sorted(evidence_root.rglob("*.log")):
+                  if not any(part in failed_artifacts for part in path.parts):
+                      continue
+                  try:
+                      content = path.read_text(errors="replace")
+                  except OSError as exc:
+                      content = f"LOG_READ_FAILED: {exc}"
+                  failure_logs.append({"path": str(path), "literal_output": content[-12000:]})
+          report = {
+              "schema_version": "1.0.0",
+              "overall_status": "passed" if passed else "failed",
+              "criteria": results,
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "github_run_id": os.environ["RUN_ID"],
+              "limitations": ["No external GLB/models/images/videos", "No audio", "No Redmi device test", "CI render is a test artifact, not a production character library"],
+              "failure_evidence": failure_logs if failure_logs else (None if passed else "No matching failure log was present in downloaded artifacts; consult raw GitHub job logs.")
+          }
+          pathlib.Path("reports/blender-ci-report.json").write_text(json.dumps(report, indent=2)+"\n")
+          print(json.dumps(report, indent=2))
+          if not passed:
+              raise SystemExit("BLENDER_CI_NOT_ALL_PHASES_PASSED")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-final-report
+          path: reports/blender-ci-report.json
+          if-no-files-found: error
+ out/eevee/eevee-render.log || { echo "EEVEE_RENDER_SUCCESS_SENTINEL_MISSING"; exit 61; }
+          if grep -q 'Traceback (most recent call last)' out/eevee/eevee-render.log; then echo "EEVEE_RENDER_TRACEBACK_DETECTED"; exit 62; fi
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("out/eevee")
+          expected = [f"frame_{i:04d}.png" for i in range(1, 61)]
+          actual = sorted(p.name for p in (root / "frames").glob("frame_*.png"))
+          if actual != expected:
+              raise SystemExit(f"EEVEE_PNG_SEQUENCE_INVALID:expected={expected}:actual={actual}")
+          empty = [name for name in expected if (root / "frames" / name).stat().st_size == 0]
+          if empty:
+              raise SystemExit(f"EEVEE_PNG_EMPTY:{empty}")
+          if not (root / "clip.mp4").is_file() or (root / "clip.mp4").stat().st_size == 0:
+              raise SystemExit("EEVEE_MP4_MISSING_OR_EMPTY")
+          render = json.loads((root / "render.json").read_text())
+          if render.get("status") != "rendered" or render.get("rendered_frame_files") != 60:
+              raise SystemExit(f"EEVEE_RENDER_MANIFEST_INVALID:{render}")
+          print("EEVEE_RENDER_OUTPUTS_OK:60_consecutive_nonempty_pngs+mp4")
+          PY
+      - name: Verify EEVEE MP4
+        run: |
+          set -euo pipefail
+          test -s out/eevee/clip.mp4 || { echo "EEVEE_MP4_MISSING_BEFORE_VERIFY"; exit 63; }
+          python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json 2>&1 | tee out/eevee/verify-render.log
+          python3 - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("out/eevee/video-verification.json").read_text())
+          if report.get("status") != "passed" or not all(report.get("criteria", {}).values()) or report.get("decode_scan", {}).get("status") != "passed":
+              raise SystemExit(f"EEVEE_VIDEO_VERIFICATION_NOT_PASSED:{report}")
+          print("EEVEE_FFPROBE_AND_FULL_DECODE_OK")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-phase2-eevee
+          path: out/eevee/
+          if-no-files-found: warn
+
+  report:
+    needs: [phase-0, characters, cycles, eevee]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download all phase artifacts for failure evidence
+        if: always()
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: blender-phase*
+          path: evidence/
+          # Keep artifacts in separate named folders; avoids collisions between cycles and eevee evidence.
+      - name: Write final report without partial success claims
+        env:
+          PHASE0: ${{ needs.phase-0.result }}
+          CHARACTERS: ${{ needs.characters.result }}
+          CYCLES: ${{ needs.cycles.result }}
+          EEVEE: ${{ needs.eevee.result }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import json, os, pathlib
+          results = {
+              "phase_0_governance": os.environ["PHASE0"],
+              "phase_1_characters_glb": os.environ["CHARACTERS"],
+              "phase_2_cycles_cpu": os.environ["CYCLES"],
+              "phase_2_eevee_software": os.environ["EEVEE"],
+          }
+          passed = all(value == "success" for value in results.values())
+          evidence_root = pathlib.Path("evidence")
+          failed_artifacts = set()
+          if results["phase_1_characters_glb"] != "success":
+              failed_artifacts.add("blender-phase1-characters")
+          if results["phase_2_cycles_cpu"] != "success":
+              failed_artifacts.add("blender-phase2-cycles")
+          if results["phase_2_eevee_software"] != "success":
+              failed_artifacts.add("blender-phase2-eevee")
+          failure_logs = []
+          if evidence_root.exists():
+              for path in sorted(evidence_root.rglob("*.log")):
+                  if not any(part in failed_artifacts for part in path.parts):
+                      continue
+                  try:
+                      content = path.read_text(errors="replace")
+                  except OSError as exc:
+                      content = f"LOG_READ_FAILED: {exc}"
+                  failure_logs.append({"path": str(path), "literal_output": content[-12000:]})
+          report = {
+              "schema_version": "1.0.0",
+              "overall_status": "passed" if passed else "failed",
+              "criteria": results,
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "github_run_id": os.environ["RUN_ID"],
+              "limitations": ["No external GLB/models/images/videos", "No audio", "No Redmi device test", "CI render is a test artifact, not a production character library"],
+              "failure_evidence": failure_logs if failure_logs else (None if passed else "No matching failure log was present in downloaded artifacts; consult raw GitHub job logs.")
+          }
+          pathlib.Path("reports/blender-ci-report.json").write_text(json.dumps(report, indent=2)+"\n")
+          print(json.dumps(report, indent=2))
+          if not passed:
+              raise SystemExit("BLENDER_CI_NOT_ALL_PHASES_PASSED")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: blender-final-report
+          path: reports/blender-ci-report.json
+          if-no-files-found: error
+ out/cycles/cycles-render.log || { echo "CYCLES_RENDER_SUCCESS_SENTINEL_MISSING"; exit 51; }
+          if grep -q 'Traceback (most recent call last)' out/cycles/cycles-render.log; then echo "CYCLES_RENDER_TRACEBACK_DETECTED"; exit 52; fi
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("out/cycles")
+          expected = [f"frame_{i:04d}.png" for i in range(1, 61)]
+          actual = sorted(p.name for p in (root / "frames").glob("frame_*.png"))
+          if actual != expected:
+              raise SystemExit(f"CYCLES_PNG_SEQUENCE_INVALID:expected={expected}:actual={actual}")
+          empty = [name for name in expected if (root / "frames" / name).stat().st_size == 0]
+          if empty:
+              raise SystemExit(f"CYCLES_PNG_EMPTY:{empty}")
+          if not (root / "clip.mp4").is_file() or (root / "clip.mp4").stat().st_size == 0:
+              raise SystemExit("CYCLES_MP4_MISSING_OR_EMPTY")
+          render = json.loads((root / "render.json").read_text())
+          if render.get("status") != "rendered" or render.get("rendered_frame_files") != 60:
+              raise SystemExit(f"CYCLES_RENDER_MANIFEST_INVALID:{render}")
+          print("CYCLES_RENDER_OUTPUTS_OK:60_consecutive_nonempty_pngs+mp4")
+          PY
+      - name: Verify Cycles MP4
+        run: |
+          set -euo pipefail
+          test -s out/cycles/clip.mp4 || { echo "CYCLES_MP4_MISSING_BEFORE_VERIFY"; exit 53; }
+          python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json 2>&1 | tee out/cycles/verify-render.log
+          python3 - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("out/cycles/video-verification.json").read_text())
+          if report.get("status") != "passed" or not all(report.get("criteria", {}).values()) or report.get("decode_scan", {}).get("status") != "passed":
+              raise SystemExit(f"CYCLES_VIDEO_VERIFICATION_NOT_PASSED:{report}")
+          print("CYCLES_FFPROBE_AND_FULL_DECODE_OK")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
