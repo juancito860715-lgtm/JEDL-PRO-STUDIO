@@ -118,7 +118,7 @@ jobs:
             },
             "limitations": ["Procedural proof characters only", "No external assets", "No device test"]
           }
-          (root / "blender-ci-manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n")
+          (root / "blender-ci-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
           PY
       - name: Create complete artifact inventory
         run: |
@@ -131,7 +131,7 @@ jobs:
               data = path.read_bytes()
               rows.append({"path": path.relative_to(root).as_posix(), "size_bytes": len(data),
                            "sha256": hashlib.sha256(data).hexdigest()})
-          (root / "artifact-inventory.json").write_text(json.dumps({"files": rows}, indent=2) + "\\n")
+          (root / "artifact-inventory.json").write_text(json.dumps({"files": rows}, indent=2) + "\n")
           print(json.dumps({"files": rows}, indent=2))
           PY
       - name: Upload phase 1 evidence
@@ -168,14 +168,17 @@ jobs:
         run: |
           set -euo pipefail
           test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "CYCLES_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 31; }
-          blender --version | tee out/cycles-blender-version.txt
-          ffmpeg -version | head -n 1 | tee out/cycles-ffmpeg-version.txt
+          mkdir -p out/cycles
+          blender --version | tee out/cycles/blender-version.txt
+          ffmpeg -version | head -n 1 | tee out/cycles/ffmpeg-version.txt
       - name: Render Cycles CPU proof
         run: |
           set -o pipefail
-          PYTHONPATH=/usr/lib/python3/dist-packages blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee out/cycles-render.log
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee out/cycles/cycles-render.log
       - name: Verify Cycles MP4
-        run: python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json
+        run: |
+          set -o pipefail
+          python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json 2>&1 | tee out/cycles/verify-render.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -209,16 +212,19 @@ jobs:
         run: |
           set -euo pipefail
           test -s out/characters.blend || { find out -maxdepth 3 -type f -print || true; echo "EEVEE_INPUT_SCENE_MISSING_OR_EMPTY:out/characters.blend"; exit 41; }
-          blender --version | tee out/eevee-blender-version.txt
-          ffmpeg -version | head -n 1 | tee out/eevee-ffmpeg-version.txt
+          mkdir -p out/eevee
+          blender --version | tee out/eevee/blender-version.txt
+          ffmpeg -version | head -n 1 | tee out/eevee/ffmpeg-version.txt
       - name: Render EEVEE with Mesa software context
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          PYTHONPATH=/usr/lib/python3/dist-packages LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee-render.log
+          PYTHONPATH=/usr/lib/python3/dist-packages LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee/eevee-render.log
       - name: Verify EEVEE MP4
-        run: python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json
+        run: |
+          set -o pipefail
+          python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json 2>&1 | tee out/eevee/verify-render.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
