@@ -33,10 +33,12 @@ def main():
         if len(streams) != 1:
             raise ValueError(f"EXPECTED_ONE_VIDEO_STREAM:found={len(streams)}")
         stream = streams[0]
+        duration = float(probe.get("format", {}).get("duration", 0.0))
         checks = {
             "resolution": stream.get("width") == 1280 and stream.get("height") == 720,
             "fps": stream.get("r_frame_rate") == "30/1",
             "frames": int(stream.get("nb_read_frames", 0)) == 60,
+            "duration_seconds": abs(duration - 2.0) <= (1 / 30),
             "codec": stream.get("codec_name") == "mpeg4",
         }
         if not all(checks.values()):
@@ -50,6 +52,8 @@ def main():
             "status": "passed",
             "file": str(args.mp4),
             "sha256": hashlib.sha256(raw).hexdigest(),
+            "ffprobe_command": probe_argv,
+            "ffprobe_stderr": probe_stderr,
             "ffprobe": probe,
             "criteria": checks,
             "decode_scan": {"command": decode_argv, "stderr": decode_stderr, "status": "passed"},
