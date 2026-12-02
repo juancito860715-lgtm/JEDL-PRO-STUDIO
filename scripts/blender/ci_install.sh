@@ -24,6 +24,7 @@ if [[ -z "$EXPECTED_LINE" ]]; then
   cat "$CHECKSUM_PATH"
   exit 71
 fi
+printf '%s\n' "$EXPECTED_LINE" | tee evidence/blender-official-sha256.txt
 printf '%s\n' "$EXPECTED_LINE" | sed "s|$ARCHIVE|$ARCHIVE_PATH|" | sha256sum --check -
 sha256sum "$ARCHIVE_PATH" | tee evidence/blender-sha256.txt
 stat --printf='BLENDER_ARCHIVE_SIZE_BYTES=%s\n' "$ARCHIVE_PATH" | tee evidence/blender-archive-size.txt
@@ -39,7 +40,7 @@ if [[ "$MODE" == "eevee" ]]; then
 else
   sudo apt-get install -y --no-install-recommends ffmpeg
 fi
-ffmpeg -version | head -n 1 | tee evidence/ffmpeg-version.txt
+ffmpeg -version | sed -n '1p' | tee evidence/ffmpeg-version.txt
 ffmpeg -buildconf 2>&1 | tee evidence/ffmpeg-buildconf.txt
 if grep -q -- '--enable-libx264' evidence/ffmpeg-buildconf.txt; then
   echo "FFMPEG_LIBX264=present"
