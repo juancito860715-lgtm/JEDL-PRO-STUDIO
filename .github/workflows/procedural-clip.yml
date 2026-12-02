@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - ".governance/preflight.json"
+      - ".governance/skill-audit.json"
       - ".github/workflows/procedural-clip.yml"
       - "examples/procedural-clip/**"
       - "scripts/render_procedural_clip.py"

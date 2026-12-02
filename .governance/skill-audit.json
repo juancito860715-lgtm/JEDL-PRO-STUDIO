@@ -1141,6 +1141,120 @@
         ],
         "note": "All three workflows passed on the implementation SHA. This governance-evidence-only commit will trigger the same PR checks again; no runtime or Skill content changes are included in this update."
       }
+    },
+    {
+      "task_id": "procedural-clip-3s-implementation",
+      "status": "ci-passed-pr-open",
+      "summary": "Implemented a deterministic 3-second 1280x720, 24/1 procedural 2D clip from a strict JSON shot contract: two shots, integer frame boundaries, smoothstep camera pan, per-shot subtitles, BPM-driven arm/stick motion, Pillow drawing and FFmpeg raw RGB stdin. CI rendered and independently reopened/decoded the MP4, generated ten deterministic frame hashes, ffprobe JSON, decode-scan report, contact sheet and delivery manifest. Contact sheet visually inspected: the result is intentionally a simple stylized geometric drummer mechanism test, not a realistic character asset.",
+      "consulted_skills": [
+        {
+          "id": "json-contracts",
+          "path": "skills/core/json-contracts/SKILL.md",
+          "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
+          "applied_guidance": "Versioned JSON contract; validate Draft 2020-12 before rendering and reject unknown properties and fractional frame times.",
+          "applies_to": [
+            "examples/procedural-clip/shots.json",
+            "examples/procedural-clip/shots.schema.json",
+            "scripts/render_procedural_clip.py"
+          ],
+          "evidence_summary": "Complete Skill read; strict schema and renderer validation passed in CI."
+        },
+        {
+          "id": "python-engineering",
+          "path": "skills/core/python-engineering/SKILL.md",
+          "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
+          "applied_guidance": "Typed small functions, pathlib, subprocess argv lists, explicit failures and tests for malformed input and boundaries.",
+          "applies_to": [
+            "scripts/render_procedural_clip.py",
+            "scripts/verify_procedural_clip.py",
+            "scripts/test_procedural_clip.py",
+            "scripts/run_procedural_clip_ci.py"
+          ],
+          "evidence_summary": "Complete Skill read; unit tests and end-to-end CI pipeline passed."
+        },
+        {
+          "id": "procedural-animation",
+          "path": "skills/core/procedural-animation/SKILL.md",
+          "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
+          "applied_guidance": "Frame evaluation is a pure function of frame index, fixed seed, BPM and script parameters; no accumulated state.",
+          "applies_to": [
+            "examples/procedural-clip/shots.json",
+            "scripts/render_procedural_clip.py",
+            "scripts/test_procedural_clip.py"
+          ],
+          "evidence_summary": "Complete Skill read; ten sampled frame hashes matched between forward and reverse evaluation."
+        },
+        {
+          "id": "cinematography-editing",
+          "path": "skills/core/cinematography-editing/SKILL.md",
+          "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
+          "applied_guidance": "Use a wide opening shot and medium second shot, cut at integer frame 36, and apply an explicitly declared smoothstep pan.",
+          "applies_to": [
+            "examples/procedural-clip/shots.json",
+            "scripts/render_procedural_clip.py"
+          ],
+          "evidence_summary": "Complete Skill read; two distinct framings and the specified transition are visible in the inspected contact sheet."
+        },
+        {
+          "id": "video-engineering",
+          "path": "skills/core/video-engineering/SKILL.md",
+          "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
+          "applied_guidance": "Use rational 24/1 timebase and 72 integer frames, raw RGB stdin, ffprobe reopening and strict full decode scan.",
+          "applies_to": [
+            "scripts/render_procedural_clip.py",
+            "scripts/verify_procedural_clip.py",
+            ".github/workflows/procedural-clip.yml"
+          ],
+          "evidence_summary": "Complete Skill read; ffprobe confirmed 1280x720, 24/1, 72 frames and 3.000000 seconds; decode scan passed with empty stderr."
+        },
+        {
+          "id": "render-qa-delivery",
+          "path": "skills/core/render-qa-delivery/SKILL.md",
+          "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
+          "applied_guidance": "Define acceptance criteria, inspect real sample frames, reopen output, and record checksum, versions, command, run, commit and limitations.",
+          "applies_to": [
+            "scripts/verify_procedural_clip.py",
+            "scripts/test_procedural_clip.py",
+            "reports/procedural-clip-manifest.json"
+          ],
+          "evidence_summary": "Complete Skill read; CI QA reports produced and contact sheet reviewed. Artifact explicitly marked test-only/non-distributable because runner FFmpeg contains libx264."
+        }
+      ],
+      "decisions": [
+        "No GLB, third-party image, model or video assets were downloaded; all visual elements are drawn with Pillow.",
+        "FFmpeg receives raw RGB frames through stdin; no PNG-per-frame sequence is written.",
+        "The encoder used is mpeg4 (MPEG-4 Part 2), not libx264.",
+        "The Ubuntu CI FFmpeg build contains libx264, so the artifact is explicitly marked non-distributable/test-only in the manifest.",
+        "The output is a mechanism test with a deliberately simple stylized geometric character; it is not a realism or device-performance claim."
+      ],
+      "changed_files": [
+        ".governance/preflight.json",
+        ".governance/skill-audit.json",
+        ".github/workflows/procedural-clip.yml",
+        "examples/procedural-clip/shots.json",
+        "examples/procedural-clip/shots.schema.json",
+        "scripts/render_procedural_clip.py",
+        "scripts/verify_procedural_clip.py",
+        "scripts/test_procedural_clip.py",
+        "scripts/run_procedural_clip_ci.py"
+      ],
+      "validation": {
+        "status": "ci-passed-pr-open",
+        "implementation_commit": "be4e09864cce766fc7f817ac5cb08107a24c3fe5",
+        "workflow_run_id": 46794893618,
+        "workflow_url": "https://github.com/juancito860715-lgtm/JEDL-PRO-STUDIO/actions/runs/46794893618",
+        "workflow_conclusion": "success",
+        "artifact_id": 15562997695,
+        "artifact_sha256": "c67a6db1e168c5fe445018cb2080fa32edd9badf8f3bc9470969066e7491f0d9",
+        "mp4_sha256": "5a57e0b2522f2ca89dfe93ed9bd2a89d39162e789f878023415be0f9f13d1b7e"
+      },
+      "limitations": [
+        "Sin audio",
+        "Sin GLB",
+        "Sin PlayCanvas",
+        "Sin prueba en dispositivo",
+        "Artefacto de CI no distribuible: FFmpeg del runner incluye libx264 aunque el encoder utilizado fue mpeg4."
+      ]
     }
   ]
 }
