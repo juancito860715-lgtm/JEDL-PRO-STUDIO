@@ -30,7 +30,11 @@ def main():
     scene.render.fps = 30
     scene.frame_start, scene.frame_end = 1, 60
     scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = str(frames / "frame_")
+    # Blender emits numbered sequences only when frame markers are present.
+    # Remove stale files so the frame-count assertion cannot pass on leftovers.
+    for stale in frames.glob("frame_*.png"):
+        stale.unlink()
+    scene.render.filepath = str(frames / "frame_####")
     scene.render.image_settings.color_mode = "RGB"
     if args.engine == "CYCLES":
         scene.cycles.device = "CPU"
@@ -39,9 +43,31 @@ def main():
     elif args.engine.startswith("BLENDER_EEVEE"):
         if hasattr(scene, "eevee"):
             scene.eevee.taa_render_samples = 8
+
+    # The scene is saved with NLA tracks muted for clean GLB export.
+    # Enable one intentional action per character for the rendered proof.
+    active_tracks = {"EMBER_RIG": "EMBER_gesture", "MINT_RIG": "MINT_walk"}
+    for rig_name, active_track_name in active_tracks.items():
+        rig = bpy.data.objects.get(rig_name)
+        if rig is None or rig.animation_data is None:
+            raise RuntimeError(f"RENDER_RIG_OR_ANIMATION_MISSING:{rig_name}")
+        matches = [track for track in rig.animation_data.nla_tracks if track.name == active_track_name]
+        if len(matches) != 1:
+            raise RuntimeError(f"RENDER_ACTION_TRACK_MISSING:{rig_name}:{active_track_name}:found={len(matches)}")
+        for track in rig.animation_data.nla_tracks:
+            track.mute = track.name != active_track_name
+
     for frame in range(1, 61):
         scene.frame_set(frame)
         bpy.ops.render.render(write_still=True)
+
+    rendered_frames = sorted(frames.glob("frame_*.png"))
+    if len(rendered_frames) != 60:
+        raise RuntimeError(f"RENDER_FRAME_SEQUENCE_INVALID:expected=60:found={len(rendered_frames)}")
+    empty_frames = [str(path) for path in rendered_frames if path.stat().st_size == 0]
+    if empty_frames:
+        raise RuntimeError(f"RENDER_EMPTY_FRAME_FILES:{empty_frames}")
+
     command = [
         args.ffmpeg, "-hide_banner", "-y", "-framerate", "30",
         "-start_number", "1", "-i", str(frames / "frame_%04d.png"),
@@ -58,8 +84,14 @@ def main():
         "fps": 30,
         "frames": 60,
         "duration_seconds": 2,
-        "samples": 8 if args.engine == "CYCLES" else None,
+        "samples": 8,
         "device": "CPU" if args.engine == "CYCLES" else "software/runner OpenGL context",
+        "frame_sequence": "frames/frame_%04d.png",
+        "rendered_frame_files": len(rendered_frames),
+        "active_animation_tracks": active_tracks,
+        "blender_version": bpy.app.version_string,
+        "ffmpeg_version": subprocess.run([args.ffmpeg, "-version"], check=True, capture_output=True, text=True).stdout.splitlines()[0],
+        "ffmpeg_command": command,
         "encoder": "mpeg4",
         "distribution": "test-artifact",
     }
