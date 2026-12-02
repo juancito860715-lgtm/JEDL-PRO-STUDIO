@@ -191,6 +191,31 @@ def main():
     characters = [build_rig(spec) for spec in CHARACTERS]
     scene = bpy.context.scene
     scene.frame_set(1)
+    # Export only the two rigged characters; keep stage/camera/lights in the .blend.
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in bpy.data.objects:
+        if obj.name.endswith("_RIG") or obj.name.endswith("_SkinnedMesh"):
+            obj.select_set(True)
+    bpy.context.view_layer.objects.active = bpy.data.objects["EMBER_RIG"]
+    operator_props = set(bpy.ops.export_scene.gltf.get_rna_type().properties.keys())
+    export_options = {
+        "filepath": str(out / "characters.glb"),
+        "export_format": "GLB",
+        "export_animations": True,
+        "export_skins": True,
+        "export_nla_strips": True,
+        "export_force_sampling": True,
+        "export_frame_step": 1,
+        "export_apply": True,
+        "export_materials": "EXPORT",
+        "export_yup": True,
+        "use_selection": True,
+    }
+    missing_options = sorted(set(export_options) - operator_props)
+    if missing_options:
+        raise RuntimeError(f"GLTF_EXPORT_OPTIONS_UNAVAILABLE:{missing_options}")
+    bpy.ops.export_scene.gltf(**export_options)
+    bpy.ops.object.select_all(action="DESELECT")
     bpy.ops.wm.save_as_mainfile(filepath=str(out / "characters.blend"))
     report = {
         "schema_version": "1.0.0",
