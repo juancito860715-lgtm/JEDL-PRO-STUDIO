@@ -11,7 +11,7 @@ import bpy
 from mathutils import Euler
 
 FPS = 30
-ACTION_FRAMES = 30
+ACTION_FRAMES = 60
 CHARACTERS = (
     {"id": "EMBER", "x": -1.25, "scale": 1.0, "height": 2.25,
      "body": (0.12, 0.36, 0.62, 1), "accent": (0.95, 0.32, 0.08, 1), "skin": (0.72, 0.39, 0.22, 1)},
@@ -115,7 +115,7 @@ def build_rig(spec):
         rig.animation_data.action = action
         for pose_bone in rig.pose.bones:
             pose_bone.rotation_mode = "XYZ"
-        for frame in (1, 15, ACTION_FRAMES):
+        for frame in (1, ACTION_FRAMES // 2, ACTION_FRAMES):
             bpy.context.scene.frame_set(frame)
             for pose_bone in rig.pose.bones:
                 pose_bone.rotation_euler = (0.0, 0.0, 0.0)
