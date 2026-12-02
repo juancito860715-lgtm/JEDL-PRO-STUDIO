@@ -65,6 +65,24 @@ def main() -> int:
     license_classification = first_text("ffmpeg-license-classification.txt")
     buildconf = first_text("ffmpeg-buildconf.txt")
 
+    installations = []
+    if evidence.exists():
+        for duration_path in sorted(evidence.rglob("install-duration-seconds.txt")):
+            folder = duration_path.parent
+            def sibling(name: str) -> str | None:
+                candidate = folder / name
+                value = read_text(candidate).strip() if candidate.exists() else ""
+                return value or None
+            duration_value = sibling("install-duration-seconds.txt")
+            installations.append({
+                "evidence_directory": folder.as_posix(),
+                "blender_version": sibling("blender-version.txt"),
+                "ffmpeg_version": sibling("ffmpeg-version.txt"),
+                "duration_seconds": int(duration_value) if duration_value and duration_value.isdigit() else None,
+                "tarball_sha256": sibling("blender-sha256.txt"),
+                "tarball_size": sibling("blender-archive-size.txt"),
+            })
+
     report = {
         "schema_version": "1.0.0",
         "overall_status": "passed" if passed else "failed",
@@ -79,6 +97,7 @@ def main() -> int:
             "archive_size": size_text,
             "install_duration_seconds": int(duration_text) if duration_text and duration_text.isdigit() else None,
             "version_command": "blender --version",
+            "installations_by_job": installations,
         },
         "ffmpeg": {
             "version": ffmpeg_version,
