@@ -59,14 +59,14 @@ jobs:
       - name: Install pinned Blender and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg
+          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy
           blender --version | tee out-blender-version.txt
           ffmpeg -version | head -n 1 | tee out-ffmpeg-version.txt
       - name: Generate two procedural skinned characters and GLB
         run: |
           mkdir -p out
           set -o pipefail
-          blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/ 2>&1 | tee out/characters-build.log
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/ 2>&1 | tee out/characters-build.log
       - name: Validate GLB independently
         run: |
           set -o pipefail
@@ -88,7 +88,7 @@ jobs:
             "blender_python": subprocess.check_output(["blender", "-b", "--python-expr", "import sys; print(sys.version)"], text=True).splitlines()[-1],
             "runner_python": platform.python_version(),
             "ffmpeg_version": subprocess.check_output(["ffmpeg", "-version"], text=True).splitlines()[0],
-            "command": "blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/",
+            "command": "PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup -P scripts/blender/make_characters.py -- --out out/",
             "glb_sha256": sha(root / "characters.glb"),
             "skills": {
               "blender-production": "47d51ebe9757fed8e9f7b0e56f1dbf13aaebbab51ea4378377949b533938e8a8",
@@ -134,7 +134,7 @@ jobs:
       - name: Render Cycles CPU proof
         run: |
           set -o pipefail
-          blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee out/cycles-render.log
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b out/characters.blend -P scripts/blender/render_clip.py -- --engine CYCLES --out out/cycles 2>&1 | tee out/cycles-render.log
       - name: Verify Cycles MP4
         run: python3 scripts/blender/verify_render.py out/cycles/clip.mp4 --report out/cycles/video-verification.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -154,7 +154,7 @@ jobs:
       - name: Install pinned Blender, FFmpeg and software OpenGL
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg xvfb libgl1-mesa-dri libegl1
+          sudo apt-get install -y blender=4.0.2+dfsg-1ubuntu8 ffmpeg python3-numpy xvfb libgl1-mesa-dri libegl1
           blender --version
           ffmpeg -version | head -n 1
       - name: Download phase 1 scene artifact
@@ -167,7 +167,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           set -o pipefail
-          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee-render.log
+          PYTHONPATH=/usr/lib/python3/dist-packages LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender --gpu-backend opengl -b out/characters.blend -P scripts/blender/render_clip.py -- --engine BLENDER_EEVEE --out out/eevee 2>&1 | tee out/eevee-render.log
       - name: Verify EEVEE MP4
         run: python3 scripts/blender/verify_render.py out/eevee/clip.mp4 --report out/eevee/video-verification.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
