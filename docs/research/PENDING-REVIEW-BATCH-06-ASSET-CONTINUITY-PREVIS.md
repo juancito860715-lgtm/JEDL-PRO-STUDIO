@@ -29,7 +29,7 @@
 - Validación estructural, visual y de uso real; el validador no sustituye importación y revisión en el consumidor.
 - Provenance, consent, rights y restricciones de redistribución.
 
-**Límites:** los presupuestos no son universales; no hay un algoritmo completo para retopología, UV unwrap, rigging, simplificación o LOD. Las cifras deben fijarse mediante target profile y medición. La mención de scripts/inspect_gltf.py es una instrucción del upstream Skill; no se ha verificado que ese script esté presente localmente y no debe invocarse hasta comprobarlo.
+**Límites:** los presupuestos no son universales; no hay un algoritmo completo para retopología, UV unwrap, rigging, simplificación o LOD. Las cifras deben fijarse mediante target profile y medición. El manifiesto y el árbol del repositorio confirman que scripts/inspect_gltf.py y tests/test_inspect_gltf.py están incluidos. Ambos fueron leídos en PENDING-REVIEW-BATCH-09-CODE-AND-TEST-AUDIT.md. El script es un preflight estructural acotado, no un validador glTF completo. No se ha ejecutado.
 
 ### Asset continuity management
 - Tres registros vivos: asset manifest, source/reference ledger y continuity bible.
