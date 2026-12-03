@@ -25,7 +25,7 @@
 - Compartir un core de preproducción: continuidad, partición de beats y comparación entre guion y plan.
 - Mantener reglas de concurso en checklist solo cuando exista concurso real.
 
-**Límites:** el método de siete pasos, el porcentaje de revelación narrativa, el hero shot y las prohibiciones estéticas son convenciones de una metodología particular, no leyes universales. Los scripts invocados en rutas de ~/.claude/skills no se han verificado ni copiado al repositorio. No se adopta ninguna instrucción práctica de acciones peligrosas o acrobacias; esa área requiere profesionales y protocolos de seguridad independientes.
+**Límites:** el método de siete pasos, el porcentaje de revelación narrativa, el hero shot y las prohibiciones estéticas son convenciones de una metodología particular, no leyes universales. La fuente contiene un bundle parcial: video-finish incluye phone_native.py; video-finish-qc incluye decoded_checks.py, look_sheet.py y phone_texture_probe.py. Las rutas user-local de film-preprod no están incluidas. Los scripts de finishing aún requieren auditoría individual y no se han ejecutado. No se adopta ninguna instrucción práctica de acciones peligrosas o acrobacias; esa área requiere profesionales y protocolos de seguridad independientes.
 
 ### Video finish
 - Decidir primero si el source requiere reconstrucción de detalle o solo escalado fiel; evitar procesar material que ya está a resolución final sin una razón técnica.
@@ -78,7 +78,7 @@ La guía aporta criterios y herramientas específicas, no todas las derivaciones
 
 ## 5. Dependencias externas y portabilidad
 
-- Los scripts citados viven en rutas de usuario o de otras Skills; su presencia local no está demostrada.
+- La disponibilidad es parcial: el manifiesto incluye phone_native.py, decoded_checks.py, look_sheet.py y phone_texture_probe.py; las demás rutas citadas deben verificarse individualmente. Ningún script de este lote se ha ejecutado.
 - El stack menciona aplicaciones comerciales, servicios hosted, credenciales y costos; no se consideran parte del diseño base JEDL.
 - Los ejemplos requieren versiones de ffmpeg/ffprobe, Python y software DCC/finishing fijadas.
 - No se ejecutó ningún script, no se subió ningún archivo y no se procesó ningún vídeo.
@@ -93,7 +93,7 @@ La guía aporta criterios y herramientas específicas, no todas las derivaciones
 | Mapeo modular | Sí |
 | Licencia del repo Skill leída | MIT |
 | Hash SHA-256 del LICENSE verificado | Pendiente |
-| Scripts upstream verificados localmente | No |
+| Bundle parcial identificado en árbol/manifiesto | Sí; código pendiente de revisión |
 | Implementación aislada | 0 |
 | Pruebas de render/audio/device | 0 |
 | MASTERED / READY TO APPLY | Ninguna |
