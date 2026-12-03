@@ -10,7 +10,7 @@
 | Skill | SHA-256 del manifiesto | Técnicas extraídas | Módulos JEDL | Evaluación |
 |---|---|---|---|---|
 | audio-mixing-mastering | 19e8d97bef7c2f0035022e6f2d4f1aee6d2ab6656c2510d3845d043e1120102b | Audio contract, stem organization, gain staging, dialogue/music/SFX hierarchy, EQ, compression, de-essing, reverb, limiting, loudness/true-peak, stereo/mono, delivery, QA, measurement tool reference. | Audio engine, mixer, dialogue, music/SFX, export, QA. | Muy relevante para acabado y control de calidad; no implementa un DSP completo ni sintetizador procedural. |
-| captions-media-accessibility | 9196bf1b45474535db3762358329490f6db5d1af9cb06fba7cfef1c85ae9047a | Captions/SDH, subtitles, transcripts, WebVTT/SRT, audio description, integrated description, safe areas, flashing/motion checks, localization and caption QA. | Captions, dialogue, timeline, accessibility, localization, delivery QA. | Cobertura de producción y accesibilidad; el validador citado no debe considerarse disponible localmente hasta verificar su ruta y hash. |
+| captions-media-accessibility | 9196bf1b45474535db3762358329490f6db5d1af9cb06fba7cfef1c85ae9047a | Captions/SDH, subtitles, transcripts, WebVTT/SRT, audio description, integrated description, safe areas, flashing/motion checks, localization and caption QA. | Captions, dialogue, timeline, accessibility, localization, delivery QA. | Cobertura de producción y accesibilidad; el script y su test están vendorizados, leídos y sujetos a la revisión de código del lote 09. |
 
 ## 2. Conocimiento extraído
 
@@ -24,7 +24,7 @@
 - Separar targets según destino: EBU, ATSC, Netflix, Apple Podcasts, Spotify y heurísticas social/web no son intercambiables.
 - Revisar después de encoding porque el true peak puede cambiar con codecs.
 - Stems deben mantener el mismo start time, duración, sample rate y channel layout y deben sumar al master según el contrato.
-- La guía incorpora referencia a un script de medición basado en FFmpeg loudnorm, pero el script no se considera integrado ni disponible sin inspeccionar la ruta local.
+- La guía incorpora un script vendorizado basado en FFmpeg loudnorm; su código y test fueron leídos en el lote 09. No se ejecutó ni se declara integrado.
 
 **Gaps:** no contiene fórmulas DSP completas, filtros FIR/IIR, biquads, FFT, convolución, síntesis, granular, espacialización, sincronización sample-accurate ni implementación del motor de mezcla. Los valores de EQ/compresión son decisiones de oído y no reglas universales.
 
@@ -70,7 +70,7 @@ Cada algoritmo requiere fórmula, pseudocódigo, implementación y pruebas con s
 
 ## 5. Verificaciones de scripts citados
 
-Los documentos describen scripts upstream:
+Los documentos incluyen scripts vendorizados y sus tests, leídos en el lote 09:
 - scripts/measure_loudness.py
 - scripts/validate_captions.py
 
@@ -85,7 +85,7 @@ No se han copiado ni ejecutado en esta fase. Antes de invocarlos se debe comprob
 | Mapeo modular | Sí |
 | Licencia del repo Skill leída | MIT |
 | Hash SHA-256 del LICENSE verificado | Pendiente |
-| Scripts upstream verificados localmente | No |
+| Scripts y tests presentes y leídos | Sí; ejecución pendiente |
 | Implementación aislada | 0 |
 | Pruebas automatizadas/escucha | 0 |
 | MASTERED / READY TO APPLY | Ninguna |
