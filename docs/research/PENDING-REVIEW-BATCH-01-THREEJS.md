@@ -9,11 +9,11 @@
 
 | Skill | SHA-256 del manifiesto local | Técnicas y APIs encontradas | Módulos JEDL | Decisión preliminar |
 |---|---|---|---|---|
-| `threejs-geometry` | `7d17cefac80196f3dd5068e2042e66244073925d24a55b7ca77534d594c5bc81` | Geometrías paramétricas, Lathe/Extrude/Tube, BufferGeometry, atributos e índices tipados, normales/UV/tangentes, morph targets, instancing, BatchedMesh, merge/weld, bounds y disposal. | Scene graph, geometry generator, character deformation, environment, VFX, performance. | Referencia técnica valiosa para el adapter Three.js; requiere revalidar API r186 y no resuelve por sí sola anatomía ni algoritmos matemáticos de criaturas. |
+| `threejs-geometry` | `c29c1568cb56e902999b6a50316cd5079c53ee620138148897d269e9716e8da7` | Geometrías paramétricas, Lathe/Extrude/Tube, BufferGeometry, atributos e índices tipados, normales/UV/tangentes, morph targets, instancing, BatchedMesh, merge/weld, bounds y disposal. | Scene graph, geometry generator, character deformation, environment, VFX, performance. | Referencia técnica valiosa para el adapter Three.js; requiere revalidar API r186 y no resuelve por sí sola anatomía ni algoritmos matemáticos de criaturas. |
 | `threejs-lighting` | `f12faf79625a7f42952124a5456d338e8399a65e16326c1a6a3239aa8e5ce489` | Tipos/unidades de luces, caída inversa al cuadrado para Point/Spot, shadows, bias/normalBias, cascaded SunLight, RectAreaLight, IBL/HDR, PMREM, light probes, helpers y costos de pases. | Lighting, materials, environment, renderer, visual QA. | Referencia útil para modelos de luz y operación Three.js; no sustituye radiometría completa, derivación de BRDF ni medición de apariencia. |
 | `threejs-materials` | `7d17cefac80196f3dd5068e2042e66244073925d24a55b7ca77534d594c5bc81` | MeshBasic/Lambert/Phong/Standard/Physical/Toon, ORM, canales UV, roughness/metalness, transmission/IOR/sheen/iridescence/anisotropy, ShaderMaterial/RawShaderMaterial, alpha/blending/stencil, environment maps, TSL/NodeMaterial. | Materials, shaders, texture pipeline, characters, environments, compositing. | Referencia detallada de APIs y convenciones; falta derivar e implementar BRDF, color pipeline y pruebas de material patrón. |
 
-**Nota de integridad:** el hash anterior de `threejs-materials` debe tomarse del registro de procedencia verificado por el manifiesto. El blob SHA del archivo Git es distinto del SHA-256 del contenido; no deben intercambiarse. La entrada de manifiesto es la autoridad para comparar el hash de archivo local.
+**Integridad de hashes:** se usa el SHA-256 del contenido registrado en `skills/pending-review/vendor-manifest.json`. No se intercambia con el Git blob SHA que devuelve la API de GitHub.
 
 ## 2. Conocimiento extraído
 
