@@ -104,3 +104,44 @@
 - **Pendientes: 123/146.**
 - Core + Imported: 25/25.
 - Priority additions in PR #23: 24, pendientes de auditoría individual.
+
+
+## 8. Referencias de continuidad leídas y evaluación
+
+Se leyeron también las referencias incluidas por video-refs-continuity:
+- ASSET-HYGIENE.md
+- CONTINUITY-AXES.md
+- REFERENCE-CONTRACT.md
+- REPAIR-LADDER.md
+- SCENE-PROXY.md
+- ZOOM-OUT-CHAIN.md
+- refs-required.example.json
+
+### Mecanismos reutilizables
+- Cross-check bidireccional entre prompt, job document, asset manifest y archivos reales.
+- IDs estables, hashes, versiones, lineage y sidecars para impedir referencias obsoletas.
+- Ejes de continuidad registrados explícitamente y etiquetados por severidad: locked, flexible o story-changing.
+- Referencias con roles y exclusiones explícitas, aceptación registrada y provenance.
+- Scene proxy como representación geométrica de una escena, con cámara, bounds, posiciones relativas, oclusión y visibilidad por vista.
+- Validación del proxy contra la imagen fuente y corrección manual de objetos omitidos o falsos positivos.
+- Derivados visuales con fingerprint del source; si el source cambia, el derivado se invalida y se recalcula.
+- Secuencia de reparación que prioriza reutilizar material aprobado y corregir el encuadre antes de regenerar todo.
+
+### Límites importantes
+- El scene proxy descrito requiere ComfyUI, nodos/modelos externos y una GPU de clase workstation; no es un procedimiento ejecutable en iPhone ni un módulo móvil listo para usar.
+- La geometría estimada es relativa, no métrica, y depende de segmentación; el propio documento reconoce objetos omitidos, falsos positivos y necesidad de revisión manual.
+- Los scripts nombrados para construir/leer proxies y gestionar refs no aparecen en el bundle de esta Skill según vendor-manifest; se importaron referencias y ejemplos, no la implementación.
+- El zoom-out chain depende de servicios de generación de imágenes y no cumple como pipeline base offline/gratuito. Solo se conserva el principio de derivar los planos desde el frame real de llegada.
+- refs-required.example.json es un ejemplo de configuración regex/roles, no un JSON Schema ni un contrato de producto validado.
+
+## 9. Bundle real frente a referencias
+
+- video-refs-continuity: SKILL.md, EVAL.md, 6 referencias Markdown y un ejemplo JSON; no incluye los scripts scene_blockout.py, scene_proxy.py, refs_gate.py, etc. que cita.
+- video-edit-edl: SKILL.md, EVAL.md, 4 referencias Markdown y edge_audit.py; los builders/gates/finishers adicionales que menciona no están todos incluidos.
+- Por tanto, ambos Skills son referencias parciales. No deben presentarse como herramientas listas para ejecutar.
+
+## 10. Estado ampliado de aceptación
+
+- video-refs-continuity: SKILL.md + 6 referencias + ejemplo JSON leídos; scripts de proxy/refs ausentes del bundle.
+- video-edit-edl: SKILL.md + 4 referencias + edge_audit.py leídos; otros scripts mencionados no incluidos; selftest sin ejecutar.
+- Ninguna de las dos Skills está implementada, integrada ni validada en dispositivo.
