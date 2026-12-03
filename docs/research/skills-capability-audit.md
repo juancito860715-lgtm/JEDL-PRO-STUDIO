@@ -1,71 +1,64 @@
-# First-pass audit: existing Skills vs required capabilities
+# First-pass capability audit — expanded status
 
-## Scope and snapshot
+## Snapshot and inventory
 
 - Repository: `juancito860715-lgtm/JEDL-PRO-STUDIO`
-- Base branch: `main`
-- Audited base commit: `a7707238c9bccad14d6ed520598899ced723281c`
-- Existing Skills discovered in the repository tree: **171**
-  - `skills/core/`: 22
-  - `skills/imported/`: 3
-  - `skills/pending-review/`: 146
+- Base branch and audited snapshot: `main@a7707238c9bccad14d6ed520598899ced723281c`
+- Original Skills: **171** — 22 Core, 3 Imported, 146 Pending Review.
+- Research additions in this PR: **24 Priority Skills** (21 Blender, 3 Three.js) and 15 selected supporting Markdown references.
+- Full individual audit of Core + Imported: **25/25 documents read and mapped**. See [individual audit](CORE-IMPORTED-SKILLS-DEEP-AUDIT.md).
+- Master 15-domain and module acceptance matrix: [MASTER-CAPABILITY-COVERAGE-MATRIX.md](MASTER-CAPABILITY-COVERAGE-MATRIX.md).
 
-This is an inventory and capability-level first pass, not a claim that every one of the 171 documents has already been read line by line. The 22 Core documents were previously read. Several relevant Pending Review and Imported documents were sampled. The remaining Pending Review documents still require individual inspection before any global audit can be called complete.
+## Coverage summary
 
-## Existing coverage
+Existing Core/Imported Skills provide useful documentary coverage for:
+- 2D/2.5D production, 3D scene engineering and engine adapters.
+- StoryScript/JSON contracts, software engineering, Python tooling and governance.
+- General character rigging, facial animation, MediaPipe capture and retargeting.
+- Procedural animation principles, camera craft, editing and reference-video analysis.
+- Audio postproduction, dialogue, subtitles and lipsync.
+- Compositing/VFX, asset management, render QA and media delivery.
+- Blender production and PixiJS/PlayCanvas adapter guidance.
 
-### Strong existing coverage (at least one dedicated Skill already exists)
+This is documentary coverage, not proof of implementation mastery.
 
-- Procedural animation and general character rigging.
-- Three.js scene construction, geometry, materials, lighting, shaders, animation, loaders, performance and post-processing.
-- Cinematography/editing, shot composition, storyboard/previsualization and beat synchronization.
-- Audio postproduction, mastering and captions/accessibility.
-- Compositing/VFX and render QA/delivery.
-- JSON contracts, software engineering, production asset management and continuity.
-- Facial animation/lip-sync, MediaPipe motion capture and mocap retargeting.
-- Video reference analysis and general video engineering.
-- Blender production at a general level, plus selected Blender rigging/previsualization references.
+## Unresolved capability gaps
 
-### Gaps addressed by the new priority additions
+1. Derivation-first 3D mathematics, numerical methods, error bounds and stability.
+2. Rotation-minimizing frames / parallel transport and long-body procedural deformation.
+3. Parametric creature anatomy and continuous organic deformation.
+4. Non-humanoid locomotion, balance, contact and collision.
+5. Mathematical fluid, water, atmosphere and volumetric models.
+6. Advanced shader/BRDF, lighting and color pipeline.
+7. Deterministic camera tracking, weighted target solving and rail constraints.
+8. DSP and procedural audio synthesis, including offline mixing.
+9. Deterministic offline rendering, checkpoint/recovery and synchronized clocks.
+10. Perceptual and temporal quality metrics for anatomy, movement, lighting, materials and composition.
+11. Individual review of all 146 Pending Review and 24 Priority Skills.
+12. Cross-document reconciliation of runtime choice/version assumptions. The imported PlayCanvas Skill says it is a candidate and not selected, while the base README declares it selected; this conflict must be resolved.
 
-The new `skills/priority/` collection adds specialized, implementation-oriented coverage for:
+## Status vocabulary
 
-- Blender Geometry Nodes and procedural environment construction.
-- Organic sculpting, hair/fur grooming, facial shape keys and detailed character rigging.
-- Simulation, weather, atmosphere and time-of-day look development.
-- PBR material construction, texture authoring, baking, retopology and UV workflows.
-- Lighting/look development, rendering, asset QA, optimization, export and batch automation.
-- Three.js camera implementation, spatial audio integration and physics-engine integration.
-
-These additions are complementary to existing Skills; they do not prove that the techniques are already mastered or compatible with a future production.
-
-## Remaining high-priority gaps
-
-1. **Mathematical foundations:** no single dedicated Skill currently provides a rigorous, derivation-first treatment of 3D linear algebra, differential geometry, curve theory, numerical methods, error bounds and stability.
-2. **Long-body procedural deformation:** no dedicated document fully covers rotation-minimizing frames, parallel transport, Frenet-frame singularities, ring-surface construction, twist control and deterministic deformation for serpentine creatures.
-3. **Procedural creature anatomy:** general sculpting and rigging guides do not fully specify parametric anatomy, region-dependent body profiles, continuous mesh deformation or creature-specific secondary motion.
-4. **Procedural locomotion and contact:** no complete implementation guide has yet been verified for multi-limb contact, balance, ground adaptation and non-humanoid gait generation.
-5. **Fluid and atmosphere mathematics:** general Blender simulation and shader references are not equivalent to a mathematical treatment of wave models, fluid solvers, volumetric integration and temporal stability.
-6. **Cinematic camera systems:** camera/shot Skills cover cinematographic intent, but a rigorous implementation guide is still needed for weighted target solving, rail constraints, motion smoothing, deterministic shake and continuity constraints.
-7. **Offline deterministic rendering:** the repository needs an explicit design for absolute-time evaluation, random-seed control, frame scheduling, checkpoints, recovery and synchronized audio rendering.
-8. **DSP and procedural audio:** existing audio Skills cover postproduction and the new Three.js Skill covers spatial playback; deeper synthesis, filters, envelopes, sound design algorithms, mixing and loudness validation still need derivation and tests.
-9. **Visual quality measurement:** current QA Skills are useful, but objective/consistent metrics for anatomy, movement, material response, lighting, composition and temporal flicker still need to be defined.
-
-## Audit status policy
-
-- `INVENTORIED`: path and metadata found.
+- `INVENTORIED`: path and provenance located.
 - `READ`: complete document reviewed.
-- `CROSS-REFERENCED`: technique compared with Crimson Loong and other Skills.
-- `IMPLEMENTED IN ISOLATION`: independent implementation completed.
-- `VERIFIED`: test and visual evidence passes.
-- `MASTERED / READY TO APPLY`: mathematical explanation, independent implementation, failure analysis, compatibility and repeatable verification are all demonstrated.
+- `MAPPED`: techniques related to domains and modules.
+- `CROSS-REFERENCED`: technique checked against other Skills and source implementations.
+- `IMPLEMENTED IN ISOLATION`: independent implementation executed.
+- `VERIFIED`: repeatable tests and visual/technical evidence pass.
+- `MASTERED / READY TO APPLY`: derivation, independent implementation, failure analysis, compatibility and repeatable verification demonstrated.
 
-No Skill is promoted to MASTERED by importing it. All 24 newly added Skills remain PRIORITY / STUDY PENDING. The 146 existing Pending Review documents remain Pending Review until individually audited.
+No Skill becomes mastered merely by being imported or read.
 
-## Next audit work
+## Next work
 
-1. Read every existing Pending Review Skill individually and record techniques, algorithms, equations, parameter definitions, examples, dependencies, version assumptions and licensing.
-2. Reconcile duplicates and partial overlaps against Core and Imported Skills.
-3. Search for permissively licensed sources for the remaining mathematics and deterministic rendering gaps. Do not import sources with incompatible or unclear licenses.
-4. Build isolated test exercises before considering mastery.
-5. Keep this research independent from JEDL production integration until the user explicitly authorizes that phase.
+1. Read and classify every Pending Review Skill individually.
+2. Read and classify all 24 Priority Skills and their included references.
+3. Audit candidate repositories and add only useful, licensed, attributable references.
+4. Complete per-module algorithm, formula, pseudocode, dependency, lifecycle and interface catalogues.
+5. Implement isolated exercises and automated/visual tests for each critical capability.
+6. Reconcile architecture, registry, Skills and code; preserve this work in reviewable PRs.
+7. Do not claim global completion until all applicable rows in the master matrix have evidence.
+
+## Boundaries
+
+This PR is research and knowledge engineering. It does not integrate new Skills into the production pipeline, modify Crimson Loong, or claim mobile rendering/export success.
