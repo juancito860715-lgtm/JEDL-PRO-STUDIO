@@ -1,5 +1,9 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
+from semantic_engine import SemanticEngine, SkillRuntime
 from semantic_engine.curation import audit_curation
 
 
@@ -138,6 +142,49 @@ class SemanticCurationTests(unittest.TestCase):
                 "schema_version": "1.0.0", "categories": [],
                 "synonym_groups": [], "relations": [],
             })
+
+
+    def test_reviewed_curation_is_loaded_by_engine_and_runtime(self):
+        source = {
+            "schema_version": "1.0.0",
+            "entry_count": 2,
+            "entries": [
+                {"id": "04-01", "number": "04", "term": "gato", "category": ""},
+                {"id": "51-01", "number": "51", "term": "minino", "category": ""},
+            ],
+        }
+        manifest = {
+            "schema_version": "1.0.0",
+            "categories": [{
+                "id": "cat-001", "entry_id": "04-01",
+                "category": "animal", **reviewed(),
+            }],
+            "synonym_groups": [{
+                "id": "syn-001", "canonical": "gato",
+                "variants": ["minino"], **reviewed(),
+            }],
+            "relations": [{
+                "id": "rel-001", "subject_entry_id": "04-01",
+                "predicate": "associated_with", "object_entry_id": "51-01",
+                **reviewed(),
+            }],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            source_path = Path(directory) / "source.json"
+            curation_path = Path(directory) / "curation.json"
+            source_path.write_text(json.dumps(source), encoding="utf-8")
+            curation_path.write_text(json.dumps(manifest), encoding="utf-8")
+            engine = SemanticEngine.from_json(source_path, curation_path=curation_path)
+            runtime = SkillRuntime(engine)
+
+            self.assertEqual(runtime.execute("SK04", {"term": "minino"}), "gato")
+            self.assertEqual(runtime.execute("SK06"), {"animal": ["04"]})
+            relation = next(item for item in runtime.execute("SK07") if item["type"] == "associated_with")
+            self.assertEqual(relation["entry_ids"], ["04-01", "51-01"])
+            self.assertEqual(relation["provenance"]["source_name"], "Diccionario de referencia")
+            self.assertTrue(relation["directed"])
+            self.assertEqual(runtime.execute("SK08", {"number": "04"})["neighbors"], ["51"])
+            self.assertTrue(runtime.execute("SK15", {"left": "04", "right": "51"})["connected"])
 
 
 if __name__ == "__main__":
