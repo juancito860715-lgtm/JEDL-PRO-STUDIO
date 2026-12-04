@@ -7,7 +7,7 @@ import re, unicodedata
 def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKD", str(text))
     text = "".join(c for c in text if not unicodedata.combining(c)).casefold()
-    return re.sub(r"\\s+", " ", re.sub(r"[^\\w\\s]", " ", text)).strip()
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", text)).strip()
 
 class SemanticEngine:
     """12-skill deterministic semantic engine; source terms are never split by commas."""
