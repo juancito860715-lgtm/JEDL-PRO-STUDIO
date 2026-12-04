@@ -11,9 +11,10 @@ def normalize(text: str) -> str:
 
 class SemanticEngine:
     """12-skill deterministic semantic engine; source terms are never split by commas."""
-    def __init__(self, entries: list[dict], synonyms: dict | None = None, observations_path: str | Path | None = None, curated_relations: list[dict] | None = None):
+    def __init__(self, entries: list[dict], synonyms: dict | None = None, observations_path: str | Path | None = None, curated_relations: list[dict] | None = None, curated_synonym_terms: list[str] | None = None):
         self.observations_path = Path(observations_path) if observations_path is not None else None
         self.curated_relations = list(curated_relations or [])
+        self.curated_synonym_terms = {normalize(term) for term in (curated_synonym_terms or []) if normalize(term)}
         self.entries = []
         for row in entries:
             n = str(row["number"]).strip().zfill(2)
@@ -84,6 +85,7 @@ class SemanticEngine:
         entries = [dict(row) for row in data["entries"]]
         merged_synonyms = {key: list(values) for key, values in (synonyms or {}).items()}
         curated_relations = []
+        curated_synonym_terms = []
         if curation_path is not None:
             curation = json.loads(Path(curation_path).read_text(encoding="utf-8"))
             from .curation import audit_curation
@@ -95,8 +97,9 @@ class SemanticEngine:
                 row["curated_categories"] = categories_by_entry.get(row.get("id"), [])
             for group in curation["synonym_groups"]:
                 merged_synonyms.setdefault(group["canonical"], []).extend(group["variants"])
+                curated_synonym_terms.extend([group["canonical"], *group["variants"]])
             curated_relations = list(curation["relations"])
-        return cls(entries, merged_synonyms, observations_path, curated_relations)
+        return cls(entries, merged_synonyms, observations_path, curated_relations, curated_synonym_terms)
 
     @classmethod
     def from_excel(cls, path: str | Path, synonyms: dict | None = None, observations_path: str | Path | None = None):
@@ -224,7 +227,7 @@ class SemanticEngine:
     # Skill 12: audit
     def audit(self) -> dict:
         nums={e["number"] for e in self.entries}; ids=[e.get("id","") for e in self.entries]
-        return {"entry_count":len(self.entries),"number_count":len(nums),"missing_numbers":[f"{i:02d}" for i in range(100) if f"{i:02d}" not in nums],"duplicate_ids":sorted(k for k,v in Counter(ids).items() if k and v>1),"empty_categories":sum(not e["category"] and not e.get("curated_categories") for e in self.entries),"curated_category_assignments":sum(len(e.get("curated_categories", [])) for e in self.entries),"curated_synonym_terms":len(self.synonyms),"curated_relations":len(self.curated_relations),"unique_normalized_terms":len(self.by_term),"polysemy_groups":len(self.polysemy())}
+        return {"entry_count":len(self.entries),"number_count":len(nums),"missing_numbers":[f"{i:02d}" for i in range(100) if f"{i:02d}" not in nums],"duplicate_ids":sorted(k for k,v in Counter(ids).items() if k and v>1),"empty_categories":sum(not e["category"] and not e.get("curated_categories") for e in self.entries),"curated_category_assignments":sum(len(e.get("curated_categories", [])) for e in self.entries),"curated_synonym_terms":len(self.curated_synonym_terms),"curated_relations":len(self.curated_relations),"unique_normalized_terms":len(self.by_term),"polysemy_groups":len(self.polysemy())}
 
     def report(self) -> dict:
         return {"audit":self.audit(),"polysemy":self.polysemy(),"classifications":self.classifications(),"relations":self.relations,"graph":{"nodes":100,"edges":len(self.relations)},"sample_04":{"meanings":[e["term"] for e in self.meanings("04")],"neighbors":self.neighbors("04"),"narrative":self.narrative("04")}}
