@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-import argparse,json
+import argparse,json,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from semantic_engine import SemanticEngine
 def main():
     p=argparse.ArgumentParser()
