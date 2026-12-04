@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Curated semantic annotations. Empty collections are intentional until each assertion has reviewable provenance.",
+  "categories": [],
+  "synonym_groups": [],
+  "relations": []
+}
