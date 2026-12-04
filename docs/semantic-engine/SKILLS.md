@@ -39,6 +39,21 @@ La implementación es funcional, pero no equivale a conocimiento semántico comp
 
 Las categorías, sinonimias, hiperónimos, hipónimos y relaciones conceptuales deben incorporarse mediante datos curados con procedencia y revisión, no generarse como hechos automáticamente. El sistema no realiza predicciones ni recomienda apuestas.
 
+## Persistencia de observaciones (SK10)
+
+La persistencia es opcional y se activa pasando `observations_path` al constructor o a `from_json`/`from_excel`. El archivo usa JSON versionado (`schema_version: 1`) y se escribe de forma atómica mediante un archivo temporal y reemplazo. Si no se configura una ruta, el comportamiento permanece en memoria como antes. Al cargar, se valida el contrato, el formato ISO `YYYY-MM-DD`, el número `00–99` y el tipo de la nota. No se guardan automáticamente datos externos ni el histórico original.
+
+```python
+engine = SemanticEngine.from_json(
+    "data/semantic-dictionary/source.json",
+    observations_path="var/observations.json",
+)
+```
+
+## Validación del runtime
+
+Un payload omitido (`None`) se trata como objeto vacío para permitir skills sin entradas. Cualquier payload explícito que no sea un objeto JSON/Python (`dict`) se rechaza, incluso si es falso/vacío, como `[]` o `""`.
+
 ## Pruebas
 
 `python -m unittest discover -s tests -p "test_skill_runtime.py" -v`

@@ -47,9 +47,10 @@ class SkillRuntime:
 
     @staticmethod
     def _number(value: Any) -> str:
-        number = str(value).strip().zfill(2)
-        if not number.isdigit() or not 0 <= int(number) <= 99:
-            raise ValueError("number must be between 00 and 99")
+        raw = str(value).strip()
+        number = raw.zfill(2)
+        if not raw.isdigit() or len(number) != 2 or not 0 <= int(number) <= 99:
+            raise ValueError("number must be between 00 and 99 using one or two digits")
         return number
 
     def _register_defaults(self) -> None:
@@ -74,9 +75,12 @@ class SkillRuntime:
         return [asdict(skill) for skill, _ in self._handlers.values()]
 
     def execute(self, skill_id: str, payload: dict[str, Any] | None = None) -> Any:
-        data = payload or {}
-        if not isinstance(data, dict):
+        if payload is None:
+            data = {}
+        elif not isinstance(payload, dict):
             raise TypeError("payload must be a JSON object")
+        else:
+            data = payload
         if skill_id not in self._handlers:
             raise KeyError(f"unknown skill: {skill_id}")
         skill, handler = self._handlers[skill_id]

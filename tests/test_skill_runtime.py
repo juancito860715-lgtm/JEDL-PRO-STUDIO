@@ -1,4 +1,7 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from semantic_engine import SemanticEngine, SkillRuntime
 
@@ -74,10 +77,42 @@ class SkillRuntimeTests(unittest.TestCase):
     def test_validation(self):
         with self.assertRaises(ValueError):
             self.runtime.execute("SK01", {})
+        with self.assertRaises(TypeError):
+            self.runtime.execute("SK01", [])
+        with self.assertRaises(TypeError):
+            self.runtime.execute("SK01", "")
+        with self.assertRaises(ValueError):
+            self.runtime.execute("SK01", {"number": "004"})
         with self.assertRaises(KeyError):
             self.runtime.execute("SK99")
         with self.assertRaises(ValueError):
             self.runtime.execute("SK13", {"query": "!!!"})
+
+    def test_observations_persist_across_engine_instances(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = Path(directory) / "state" / "observations.json"
+            first = SemanticEngine([row("04", "04-1", "gato")], observations_path=store)
+            first.add_observation("2026-12-04", "4", "nota de prueba")
+            second = SemanticEngine([row("04", "04-1", "gato")], observations_path=store)
+            self.assertEqual(second.observations_between("2026-12-04", "2026-12-04"), [
+                {"date": "2026-12-04", "number": "04", "note": "nota de prueba"}
+            ])
+            saved = json.loads(store.read_text(encoding="utf-8"))
+            self.assertEqual(saved["schema_version"], 1)
+            self.assertEqual(len(saved["observations"]), 1)
+
+    def test_observation_store_rejects_invalid_contract(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = Path(directory) / "observations.json"
+            store.write_text('{"schema_version": 9, "observations": []}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                SemanticEngine([row("04", "04-1", "gato")], observations_path=store)
+
+    def test_observation_validation_is_strict(self):
+        with self.assertRaises(ValueError):
+            self.engine.add_observation("20261204", "04", "fecha no canónica")
+        with self.assertRaises(ValueError):
+            self.engine.add_observation("2026-12-04", "100", "fuera de rango")
 
 
 if __name__ == "__main__":
