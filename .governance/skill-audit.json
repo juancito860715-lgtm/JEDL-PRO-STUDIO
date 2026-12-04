@@ -2,6 +2,61 @@
   "schema_version": "1.0.0",
   "completed_tasks": [
     {
+      "task_id": "semantic-skill-execution-audit",
+      "status": "implementation-awaiting-ci",
+      "summary": "Se añadió una auditoría descriptiva que invoca SK01–SK16 mediante SkillRuntime sobre el diccionario fuente actual y el manifiesto de curación. Verifica contratos, ejecución, resultados deterministas, procedencia, round-trip temporal aislado y que los archivos fuente permanecen intactos. No carga históricos de sorteos ni evalúa predicción, candidatos o probabilidades.",
+      "consulted_skills": [
+        {
+          "id": "software-engineering",
+          "path": "skills/core/software-engineering/SKILL.md",
+          "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221"
+        },
+        {
+          "id": "python-engineering",
+          "path": "skills/core/python-engineering/SKILL.md",
+          "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd"
+        },
+        {
+          "id": "json-contracts",
+          "path": "skills/core/json-contracts/SKILL.md",
+          "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e"
+        }
+      ],
+      "applied_decisions": [
+        "Mantener el motor semántico independiente y limitar el cambio a semantic_engine, scripts, tests, workflow semántico y gobernanza de esta auditoría.",
+        "Invocar todas las 16 habilidades a través del dispatcher público SkillRuntime, sin llamar directamente a métodos internos para sustituir las pruebas del runtime.",
+        "Usar una observación sintética en un directorio temporal para verificar SK10 sin modificar el repositorio ni conservar datos de prueba.",
+        "Comparar SHA-256 del diccionario y del manifiesto antes y después de la auditoría.",
+        "Emitir JSON versionado con catálogo, estado por habilidad, huellas de salida, auditoría del motor y procedencia de curación.",
+        "No leer ni incorporar históricos de sorteos y no calcular universos de candidatos, tasas de acierto, probabilidades ni métricas predictivas."
+      ],
+      "changed_files": [
+        "scripts/audit_semantic_skill_runtime.py",
+        "tests/test_semantic_skill_audit.py",
+        ".github/workflows/semantic-engine.yml",
+        ".governance/preflight.json",
+        ".governance/skill-audit.json"
+      ],
+      "validation": {
+        "status": "pending-github-actions",
+        "required": [
+          "Skill governance gate y validación SHA-256 de las tres Skills consultadas",
+          "Python compileall",
+          "Suites existentes del motor, runtime, curación e integración de snapshot",
+          "Pruebas nuevas de ejecución de SK01–SK16, determinismo y preservación de entradas",
+          "Ejecución del auditor CLI sobre source.json y curation.json",
+          "Artefacto semantic-engine-audits con semantic-skill-runtime-audit.json"
+        ],
+        "note": "No se afirma ningún resultado hasta observar GitHub Actions sobre el SHA exacto del PR."
+      },
+      "limitations": [
+        "La auditoría prueba la ejecución y el comportamiento descriptivo documentado de las habilidades, no la verdad de asociaciones lingüísticas no curadas.",
+        "SK04 y SK06 pueden devolver resultados vacíos porque el manifiesto de curación actual no contiene sinónimos ni categorías aprobadas.",
+        "La polisemia exacta indica términos normalizados repetidos, no equivalencia conceptual.",
+        "No se evalúa ninguna capacidad predictiva ni se procesa un histórico de sorteos."
+      ]
+    },
+    {
       "task_id": "hito-5-review-corrections",
       "status": "implementation-submitted-for-review",
       "summary": "Correcciones de Hito 5 más endurecimiento de escaneo de decodificación, validación CFR basada en timestamps reales, pruebas completas de audio, verificación no destructiva de preflight y recuperación de Skills oficiales PlayCanvas/PixiJS. Los flags FFmpeg por plataforma siguen pendientes hasta verificar una versión fijada.",
