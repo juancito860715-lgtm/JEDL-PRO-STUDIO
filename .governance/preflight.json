@@ -1,107 +1,58 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "procedural-clip-mechanism",
-  "task": "clip procedural de prueba desde JSON",
+  "task_id": "semantic-skill-execution-audit",
+  "task": "Añadir auditoría descriptiva reproducible de la ejecución SK01–SK16 sobre el diccionario fuente y su manifiesto de curación, sin datos históricos de sorteos, ranking, candidatos ni evaluación predictiva.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
-    "examples/procedural-clip/shots.json",
-    "examples/procedural-clip/shots.schema.json",
-    "scripts/render_procedural_clip.py",
-    "scripts/verify_procedural_clip.py",
-    "scripts/test_procedural_clip.py",
-    "scripts/run_procedural_clip_ci.py",
-    ".github/workflows/procedural-clip.yml",
-    "reports/procedural-clip.mp4",
-    "reports/procedural-clip-ffprobe.json",
-    "reports/procedural-clip-decode-scan.json",
-    "reports/procedural-clip-determinism.json",
-    "reports/procedural-clip-manifest.json",
-    "reports/procedural-clip-failure.json (solo si falla)"
+    "scripts/audit_semantic_skill_runtime.py",
+    "tests/test_semantic_skill_audit.py",
+    ".github/workflows/semantic-engine.yml",
+    ".governance/preflight.json",
+    ".governance/skill-audit.json"
   ],
   "risk_level": "low",
   "tests_required": [
-    "Validación JSON Schema Draft 2020-12 antes de renderizar; additionalProperties=false",
-    "Rechazo de campos desconocidos y tiempos no enteros",
-    "Función pura frame(index) y hash estable al evaluar cuadros en orden inverso",
-    "Pruebas JSON válido/inválido, frame fuera de rango y determinismo",
-    "Reapertura con ffprobe JSON: resolución, fps, duración y número de cuadros",
-    "Escaneo completo ffmpeg -xerror -v error -i clip.mp4 -f null - con stderr vacío",
-    "SHA-256 del MP4 y manifiesto de versiones/comando/run/commit",
-    "No usar GLB ni descargar recursos externos; no ejecutar skills/pending-review"
+    "Ejecutar SK01–SK16 mediante SkillRuntime con fixtures sintéticos controlados y diccionario fuente actual.",
+    "Comprobar contrato de registro, entradas obligatorias, normalización, procedencia, relaciones, grafo, contexto literal, observaciones aisladas, narrativa, auditoría, búsqueda, comparación, explicación y lotes.",
+    "Verificar que el diccionario fuente y curation.json no se modifican.",
+    "Validar que el informe JSON tiene esquema/versionado, recuentos consistentes y orden determinista.",
+    "Ejecutar pruebas unitarias, integración del snapshot y auditoría CLI en GitHub Actions."
   ],
   "consulted_skills": [
     {
-      "id": "json-contracts",
-      "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Definir un contrato JSON versionado con tipos, unidades y tiempos enteros; validar contra JSON Schema Draft 2020-12 y rechazar campos desconocidos antes de renderizar.",
+      "id": "software-engineering",
+      "path": "skills/core/software-engineering/SKILL.md",
+      "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
+      "applied_guidance": "Mantener el cambio mínimo, definir aceptación verificable, probar casos normales y errores, preservar contratos y reportar exclusivamente resultados observados en CI.",
       "applies_to": [
-        "examples/procedural-clip/shots.json",
-        "examples/procedural-clip/shots.schema.json",
-        "scripts/render_procedural_clip.py"
+        "scripts/audit_semantic_skill_runtime.py",
+        "tests/test_semantic_skill_audit.py",
+        ".github/workflows/semantic-engine.yml"
       ],
-      "evidence_summary": "Skill leída completa desde la ruta core; el esquema fija propiedades y additionalProperties=false y el renderer valida antes de abrir FFmpeg."
+      "evidence_summary": "Skill completa leída; la auditoría se limita al runtime semántico, incorpora pruebas de regresión y no altera el snapshot ni los contratos públicos."
     },
     {
       "id": "python-engineering",
       "path": "skills/core/python-engineering/SKILL.md",
       "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
-      "applied_guidance": "Usar pathlib, anotaciones, funciones pequeñas, subprocess con argv y manejo explícito de errores; cubrir datos malformados y límites con tests.",
+      "applied_guidance": "Usar biblioteca estándar, pathlib, anotaciones, funciones deterministas, validación defensiva y pruebas de entradas malformadas y límites.",
       "applies_to": [
-        "scripts/render_procedural_clip.py",
-        "scripts/verify_procedural_clip.py",
-        "scripts/test_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py"
+        "scripts/audit_semantic_skill_runtime.py",
+        "tests/test_semantic_skill_audit.py"
       ],
-      "evidence_summary": "Skill leída completa; scripts tipados, procesos invocados con listas y tests de validación, límites y fallos."
+      "evidence_summary": "Skill completa leída; el runner usa Python estándar, lee JSON en UTF-8, valida estructuras y emite un informe reproducible."
     },
     {
-      "id": "procedural-animation",
-      "path": "skills/core/procedural-animation/SKILL.md",
-      "sha256": "f7bb520f432af6c3dcd27fbf739ecbcfabc4a19dabec9ba093400281f875a36b",
-      "applied_guidance": "Evaluar cada cuadro de forma determinista desde su índice y parámetros; fijar semilla, unidades temporales y easing declarado sin estado acumulado.",
+      "id": "json-contracts",
+      "path": "skills/core/json-contracts/SKILL.md",
+      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
+      "applied_guidance": "Versionar el informe, fijar campos y tipos, ordenar resultados y rechazar entradas incompletas o referencias no resolubles.",
       "applies_to": [
-        "examples/procedural-clip/shots.json",
-        "scripts/render_procedural_clip.py",
-        "scripts/test_procedural_clip.py"
+        "scripts/audit_semantic_skill_runtime.py",
+        "tests/test_semantic_skill_audit.py"
       ],
-      "evidence_summary": "Skill leída completa; el cuadro es función pura del índice, BPM y semilla fija, con comparación de hashes en orden normal e inverso."
-    },
-    {
-      "id": "cinematography-editing",
-      "path": "skills/core/cinematography-editing/SKILL.md",
-      "sha256": "495c56a9b2e2b638a8e91ae52e2da1da826a6c74e6844f824697bd95ed9f8c06",
-      "applied_guidance": "Separar dos planos con intención y límites de cuadro, corte en frame entero y paneo motivado con curva smoothstep explícita.",
-      "applies_to": [
-        "examples/procedural-clip/shots.json",
-        "scripts/render_procedural_clip.py"
-      ],
-      "evidence_summary": "Skill leída completa; dos shot IDs temporizados, composición wide/medium, corte exacto y paneo ease-in-out reproducible."
-    },
-    {
-      "id": "video-engineering",
-      "path": "skills/core/video-engineering/SKILL.md",
-      "sha256": "b6791e948852d690551c1f4e8f8d5591675869f5c86cdb58f7a0ade100cd691a",
-      "applied_guidance": "Usar fps racional y cuadros enteros, codificar por stdin RGB sin PNG intermedios y reabrir con ffprobe más escaneo de decodificación completo.",
-      "applies_to": [
-        "scripts/render_procedural_clip.py",
-        "scripts/verify_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py"
-      ],
-      "evidence_summary": "Skill leída completa; base temporal racional, FFmpeg stdin/argv, ffprobe y decode scan estricto."
-    },
-    {
-      "id": "render-qa-delivery",
-      "path": "skills/core/render-qa-delivery/SKILL.md",
-      "sha256": "8291f223394b25c2a7bccdecbf7db76508e45aefe5feadfb66116a4558355459",
-      "applied_guidance": "Fijar criterios antes del render y entregar checksum, versiones, comando, run, commit, datos ffprobe, escaneo y limitaciones.",
-      "applies_to": [
-        "scripts/verify_procedural_clip.py",
-        "scripts/run_procedural_clip_ci.py",
-        "reports/procedural-clip-manifest.json"
-      ],
-      "evidence_summary": "Skill leída completa; validación posterior independiente y manifiesto con huella, herramientas y límites explícitos."
+      "evidence_summary": "Skill completa leída; el informe declara schema_version, estructura estable, totales reconciliados y referencias de procedencia sin inferencias."
     }
   ]
 }
