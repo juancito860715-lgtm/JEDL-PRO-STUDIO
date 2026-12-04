@@ -36,6 +36,14 @@ class SemanticEngine:
         self.observations=[]
 
     @classmethod
+    def from_json(cls, path: str | Path, synonyms: dict | None = None):
+        import json
+        data=json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(data,dict) or not isinstance(data.get("entries"),list): raise ValueError("invalid semantic dictionary JSON contract")
+        if data.get("entry_count") != len(data["entries"]): raise ValueError("entry_count does not match entries")
+        return cls(data["entries"],synonyms)
+
+    @classmethod
     def from_excel(cls, path: str | Path, synonyms: dict | None = None):
         try: from openpyxl import load_workbook
         except ImportError as exc: raise RuntimeError("Install openpyxl==3.1.5") from exc
