@@ -11,7 +11,8 @@ def normalize(text: str) -> str:
 
 class SemanticEngine:
     """12-skill deterministic semantic engine; source terms are never split by commas."""
-    def __init__(self, entries: list[dict], synonyms: dict | None = None):
+    def __init__(self, entries: list[dict], synonyms: dict | None = None, observations_path: str | Path | None = None):
+        self.observations_path = Path(observations_path) if observations_path is not None else None
         self.entries = []
         for row in entries:
             n = str(row["number"]).strip().zfill(2)
@@ -33,18 +34,56 @@ class SemanticEngine:
         self.graph={f"{i:02d}":set() for i in range(100)}
         for edge in self.relations:
             a,b=edge["numbers"]; self.graph[a].add(b); self.graph[b].add(a)
-        self.observations=[]
+        self.observations = self._load_observations() if self.observations_path else []
+
+    def _load_observations(self) -> list[dict]:
+        if self.observations_path is None or not self.observations_path.exists():
+            return []
+        import json
+        try:
+            data = json.loads(self.observations_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError("cannot read observations store") from exc
+        if not isinstance(data, dict) or data.get("schema_version") != 1 or not isinstance(data.get("observations"), list):
+            raise ValueError("invalid observations store contract")
+        records = []
+        for item in data["observations"]:
+            if not isinstance(item, dict) or set(item) != {"date", "number", "note"}:
+                raise ValueError("invalid observation record")
+            observed_on, number, note = item["date"], item["number"], item["note"]
+            if not isinstance(observed_on, str) or date.fromisoformat(observed_on).isoformat() != observed_on:
+                raise ValueError("observation date must use YYYY-MM-DD")
+            if not isinstance(number, str) or len(number) != 2 or not number.isdigit() or not 0 <= int(number) <= 99:
+                raise ValueError("observation number must use 00-99")
+            if not isinstance(note, str):
+                raise ValueError("observation note must be text")
+            records.append({"date": observed_on, "number": number, "note": note})
+        return sorted(records, key=lambda x: (x["date"], x["number"]))
+
+    def _save_observations(self, observations: list[dict]) -> None:
+        if self.observations_path is None:
+            return
+        import json
+        self.observations_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.observations_path.with_name(self.observations_path.name + ".tmp")
+        payload = {"schema_version": 1, "observations": observations}
+        try:
+            temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            temporary.replace(self.observations_path)
+        finally:
+            if temporary.exists():
+                temporary.unlink()
 
     @classmethod
-    def from_json(cls, path: str | Path, synonyms: dict | None = None):
+    def from_json(cls, path: str | Path, synonyms: dict | None = None, observations_path: str | Path | None = None):
         import json
         data=json.loads(Path(path).read_text(encoding="utf-8"))
         if not isinstance(data,dict) or not isinstance(data.get("entries"),list): raise ValueError("invalid semantic dictionary JSON contract")
         if data.get("entry_count") != len(data["entries"]): raise ValueError("entry_count does not match entries")
-        return cls(data["entries"],synonyms)
+        return cls(data["entries"],synonyms,observations_path)
 
     @classmethod
-    def from_excel(cls, path: str | Path, synonyms: dict | None = None):
+    def from_excel(cls, path: str | Path, synonyms: dict | None = None, observations_path: str | Path | None = None):
         try: from openpyxl import load_workbook
         except ImportError as exc: raise RuntimeError("Install openpyxl==3.1.5") from exc
         wb=load_workbook(path,read_only=True,data_only=True)
@@ -54,7 +93,7 @@ class SemanticEngine:
             if len(r)>=4 and r[1] is not None and r[2] is not None and r[3] is not None and str(r[1]).strip().isdigit():
                 rows.append({"number":r[1],"id":str(r[2]),"term":str(r[3]),"category":r[5] if len(r)>5 else "", "relation_notes":r[6] if len(r)>6 else "", "notes":r[7] if len(r)>7 else ""})
         wb.close()
-        return cls(rows,synonyms)
+        return cls(rows,synonyms,observations_path)
 
     # Skill 1: dictionary
     def meanings(self, number: str) -> list[dict]:
@@ -121,10 +160,16 @@ class SemanticEngine:
 
     # Skill 10: dated observations, not prediction
     def add_observation(self, observed_on: str, number: str, note: str) -> None:
-        date.fromisoformat(observed_on); n=str(number).zfill(2)
-        if n not in self.graph: raise ValueError("number must be 00-99")
-        self.observations.append({"date":observed_on,"number":n,"note":str(note)})
-        self.observations.sort(key=lambda x:(x["date"],x["number"]))
+        parsed_date = date.fromisoformat(observed_on)
+        if parsed_date.isoformat() != observed_on:
+            raise ValueError("date must use YYYY-MM-DD")
+        n = str(number).strip().zfill(2)
+        if not n.isdigit() or len(n) != 2 or n not in self.graph:
+            raise ValueError("number must be 00-99")
+        record = {"date": observed_on, "number": n, "note": str(note)}
+        updated = sorted([*self.observations, record], key=lambda x: (x["date"], x["number"]))
+        self._save_observations(updated)
+        self.observations = updated
 
     def observations_between(self, start: str, end: str) -> list[dict]:
         a,b=date.fromisoformat(start),date.fromisoformat(end)
