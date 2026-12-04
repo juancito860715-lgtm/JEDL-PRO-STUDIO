@@ -47,9 +47,10 @@ class SkillRuntime:
 
     @staticmethod
     def _number(value: Any) -> str:
-        number = str(value).strip().zfill(2)
-        if not number.isdigit() or not 0 <= int(number) <= 99:
-            raise ValueError("number must be between 00 and 99")
+        raw = str(value).strip()
+        number = raw.zfill(2)
+        if not raw.isdigit() or len(number) != 2 or not 0 <= int(number) <= 99:
+            raise ValueError("number must be between 00 and 99 using one or two digits")
         return number
 
     def _register_defaults(self) -> None:
