@@ -74,9 +74,12 @@ class SkillRuntime:
         return [asdict(skill) for skill, _ in self._handlers.values()]
 
     def execute(self, skill_id: str, payload: dict[str, Any] | None = None) -> Any:
-        data = payload or {}
-        if not isinstance(data, dict):
+        if payload is None:
+            data = {}
+        elif not isinstance(payload, dict):
             raise TypeError("payload must be a JSON object")
+        else:
+            data = payload
         if skill_id not in self._handlers:
             raise KeyError(f"unknown skill: {skill_id}")
         skill, handler = self._handlers[skill_id]
