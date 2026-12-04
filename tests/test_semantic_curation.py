@@ -192,5 +192,42 @@ class SemanticCurationTests(unittest.TestCase):
             self.assertEqual(audit["curated_relations"], 1)
 
 
+    def test_audit_counts_only_synonym_terms_from_curation(self):
+        source = source_fixture()
+        manifest = {
+            "schema_version": "1.0.0",
+            "categories": [],
+            "synonym_groups": [],
+            "relations": [],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            source_path = Path(directory) / "source.json"
+            curation_path = Path(directory) / "curation.json"
+            source_path.write_text(json.dumps(source), encoding="utf-8")
+            curation_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            configured_only = SemanticEngine.from_json(
+                source_path,
+                synonyms={"gato": ["minino"]},
+                curation_path=curation_path,
+            )
+            self.assertEqual(len(configured_only.synonyms), 2)
+            self.assertEqual(configured_only.audit()["curated_synonym_terms"], 0)
+
+            manifest["synonym_groups"] = [{
+                "id": "syn-001",
+                "canonical": "gato",
+                "variants": ["felino"],
+                **reviewed(),
+            }]
+            curation_path.write_text(json.dumps(manifest), encoding="utf-8")
+            curated = SemanticEngine.from_json(
+                source_path,
+                synonyms={"gato": ["minino"]},
+                curation_path=curation_path,
+            )
+            self.assertEqual(curated.audit()["curated_synonym_terms"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()
