@@ -185,6 +185,11 @@ class SemanticCurationTests(unittest.TestCase):
             self.assertTrue(relation["directed"])
             self.assertEqual(runtime.execute("SK08", {"number": "04"})["neighbors"], ["51"])
             self.assertTrue(runtime.execute("SK15", {"left": "04", "right": "51"})["connected"])
+            audit = engine.audit()
+            self.assertEqual(audit["empty_categories"], 1)
+            self.assertEqual(audit["curated_category_assignments"], 1)
+            self.assertEqual(audit["curated_synonym_terms"], 2)
+            self.assertEqual(audit["curated_relations"], 1)
 
 
 if __name__ == "__main__":
