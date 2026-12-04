@@ -21,23 +21,34 @@ El motor expone un runtime ejecutable con 16 skills identificadas (SK01–SK16).
 | SK15 | Explicación de relación | Evidencia entre dos números |
 | SK16 | Consulta por lotes | Varias consultas de una vez |
 
-## Ejemplo
-
-```python
-from semantic_engine import SemanticEngine, SkillRuntime
-
-engine = SemanticEngine.from_json("data/semantic-dictionary/source.json")
-skills = SkillRuntime(engine)
-print(skills.execute("SK01", {"number": "04"}))
-print(skills.execute("SK13", {"query": "soldado"}))
-print(skills.execute("SK15", {"left": "04", "right": "51"}))
-```
-
 ## Límites de los datos actuales
 
-La implementación es funcional, pero no equivale a conocimiento semántico completo. El snapshot contiene 443 entradas de origen y actualmente las 443 categorías están vacías. No hay grupos de sinónimos curados en el snapshot. Por eso SK04 solo resolverá sinónimos cuando se inyecte un catálogo validado; SK06 devolverá categorías vacías; y SK07/SK14/SK15 no deben presentar coincidencias textuales como relaciones conceptuales. SK13 es búsqueda léxica, no comprensión de lenguaje natural.
+El snapshot conserva 443 entradas de origen. Las 443 categorías están vacías y no hay grupos de sinónimos curados en ese snapshot. Por eso SK04 solo resolverá sinónimos cuando se inyecte un catálogo validado; SK06 devolverá categorías vacías; y las coincidencias textuales no deben presentarse como relaciones conceptuales. SK13 es búsqueda léxica, no comprensión de lenguaje natural.
 
-Las categorías, sinonimias, hiperónimos, hipónimos y relaciones conceptuales deben incorporarse mediante datos curados con procedencia y revisión, no generarse como hechos automáticamente. El sistema no realiza predicciones ni recomienda apuestas.
+Las categorías, sinonimias, hiperónimos, hipónimos y relaciones conceptuales se incorporan mediante datos curados con procedencia y revisión, no se generan como hechos automáticamente. El sistema no realiza predicciones ni recomienda apuestas.
+
+## Catálogo de curación con procedencia
+
+`data/semantic-dictionary/curation.json` es un manifiesto separado del snapshot fuente. Se inicializa deliberadamente con tres colecciones vacías: `categories`, `synonym_groups` y `relations`. No se rellenan automáticamente las 443 categorías ni se altera `source.json`.
+
+Cada anotación debe tener:
+- Un ID de registro único.
+- Referencia a una entrada fuente válida cuando corresponda.
+- Estado `approved`, identidad de revisor y fecha ISO `YYYY-MM-DD`.
+- Evidencia trazable: tipo de fuente (`primary` o `reference`), nombre, localizador y extracto.
+- Para relaciones, un predicado de una lista permitida y dos IDs fuente distintos.
+- Para sinónimos, términos normalizados no ambiguos y sin pertenecer a dos grupos.
+
+El auditor rechaza IDs desconocidos, duplicados, registros sin revisión/evidencia, fechas no canónicas, sinónimos solapados y predicados no permitidos. No decide si una afirmación es verdadera por sí mismo: verifica que cada afirmación esté documentada y revisada. La calidad sustantiva de la evidencia requiere revisión humana.
+
+Ejecutar:
+
+```bash
+python scripts/audit_semantic_curation.py
+python -m unittest discover -s tests -p "test_semantic_curation.py" -v
+```
+
+El informe distingue asignaciones aprobadas, entradas aún sin categoría, grupos de sinónimos y relaciones. Con el manifiesto inicial, el resultado esperado es 0 anotaciones aprobadas y 443 entradas sin categoría; esto es un estado pendiente, no un error ni una clasificación inferida.
 
 ## Persistencia de observaciones (SK10)
 
@@ -56,4 +67,7 @@ Un payload omitido (`None`) se trata como objeto vacío para permitir skills sin
 
 ## Pruebas
 
-`python -m unittest discover -s tests -p "test_skill_runtime.py" -v`
+```bash
+python -m unittest discover -s tests -p "test_skill_runtime.py" -v
+python -m unittest discover -s tests -p "test_semantic_curation.py" -v
+```
