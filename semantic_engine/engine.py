@@ -224,7 +224,7 @@ class SemanticEngine:
     # Skill 12: audit
     def audit(self) -> dict:
         nums={e["number"] for e in self.entries}; ids=[e.get("id","") for e in self.entries]
-        return {"entry_count":len(self.entries),"number_count":len(nums),"missing_numbers":[f"{i:02d}" for i in range(100) if f"{i:02d}" not in nums],"duplicate_ids":sorted(k for k,v in Counter(ids).items() if k and v>1),"empty_categories":sum(not e["category"] for e in self.entries),"unique_normalized_terms":len(self.by_term),"polysemy_groups":len(self.polysemy())}
+        return {"entry_count":len(self.entries),"number_count":len(nums),"missing_numbers":[f"{i:02d}" for i in range(100) if f"{i:02d}" not in nums],"duplicate_ids":sorted(k for k,v in Counter(ids).items() if k and v>1),"empty_categories":sum(not e["category"] and not e.get("curated_categories") for e in self.entries),"curated_category_assignments":sum(len(e.get("curated_categories", [])) for e in self.entries),"curated_synonym_terms":len(self.synonyms),"curated_relations":len(self.curated_relations),"unique_normalized_terms":len(self.by_term),"polysemy_groups":len(self.polysemy())}
 
     def report(self) -> dict:
         return {"audit":self.audit(),"polysemy":self.polysemy(),"classifications":self.classifications(),"relations":self.relations,"graph":{"nodes":100,"edges":len(self.relations)},"sample_04":{"meanings":[e["term"] for e in self.meanings("04")],"neighbors":self.neighbors("04"),"narrative":self.narrative("04")}}
