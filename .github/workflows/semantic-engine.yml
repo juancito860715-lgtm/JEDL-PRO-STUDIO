@@ -9,8 +9,10 @@ on:
       - "tests/test_workbook_integration.py"
       - "tests/test_skill_runtime.py"
       - "tests/test_semantic_curation.py"
+      - "tests/test_semantic_skill_audit.py"
       - "scripts/run_semantic_engine.py"
       - "scripts/audit_semantic_curation.py"
+      - "scripts/audit_semantic_skill_runtime.py"
       - ".github/workflows/semantic-engine.yml"
   workflow_dispatch:
 permissions:
@@ -35,10 +37,14 @@ jobs:
         run: python -m unittest discover -s tests -p "test_semantic_curation.py" -v
       - name: Full source snapshot integration test
         run: python -m unittest discover -s tests -p "test_workbook_integration.py" -v
+      - name: Descriptive SK01-SK16 execution audit tests
+        run: python -m unittest discover -s tests -p "test_semantic_skill_audit.py" -v
       - name: Execute full dictionary audit
         run: python scripts/run_semantic_engine.py --source-json data/semantic-dictionary/source.json --output artifacts/semantic-engine-audit.json
       - name: Validate provenance-first semantic curation
         run: python scripts/audit_semantic_curation.py --output artifacts/semantic-curation-audit.json
+      - name: Execute all sixteen semantic skills on the source snapshot
+        run: python scripts/audit_semantic_skill_runtime.py --source-json data/semantic-dictionary/source.json --curation-json data/semantic-dictionary/curation.json --output artifacts/semantic-skill-runtime-audit.json
       - name: Upload semantic audits
         uses: actions/upload-artifact@v4
         with:
