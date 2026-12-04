@@ -81,6 +81,8 @@ class SkillRuntimeTests(unittest.TestCase):
             self.runtime.execute("SK01", [])
         with self.assertRaises(TypeError):
             self.runtime.execute("SK01", "")
+        with self.assertRaises(ValueError):
+            self.runtime.execute("SK01", {"number": "004"})
         with self.assertRaises(KeyError):
             self.runtime.execute("SK99")
         with self.assertRaises(ValueError):
