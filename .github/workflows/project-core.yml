@@ -6,6 +6,7 @@ on:
       - "semantic_engine/**"
       - "tests/test_semantic_engine.py"
       - "tests/test_workbook_integration.py"
+      - "tests/test_skill_runtime.py"
       - "scripts/run_semantic_engine.py"
       - "src/core/**"
       - "src/adapters/**"
@@ -64,6 +65,7 @@ jobs:
           python tests/test_camera_track.py
           python -m compileall -q semantic_engine scripts/run_semantic_engine.py tests
           python -m unittest discover -s tests -p "test_semantic_engine.py" -v
+          python -m unittest discover -s tests -p "test_skill_runtime.py" -v
           python -m unittest discover -s tests -p "test_workbook_integration.py" -v
           while IFS= read -r file; do python -m json.tool "$file" >/dev/null; done < <(git ls-files '*.json')
       - name: Check JavaScript syntax
