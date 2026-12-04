@@ -5,7 +5,10 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import sys
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from semantic_engine import SemanticEngine, SkillRuntime
 from semantic_engine.curation import audit_curation
