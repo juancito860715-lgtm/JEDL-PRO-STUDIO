@@ -41,6 +41,8 @@ Cada anotación debe tener:
 
 El auditor rechaza IDs desconocidos, duplicados, registros sin revisión/evidencia, fechas no canónicas, sinónimos solapados y predicados no permitidos. No decide si una afirmación es verdadera por sí mismo: verifica que cada afirmación esté documentada y revisada. La calidad sustantiva de la evidencia requiere revisión humana.
 
+Cuando se proporciona `curation_path` a `SemanticEngine.from_json`, el motor valida el manifiesto antes de cargarlo y aplica las categorías, grupos de sinónimos y relaciones aprobadas al runtime. SK04, SK06, SK07, SK08 y SK15 consumen esas anotaciones; SK07 conserva extracto y procedencia de las relaciones curadas. El snapshot fuente permanece intacto. El CLI acepta `--curation` junto con `--source-json`. Las métricas de auditoría distinguen categorías aplicadas, términos de sinónimos curados y relaciones curadas.
+
 Ejecutar:
 
 ```bash
