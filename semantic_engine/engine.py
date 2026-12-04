@@ -68,7 +68,7 @@ class SemanticEngine:
         temporary = self.observations_path.with_name(self.observations_path.name + ".tmp")
         payload = {"schema_version": 1, "observations": observations}
         try:
-            temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             temporary.replace(self.observations_path)
         finally:
             if temporary.exists():
