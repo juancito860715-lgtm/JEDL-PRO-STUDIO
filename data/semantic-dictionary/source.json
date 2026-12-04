@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "source_file": "Diccionario_Semantico_Numerico_00-99.xlsx",
+  "source_sheet": "SIGNIFICADOS",
+  "extraction_note": "Values transcribed row-for-row; original term cells preserved; no splitting on commas or inference.",
+  "entry_count": 0,
+  "entries": []
+}
