@@ -9,7 +9,12 @@ def main():
     source.add_argument("--workbook")
     source.add_argument("--source-json")
     p.add_argument("--output",default="artifacts/semantic-engine-audit.json")
-    a=p.parse_args(); engine=SemanticEngine.from_excel(a.workbook) if a.workbook else SemanticEngine.from_json(a.source_json); report=engine.report()
+    p.add_argument("--curation", help="Optional reviewed curation manifest to load with --source-json")
+    a=p.parse_args()
+    if a.curation and not a.source_json:
+        p.error("--curation requires --source-json")
+    engine=SemanticEngine.from_excel(a.workbook) if a.workbook else SemanticEngine.from_json(a.source_json, curation_path=a.curation)
+    report=engine.report()
     Path(a.output).parent.mkdir(parents=True,exist_ok=True)
     Path(a.output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("SEMANTIC_ENGINE_OK "+json.dumps(report["audit"],ensure_ascii=False))

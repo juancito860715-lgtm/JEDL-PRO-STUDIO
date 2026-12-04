@@ -11,8 +11,9 @@ def normalize(text: str) -> str:
 
 class SemanticEngine:
     """12-skill deterministic semantic engine; source terms are never split by commas."""
-    def __init__(self, entries: list[dict], synonyms: dict | None = None, observations_path: str | Path | None = None):
+    def __init__(self, entries: list[dict], synonyms: dict | None = None, observations_path: str | Path | None = None, curated_relations: list[dict] | None = None):
         self.observations_path = Path(observations_path) if observations_path is not None else None
+        self.curated_relations = list(curated_relations or [])
         self.entries = []
         for row in entries:
             n = str(row["number"]).strip().zfill(2)
@@ -75,12 +76,27 @@ class SemanticEngine:
                 temporary.unlink()
 
     @classmethod
-    def from_json(cls, path: str | Path, synonyms: dict | None = None, observations_path: str | Path | None = None):
+    def from_json(cls, path: str | Path, synonyms: dict | None = None, observations_path: str | Path | None = None, curation_path: str | Path | None = None):
         import json
         data=json.loads(Path(path).read_text(encoding="utf-8"))
         if not isinstance(data,dict) or not isinstance(data.get("entries"),list): raise ValueError("invalid semantic dictionary JSON contract")
         if data.get("entry_count") != len(data["entries"]): raise ValueError("entry_count does not match entries")
-        return cls(data["entries"],synonyms,observations_path)
+        entries = [dict(row) for row in data["entries"]]
+        merged_synonyms = {key: list(values) for key, values in (synonyms or {}).items()}
+        curated_relations = []
+        if curation_path is not None:
+            curation = json.loads(Path(curation_path).read_text(encoding="utf-8"))
+            from .curation import audit_curation
+            audit_curation(data, curation)
+            categories_by_entry = {}
+            for record in curation["categories"]:
+                categories_by_entry.setdefault(record["entry_id"], []).append(record["category"])
+            for row in entries:
+                row["curated_categories"] = categories_by_entry.get(row.get("id"), [])
+            for group in curation["synonym_groups"]:
+                merged_synonyms.setdefault(group["canonical"], []).extend(group["variants"])
+            curated_relations = list(curation["relations"])
+        return cls(entries, merged_synonyms, observations_path, curated_relations)
 
     @classmethod
     def from_excel(cls, path: str | Path, synonyms: dict | None = None, observations_path: str | Path | None = None):
@@ -119,6 +135,8 @@ class SemanticEngine:
         out=defaultdict(set)
         for e in self.entries:
             if e["category"]: out[e["category"]].add(e["number"])
+            for category in e.get("curated_categories", []):
+                if category: out[category].add(e["number"])
         return {k:sorted(v) for k,v in sorted(out.items())}
 
     # Skill 7: evidence-labelled relations
@@ -136,6 +154,28 @@ class SemanticEngine:
                 for other in self.entries:
                     if other["number"]!=e["number"] and self.canonical_synonym(other["term"])==key:
                         add(e["number"],other["number"],key,"curated_synonym")
+        by_id = {entry.get("id"): entry for entry in self.entries if entry.get("id")}
+        for record in self.curated_relations:
+            subject = by_id[record["subject_entry_id"]]
+            object_entry = by_id[record["object_entry_id"]]
+            numbers = sorted((subject["number"], object_entry["number"]))
+            evidence = record["evidence"]
+            key = ("curated", record["subject_entry_id"], record["predicate"], record["object_entry_id"])
+            edges[key] = {
+                "numbers": numbers,
+                "term": f'{subject["term"]} {record["predicate"]} {object_entry["term"]}',
+                "type": record["predicate"],
+                "evidence": evidence["excerpt"],
+                "source": "curated",
+                "entry_ids": [record["subject_entry_id"], record["object_entry_id"]],
+                "directed": True,
+                "provenance": {
+                    "source_name": evidence["source_name"],
+                    "locator": evidence["locator"],
+                    "reviewed_by": record["reviewed_by"],
+                    "reviewed_at": record["reviewed_at"],
+                },
+            }
         return [edges[k] for k in sorted(edges)]
 
     # Skill 8: graph
@@ -184,7 +224,7 @@ class SemanticEngine:
     # Skill 12: audit
     def audit(self) -> dict:
         nums={e["number"] for e in self.entries}; ids=[e.get("id","") for e in self.entries]
-        return {"entry_count":len(self.entries),"number_count":len(nums),"missing_numbers":[f"{i:02d}" for i in range(100) if f"{i:02d}" not in nums],"duplicate_ids":sorted(k for k,v in Counter(ids).items() if k and v>1),"empty_categories":sum(not e["category"] for e in self.entries),"unique_normalized_terms":len(self.by_term),"polysemy_groups":len(self.polysemy())}
+        return {"entry_count":len(self.entries),"number_count":len(nums),"missing_numbers":[f"{i:02d}" for i in range(100) if f"{i:02d}" not in nums],"duplicate_ids":sorted(k for k,v in Counter(ids).items() if k and v>1),"empty_categories":sum(not e["category"] and not e.get("curated_categories") for e in self.entries),"curated_category_assignments":sum(len(e.get("curated_categories", [])) for e in self.entries),"curated_synonym_terms":len(self.synonyms),"curated_relations":len(self.curated_relations),"unique_normalized_terms":len(self.by_term),"polysemy_groups":len(self.polysemy())}
 
     def report(self) -> dict:
         return {"audit":self.audit(),"polysemy":self.polysemy(),"classifications":self.classifications(),"relations":self.relations,"graph":{"nodes":100,"edges":len(self.relations)},"sample_04":{"meanings":[e["term"] for e in self.meanings("04")],"neighbors":self.neighbors("04"),"narrative":self.narrative("04")}}
