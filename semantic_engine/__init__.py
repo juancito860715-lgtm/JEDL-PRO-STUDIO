@@ -1,2 +1,4 @@
 from .engine import SemanticEngine
-__all__ = ["SemanticEngine"]
+from .skills import SkillRuntime
+
+__all__ = ["SemanticEngine", "SkillRuntime"]
