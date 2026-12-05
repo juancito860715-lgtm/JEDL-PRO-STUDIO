@@ -21,7 +21,7 @@
     {
       "id": "software-engineering",
       "path": "skills/core/software-engineering/SKILL.md",
-      "sha256": "f8a851ceacc317634a7d1ba2746340747cadb550",
+      "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
       "applied_guidance": "Reproducir fallos con pruebas de regresión; cubrir unitarias e integración; revisar cambios y reportar solo resultados ejecutados.",
       "applies_to": [
         "tests/test_semantic_corpus_534.py",
