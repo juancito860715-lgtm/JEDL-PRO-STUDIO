@@ -9,8 +9,10 @@ on:
       - "tests/test_workbook_integration.py"
       - "tests/test_skill_runtime.py"
       - "tests/test_semantic_curation.py"
+      - "tests/test_semantic_dictionary_consolidator.py"
       - "scripts/run_semantic_engine.py"
       - "scripts/audit_semantic_curation.py"
+      - "scripts/consolidar_semantic_dictionary.py"
       - ".github/workflows/semantic-engine.yml"
   workflow_dispatch:
 permissions:
@@ -33,6 +35,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_skill_runtime.py" -v
       - name: Semantic curation provenance tests
         run: python -m unittest discover -s tests -p "test_semantic_curation.py" -v
+      - name: Semantic dictionary consolidator tests
+        run: python -m unittest discover -s tests -p "test_semantic_dictionary_consolidator.py" -v
       - name: Full source snapshot integration test
         run: python -m unittest discover -s tests -p "test_workbook_integration.py" -v
       - name: Execute full dictionary audit
