@@ -137,6 +137,32 @@ class SemanticDictionaryConsolidatorTests(unittest.TestCase):
         self.assertEqual(candidate_path.read_text(encoding="utf-8"), "candidate sentinel")
         self.assertEqual(audit_path.read_text(encoding="utf-8"), "audit sentinel")
 
+    def test_invalid_status_is_rejected(self):
+        batch = self._read_batch(1)
+        target = next(
+            item for item in batch["category_assignments"]
+            if item["source_id"] == "01-01"
+        )
+        target["status"] = "estado_inventado"
+        self._write_batch(1, batch)
+
+        with self.assertRaisesRegex(ConsolidationError, "estado inválido"):
+            consolidate(
+                SOURCE,
+                self.batches,
+                self.root / "candidate.json",
+                self.root / "audit.json",
+            )
+
+    def test_source_index_mismatch_is_rejected(self):
+        batch = self._read_batch(1)
+        batch["category_assignments"][0]["source_index"] += 1
+        self._write_batch(1, batch)
+        source, _ = load_source(SOURCE)
+
+        with self.assertRaisesRegex(ConsolidationError, "source_index no coincide"):
+            extract_batches(self.batches, source)
+
     def test_missing_mandatory_correction_target_is_rejected(self):
         for batch_number in range(1, 10):
             batch = self._read_batch(batch_number)
