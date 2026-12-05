@@ -434,10 +434,7 @@ def consolidate(
     validate_patch_definitions(source)
     entries, _origins = extract_batches(batches_dir, source)
 
-    # La única entrada que puede faltar en los lotes se recupera de la fuente.
-    if "10-06" not in entries:
-        pass
-
+    # apply_corrections recupera 10-06 desde la fuente si el lote no la incluye.
     processed, changed = apply_corrections(entries, source)
     metrics = validate_entries(entries, source)
 
@@ -447,6 +444,9 @@ def consolidate(
             raise ConsolidationError(
                 f"{source_id}: un patch alteró la identidad de la fuente."
             )
+
+    if sha256_file(source_path) != source_sha256:
+        raise ConsolidationError("source.json cambió durante la consolidación.")
 
     candidate = build_candidate_manifest(entries, source_sha256)
     audit = build_audit(metrics, source_sha256, processed, changed)
