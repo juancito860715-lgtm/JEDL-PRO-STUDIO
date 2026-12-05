@@ -33,7 +33,7 @@
     {
       "id": "python-engineering",
       "path": "skills/core/python-engineering/SKILL.md",
-      "sha256": "27b6a224a02324a237c673957362f8d9f91aa274",
+      "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
       "applied_guidance": "Usar Python del proyecto y biblioteca estándar; validar entradas, tipos y límites; aislar persistencia temporal y cubrir fallos.",
       "applies_to": [
         "tests/test_semantic_corpus_534.py",
@@ -44,7 +44,7 @@
     {
       "id": "json-contracts",
       "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "a5caf32bd6bf8ebac088b6161e10b61e05203eed",
+      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
       "applied_guidance": "Tratar source y curation como contratos versionados; verificar IDs, referencias, enums y evidencia sin inferir ni alterar el origen.",
       "applies_to": [
         "tests/test_semantic_corpus_534.py",
