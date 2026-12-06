@@ -160,3 +160,34 @@ class SkillRuntime:
         if len(numbers) > 100:
             raise ValueError("at most 100 numbers per batch")
         return [{"number": self._number(number), "meanings": self.engine.meanings(self._number(number))} for number in numbers]
+
+
+# --- SKILLS AVANZADAS INYECTADAS AUTOMÁTICAMENTE ---
+from . import advanced_skills
+
+# Intentar registrar en el diccionario de skills del motor
+try:
+    # Si el motor usa un diccionario llamado SKILLS o SKILL_CATALOG
+    if 'SKILLS' in globals():
+        SKILLS.update({
+            "SK17": advanced_skills.sk17_prospective_reconstruction,
+            "SK18": advanced_skills.sk18_paradigmatic_expansion,
+            "SK19": advanced_skills.sk19_syntagmatic_bridge,
+            "SK20": advanced_skills.sk20_narrative_coherence_checker,
+            "SK21": advanced_skills.sk21_semantic_density
+        })
+    elif 'SKILL_CATALOG' in globals():
+        # Si usa otra estructura, se añade aquí
+        for skill_id, func in [
+            ("SK17", advanced_skills.sk17_prospective_reconstruction),
+            ("SK18", advanced_skills.sk18_paradigmatic_expansion),
+            ("SK19", advanced_skills.sk19_syntagmatic_bridge),
+            ("SK20", advanced_skills.sk20_narrative_coherence_checker),
+            ("SK21", advanced_skills.sk21_semantic_density)
+        ]:
+            if isinstance(SKILL_CATALOG, list):
+                SKILL_CATALOG.append({"id": skill_id, "function": func})
+            elif isinstance(SKILL_CATALOG, dict):
+                SKILL_CATALOG[skill_id] = func
+except Exception as e:
+    print(f"Advertencia al registrar: {e}")
