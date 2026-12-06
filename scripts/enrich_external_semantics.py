@@ -33,7 +33,7 @@ TOP_LEVEL_KEYS = {
 
 def normalize(value: str) -> str:
     value = unicodedata.normalize("NFC", value).casefold()
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def conceptnet_node_label(node: dict[str, Any]) -> str:
@@ -142,7 +142,7 @@ def _save_checkpoint(path: Path, fingerprint: str, processed: int,
         "source_sha256": fingerprint,
         "processed_entries": processed,
         "term_data": term_data,
-    }, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(path)
     LOG.info("CHECKPOINT guardado: %d/443 entradas en %s", processed, path)
 
