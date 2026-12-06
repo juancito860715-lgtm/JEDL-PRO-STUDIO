@@ -298,7 +298,7 @@ def main() -> int:
                               pause=args.pause, timeout=args.timeout)
     validate_document(document)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     LOG.info("JSON escrito: %s (%d bytes)", output_path, output_path.stat().st_size)
     return 0
 
