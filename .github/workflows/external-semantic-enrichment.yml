@@ -1,0 +1,118 @@
+name: External semantic enrichment (ConceptNet + WordNet)
+
+on:
+  push:
+    branches: [audit/conceptnet-wordnet-enrichment]
+    paths:
+      - "scripts/enrich_external_semantics.py"
+      - "tests/test_external_semantic_enrichment.py"
+      - ".github/workflows/external-semantic-enrichment.yml"
+      - ".governance/preflight.json"
+      - "data/semantic-dictionary/source.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/enrich_external_semantics.py"
+      - "tests/test_external_semantic_enrichment.py"
+      - ".github/workflows/external-semantic-enrichment.yml"
+      - ".governance/preflight.json"
+      - "data/semantic-dictionary/source.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: external-semantic-enrichment-${ github.ref }
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${ github.head_ref || github.ref_name }
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install pinned dependencies
+        run: python -m pip install --disable-pip-version-check --no-input "nltk==3.9.1"
+
+      - name: Download Princeton WordNet 3.0 and OMW Spanish data
+        run: |
+          python - <<'PY'
+          import nltk
+          for package in ("wordnet", "omw-1.4"):
+              if not nltk.download(package, quiet=False):
+                  raise SystemExit(f"Could not download NLTK corpus: {package}")
+          PY
+
+      - name: Validate governance preflight
+        run: python scripts/skill_gate.py validate
+
+      - name: Compile and run offline tests
+        run: |
+          python -m py_compile scripts/enrich_external_semantics.py tests/test_external_semantic_enrichment.py
+          python -m unittest discover -s tests -p "test_external_semantic_enrichment.py" -v
+
+      - name: Record immutable source fingerprint
+        id: source-before
+        run: echo "sha=$(sha256sum data/semantic-dictionary/source.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Query ConceptNet and WordNet for all 443 source entries
+        run: |
+          python scripts/enrich_external_semantics.py \
+            --source data/semantic-dictionary/source.json \
+            --output data/semantic-dictionary/external-relations-v2.json \
+            --pause 0.15
+
+      - name: Verify source snapshot was not modified
+        env:
+          EXPECTED_SOURCE_SHA: ${ steps.source-before.outputs.sha }
+        run: |
+          ACTUAL_SOURCE_SHA="$(sha256sum data/semantic-dictionary/source.json | cut -d' ' -f1)"
+          test "$ACTUAL_SOURCE_SHA" = "$EXPECTED_SOURCE_SHA"
+          echo "SOURCE_UNCHANGED sha=$ACTUAL_SOURCE_SHA"
+
+      - name: Validate final JSON contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.enrich_external_semantics import validate_document
+          p = Path("data/semantic-dictionary/external-relations-v2.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          validate_document(data)
+          print("EXTERNAL_SEMANTIC_JSON_OK",
+                json.dumps({k: len(data[k]) for k in
+                ("sk04_synonyms", "sk07_relations",
+                 "sk17_18_19_narrative_chains", "sk21_semantic_density")},
+                ensure_ascii=False))
+          PY
+
+      - name: Upload generated JSON artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-relations-v2-json
+          path: data/semantic-dictionary/external-relations-v2.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish generated JSON to the audit branch
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/semantic-dictionary/external-relations-v2.json
+          if git diff --cached --quiet; then
+            echo "Generated JSON is unchanged; no commit needed."
+          else
+            git commit -m "data: add externally sourced semantic graph v2.0.0"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
