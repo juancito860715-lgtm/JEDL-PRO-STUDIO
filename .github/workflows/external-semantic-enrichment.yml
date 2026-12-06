@@ -62,7 +62,7 @@ jobs:
           python -m unittest discover -s tests -p "test_external_semantic_enrichment.py" -v
 
       - name: Record immutable source fingerprint
-        id: source-before
+        id: source_before
         run: echo "sha=$(sha256sum data/semantic-dictionary/source.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Query ConceptNet and WordNet for all 443 source entries
@@ -74,7 +74,7 @@ jobs:
 
       - name: Verify source snapshot was not modified
         env:
-          EXPECTED_SOURCE_SHA: ${ steps.source-before.outputs.sha }
+          EXPECTED_SOURCE_SHA: ${ steps.source_before.outputs.sha }
         run: |
           ACTUAL_SOURCE_SHA="$(sha256sum data/semantic-dictionary/source.json | cut -d' ' -f1)"
           test "$ACTUAL_SOURCE_SHA" = "$EXPECTED_SOURCE_SHA"
