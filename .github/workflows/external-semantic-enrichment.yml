@@ -70,7 +70,8 @@ jobs:
           python scripts/enrich_external_semantics.py \
             --source data/semantic-dictionary/source.json \
             --output data/semantic-dictionary/external-relations-v2.json \
-            --checkpoint checkpoint.json \\\n            --pause 1.5 \\\n            --timeout 10
+            --checkpoint checkpoint.json \
+            --pause 1.5 \\\n            --timeout 10
 
       - name: Preserve partial checkpoint (if present)
         if: always()
