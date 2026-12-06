@@ -1,0 +1,21 @@
+name: Validacion Semantica Oficial
+
+on:
+  workflow_dispatch: 
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Configurar Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    - name: Ejecutar Validacion
+      run: python validacion_semantica.py
+    - name: Subir Resultados
+      uses: actions/upload-artifact@v3
+      with:
+        name: reporte-semantico
+        path: reporte_semantico.json
