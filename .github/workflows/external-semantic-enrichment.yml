@@ -28,7 +28,7 @@ concurrency:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -70,7 +70,16 @@ jobs:
           python scripts/enrich_external_semantics.py \
             --source data/semantic-dictionary/source.json \
             --output data/semantic-dictionary/external-relations-v2.json \
-            --pause 0.15
+            --checkpoint checkpoint.json \\\n            --pause 1.5 \\\n            --timeout 10
+
+      - name: Preserve partial checkpoint (if present)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-semantic-checkpoint
+          path: checkpoint.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Verify source snapshot was not modified
         env:
