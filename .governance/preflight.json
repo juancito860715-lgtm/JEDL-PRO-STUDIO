@@ -23,7 +23,7 @@
     {
       "id": "software-engineering",
       "path": "skills/core/software-engineering/SKILL.md",
-      "sha256": "fd9cb1151106bd9cae923724de300fc47af6c6aa81406bd0e47fd693d210991e",
+      "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
       "applied_guidance": "Cambio pequeño y verificable; pruebas unitarias e integración; no declarar éxito hasta leer los resultados reales de Actions.",
       "applies_to": [
         "scripts/enrich_external_semantics.py",
@@ -35,7 +35,7 @@
     {
       "id": "python-engineering",
       "path": "skills/core/python-engineering/SKILL.md",
-      "sha256": "fdcfc132cc9f017d4ed3dd3b2249b13dd0c1e4ba1d931a0f04699bdb00ce150a",
+      "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
       "applied_guidance": "Python con tipos, dependencias fijadas, timeouts, reintentos limitados, normalización explícita y pruebas aisladas de red.",
       "applies_to": [
         "scripts/enrich_external_semantics.py",
@@ -46,7 +46,7 @@
     {
       "id": "json-contracts",
       "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "c8de1966261af34c9d41bb5daf38b5ac48ba5d4b719813981a49ec7ae8dfeec6",
+      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
       "applied_guidance": "Contrato versionado estricto; validación de tipos, claves, procedencia y referencias; ausencia de inferencias no documentadas.",
       "applies_to": [
         "scripts/enrich_external_semantics.py",
