@@ -28,7 +28,7 @@ concurrency:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 18
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -68,6 +68,7 @@ jobs:
       - name: Query ConceptNet and WordNet for all 443 source entries
         id: enrich_data
         if: github.event_name == 'push'
+        timeout-minutes: 14
         run: |
           python scripts/enrich_external_semantics.py \
             --source data/semantic-dictionary/source.json \
