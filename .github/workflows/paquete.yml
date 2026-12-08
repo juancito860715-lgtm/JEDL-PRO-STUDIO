@@ -1,0 +1,16 @@
+name: Test Paquete de Skills
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    - name: Install dependencies
+      run: pip install -e .
+    - name: Ejecutar Test
+      run: python scripts/test_paquete_skills.py
