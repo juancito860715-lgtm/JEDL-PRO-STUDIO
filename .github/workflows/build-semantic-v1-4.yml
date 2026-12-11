@@ -1,0 +1,44 @@
+name: Build descriptive semantic archive v1.4
+
+on:
+  push:
+    branches:
+      - research/v1-4-descriptive-analysis
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-v1-4:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout v1.4 analysis code
+        uses: actions/checkout@v4
+
+      - name: Download verified v1.3 input artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: v1-3-reassembled
+          path: input
+          repository: juancito860715-lgtm/JEDL-PRO-STUDIO
+          run-id: 48899829983
+          github-token: ${{ github.token }}
+
+      - name: Build and validate cumulative v1.4 JSON
+        run: |
+          python scripts/build_v1_4_descriptive.py --input input/v1_3.json --output dist/v1_4.json
+
+      - name: Upload v1.4 JSON and integrity manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-research-v1-4
+          path: |
+            dist/v1_4.json
+            dist/manifest-v1_4.json
+          if-no-files-found: error
+          retention-days: 90
