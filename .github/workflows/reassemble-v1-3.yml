@@ -1,0 +1,86 @@
+name: Reassemble and verify v1.3 archive
+
+on:
+  push:
+    branches:
+      - archive/v1-3-reassembly
+      - main
+    paths:
+      - "data/semantic-dictionary/archive/v1_3_chunks/**"
+      - ".github/workflows/reassemble-v1-3.yml"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reassemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout archived fragments
+        uses: actions/checkout@v4
+
+      - name: Reassemble and validate exact archive
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, re
+          from pathlib import Path
+
+          src = Path("data/semantic-dictionary/archive/v1_3_chunks")
+          files = sorted(
+              (p for p in src.glob("part-*.txt") if re.fullmatch(r"part-\d+\.txt", p.name)),
+              key=lambda p: int(re.search(r"part-(\d+)\.txt$", p.name).group(1))
+          )
+          expected_parts = list(range(1, 16))
+          actual_parts = [int(re.search(r"part-(\d+)\.txt$", p.name).group(1)) for p in files]
+          if actual_parts != expected_parts:
+              raise SystemExit(f"Fragment set/order mismatch: {actual_parts}")
+
+          raw = b"".join(p.read_bytes() for p in files)
+          decoded = raw.decode("utf-8")
+          expected_chars = 12_574_160
+          expected_sha256 = "af9d612c6142091cbe3c90bc536b851fd1176beafaaf722ed107a296eac8d3ab"
+          if len(decoded) != expected_chars:
+              raise SystemExit(f"Character count mismatch: {len(decoded)} != {expected_chars}")
+
+          actual_sha256 = hashlib.sha256(raw).hexdigest()
+          if actual_sha256 != expected_sha256:
+              raise SystemExit(f"SHA-256 mismatch: {actual_sha256} != {expected_sha256}")
+
+          parsed = json.loads(decoded)
+          out = Path("dist")
+          out.mkdir(exist_ok=True)
+          (out / "v1_3.json").write_bytes(raw)
+
+          manifest = {
+              "source_branch": "research/archive-v1-3-upload",
+              "source_commit": "4088392ba775b24f0ef44701f3cc3ae19a0459dc",
+              "fragments": [p.name for p in files],
+              "fragment_count": len(files),
+              "character_count_unicode": len(decoded),
+              "byte_count": len(raw),
+              "sha256": actual_sha256,
+              "expected_sha256": expected_sha256,
+              "sha256_match": actual_sha256 == expected_sha256,
+              "json_valid": True,
+              "json_root_type": type(parsed).__name__,
+              "verification_note": "Reconstructed bytes are checked against the SHA-256 supplied for the original v1.3 JSON."
+          }
+          (out / "manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(json.dumps(manifest, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload reconstructed JSON and integrity manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: v1-3-reassembled
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
