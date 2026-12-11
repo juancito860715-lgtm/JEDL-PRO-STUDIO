@@ -7,6 +7,9 @@ on:
     paths:
       - "data/semantic-dictionary/archive/v1_3_chunks/**"
       - ".github/workflows/reassemble-v1-3.yml"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
