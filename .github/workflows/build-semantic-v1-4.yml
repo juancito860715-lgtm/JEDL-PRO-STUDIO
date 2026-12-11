@@ -30,8 +30,11 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Build and validate cumulative v1.4 JSON
+        shell: bash
         run: |
-          python scripts/build_v1_4_descriptive.py --input input/v1_3.json --output dist/v1_4.json
+          INPUT_JSON="$(find input -type f -name v1_3.json -print -quit)"
+          test -n "$INPUT_JSON"
+          python scripts/build_v1_4_descriptive.py --input "$INPUT_JSON" --output dist/v1_4.json
 
       - name: Upload v1.4 JSON and integrity manifest
         uses: actions/upload-artifact@v4
