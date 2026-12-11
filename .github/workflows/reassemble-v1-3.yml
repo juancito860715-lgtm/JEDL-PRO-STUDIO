@@ -43,8 +43,13 @@ jobs:
           raw = b"".join(p.read_bytes() for p in files)
           decoded = raw.decode("utf-8")
           expected_chars = 12_574_160
+          expected_sha256 = "af9d612c6142091cbe3c90bc536b851fd1176beafaaf722ed107a296eac8d3ab"
           if len(decoded) != expected_chars:
               raise SystemExit(f"Character count mismatch: {len(decoded)} != {expected_chars}")
+
+          actual_sha256 = hashlib.sha256(raw).hexdigest()
+          if actual_sha256 != expected_sha256:
+              raise SystemExit(f"SHA-256 mismatch: {actual_sha256} != {expected_sha256}")
 
           parsed = json.loads(decoded)
           out = Path("dist")
@@ -58,10 +63,12 @@ jobs:
               "fragment_count": len(files),
               "character_count_unicode": len(decoded),
               "byte_count": len(raw),
-              "sha256": hashlib.sha256(raw).hexdigest(),
+              "sha256": actual_sha256,
+              "expected_sha256": expected_sha256,
+              "sha256_match": actual_sha256 == expected_sha256,
               "json_valid": True,
               "json_root_type": type(parsed).__name__,
-              "verification_note": "No source SHA-256 baseline was supplied; hash is computed from the reconstructed bytes."
+              "verification_note": "Reconstructed bytes are checked against the SHA-256 supplied for the original v1.3 JSON."
           }
           (out / "manifest.json").write_text(
               json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
