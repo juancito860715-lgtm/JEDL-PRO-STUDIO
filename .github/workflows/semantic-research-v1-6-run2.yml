@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Download v1.5 JSON and its manifest
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh run download 48902636526 --repo juancito860715-lgtm/JEDL-PRO-STUDIO \
             --name semantic-research-v1-5-phases-7-13 --dir input/v15
