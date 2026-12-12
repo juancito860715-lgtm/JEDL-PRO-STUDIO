@@ -7,7 +7,7 @@ GENERIC = {"clasificación en lote", "clasificacion en lote", "pendiente", "sin 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def norm(s):
     s=unicodedata.normalize("NFD",str(s).casefold())
-    return re.sub(r"\\s+"," ","".join(c for c in s if unicodedata.category(c)!="Mn")).strip()
+    return re.sub(r"\s+"," ","".join(c for c in s if unicodedata.category(c)!="Mn")).strip()
 
 def build(v15p, curp, out):
     raw5=v15p.read_bytes(); rawc=curp.read_bytes()
@@ -47,9 +47,9 @@ def build(v15p, curp, out):
     mw=[]
     for e in entries:
         t=str(e.get("term","")).strip()
-        if re.search(r"\\s",t):
+        if re.search(r"\s",t):
             mw.append({"entry_id":e["id"],"number":e["number"],"term":t,
-                       "contains_conjunction":bool(re.search(r"\\b(y|e|o|u)\\b",norm(t))),
+                       "contains_conjunction":bool(re.search(r"\b(y|e|o|u)\b",norm(t))),
                        "review_status":"needs_phrase_boundary_and_compositionality_review"})
     catalog=[{"category":c,"annotation_count":cc[c],"definition":None,"inclusion_criteria":None,
               "exclusion_criteria":None,"positive_examples":[],"negative_examples":[],
@@ -104,11 +104,11 @@ def build(v15p, curp, out):
         "passed":len(entries)==443 and len(rows)==534 and len(byid)==443 and all(r.get("entry_id") in byid for r in rows)
                  and len(generic)+len(other)+len(blank)==len(rows)}}}
     v6.pop("integrity",None)
-    payload=(json.dumps(v6,ensure_ascii=False,indent=2)+"\\n").encode()
+    payload=(json.dumps(v6,ensure_ascii=False,indent=2)+"\n").encode()
     ph=sha(payload)
     v6["integrity"]={"algorithm":"SHA-256","payload_sha256_excluding_integrity":ph,
       "payload_hash_definition":"SHA-256 del payload v1_6 sin clave integrity, UTF-8, indentación de dos espacios y salto final."}
-    final=(json.dumps(v6,ensure_ascii=False,indent=2)+"\\n").encode(); fh=sha(final)
+    final=(json.dumps(v6,ensure_ascii=False,indent=2)+"\n").encode(); fh=sha(final)
     out.mkdir(parents=True,exist_ok=True); (out/"v1_6.json").write_bytes(final)
     manifest={"artifact":"v1_6.json","version":"1.6.0","algorithm":"SHA-256","file_size_bytes":len(final),
       "file_sha256":fh,"payload_sha256_excluding_integrity":ph,
@@ -117,9 +117,9 @@ def build(v15p, curp, out):
       "phase_14_counts":{"curation_records":len(rows),"generic_placeholder_evidence":len(generic),
         "non_generic_excerpt_unverified":len(other),"multi_category_entries":len(multi),
         "repeated_normalized_term_groups":len(repeated),"multiword_entries":len(mw)}}
-    (out/"manifest-v1_6.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (out/"manifest-v1_6.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     check=json.loads((out/"v1_6.json").read_text(encoding="utf-8")); stored=check.pop("integrity")
-    if sha((json.dumps(check,ensure_ascii=False,indent=2)+"\\n").encode())!=stored["payload_sha256_excluding_integrity"] or sha((out/"v1_6.json").read_bytes())!=fh:
+    if sha((json.dumps(check,ensure_ascii=False,indent=2)+"\n").encode())!=stored["payload_sha256_excluding_integrity"] or sha((out/"v1_6.json").read_bytes())!=fh:
         raise RuntimeError("SHA-256 verification failed")
     print(json.dumps({"manifest":manifest,"validation":v6["phase_14_semantic_documentary_validation"]["validation"]},ensure_ascii=False,indent=2))
 
