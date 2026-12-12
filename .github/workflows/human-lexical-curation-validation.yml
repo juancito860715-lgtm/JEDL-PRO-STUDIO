@@ -1,0 +1,41 @@
+name: Human lexical curation validation
+
+on:
+  push:
+    branches:
+      - research/human-lexical-curation-and-scope-audit
+    paths:
+      - 'data/semantic-dictionary/human-lexical-curation-v1.json'
+      - 'scripts/validate_human_lexical_curation.py'
+      - '.github/workflows/human-lexical-curation-validation.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'data/semantic-dictionary/human-lexical-curation-v1.json'
+      - 'scripts/validate_human_lexical_curation.py'
+      - '.github/workflows/human-lexical-curation-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-human-lexical-curation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate human annotations (research-only)
+        run: |
+          python -m py_compile scripts/validate_human_lexical_curation.py
+          python scripts/validate_human_lexical_curation.py
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: human-lexical-curation-validation
+          path: output/human-lexical-curation-validation.json
+          if-no-files-found: error
+          retention-days: 90
