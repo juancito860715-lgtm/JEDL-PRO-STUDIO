@@ -1,0 +1,38 @@
+name: WordNet OMW source adjudication
+on:
+  push:
+    branches:
+      - research/wordnet-omw-source-adjudication
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-adjudication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NLTK and download source corpora
+        run: |
+          python -m pip install --disable-pip-version-check nltk==3.9.2
+          mkdir -p "$GITHUB_WORKSPACE/.nltk_data"
+          echo "NLTK_DATA=$GITHUB_WORKSPACE/.nltk_data" >> "$GITHUB_ENV"
+          python -m nltk.downloader -d "$GITHUB_WORKSPACE/.nltk_data" wordnet omw-1.4
+      - name: Compile and run source-level audit
+        run: |
+          python -m py_compile scripts/audit_wordnet_omw.py
+          python scripts/audit_wordnet_omw.py --curation data/semantic-dictionary/curation.json --out output/wordnet-source-adjudication
+      - name: Validate audit outputs
+        run: |
+          python -m json.tool output/wordnet-source-adjudication/wordnet-source-adjudication.json >/dev/null
+          test -s output/wordnet-source-adjudication/WORDNET-OMW-SOURCE-ADJUDICATION.md
+          sha256sum output/wordnet-source-adjudication/*
+      - name: Upload source adjudication report
+        uses: actions/upload-artifact@v4
+        with:
+          name: wordnet-omw-source-adjudication
+          path: output/wordnet-source-adjudication/
+          if-no-files-found: error
+          retention-days: 90
