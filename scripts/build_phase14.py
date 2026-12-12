@@ -128,11 +128,24 @@ def audit_synonyms(groups, dictionary_terms):
     claims = []
     term_occurrences = []
     formulaic_excerpt_count = 0
+    within_group_duplicates = []
     for row in groups:
         terms = [row.get("canonical", "")] + list(row.get("variants") or [])
         normalized = [norm(term) for term in terms if norm(term)]
         key = tuple(sorted(normalized))
         set_groups[key].append(row)
+        normalized_counts = collections.Counter(normalized)
+        for duplicate_term, amount in sorted(normalized_counts.items()):
+            if amount > 1:
+                surfaces = [term for term in terms if norm(term) == duplicate_term]
+                within_group_duplicates.append({
+                    "synonym_group_id": row.get("id"),
+                    "canonical": row.get("canonical"),
+                    "normalized_term": duplicate_term,
+                    "surface_forms": surfaces,
+                    "occurrences": amount,
+                    "review_status": "distinguish_orthographic_variant_from_sense_or_proper_name"
+                })
         for term in set(normalized):
             term_groups[term].append(row.get("id"))
         evidence = row.get("evidence") or {}
@@ -179,6 +192,8 @@ def audit_synonyms(groups, dictionary_terms):
         "duplicate_ids": duplicate_values(row.get("id") for row in groups),
         "duplicate_normalized_term_sets": duplicate_sets,
         "duplicate_normalized_term_set_count": len(duplicate_sets),
+        "within_group_normalized_duplicate_count": len(within_group_duplicates),
+        "within_group_normalized_duplicates": within_group_duplicates,
         "shared_terms_across_groups": shared_terms,
         "shared_term_count": len(shared_terms),
         "formulaic_excerpt_count": formulaic_excerpt_count,
@@ -549,6 +564,7 @@ def build(v15_path, curation_path, out_dir, manifest_v15_path=None):
                 "Comprobar las 31 evidencias no genéricas de categoría: fuente, fecha, contexto y suficiencia.",
                 "Definir operativamente las 14 categorías con criterios positivos y negativos.",
                 "Revisar los 176 grupos de sinónimos contra los synsets y lemas OMW/WordNet originales.",
+                "Resolver los 6 grupos con variantes duplicadas tras normalización de mayúsculas y diacríticos, preservando posibles diferencias de sentido o nombre propio.",
                 "Resolver las 322 relaciones part_of con orientación invertida respecto de los tipos WordNet Meronym.",
                 "Adjudicar los 6 grupos de triples de relación repetidos sin borrar la procedencia de synsets.",
                 "Verificar la pertinencia de los 983 términos WordNet normalizados que no forman parte de las 413 formas del diccionario.",
@@ -598,6 +614,7 @@ def build(v15_path, curation_path, out_dir, manifest_v15_path=None):
             ),
             "semantic_validation_complete": False,
             "known_semantic_mapping_conflicts": len(relation_audit["direction_conflicts"]),
+            "known_synonym_within_group_normalized_duplicates": synonym_audit["within_group_normalized_duplicate_count"],
             "known_duplicate_relation_triple_groups": relation_audit["duplicate_triple_group_count"],
             "exact_surface_duplicate_relation_triples": relation_audit["exact_surface_duplicate_triple_group_count"],
             "normalization_only_relation_collisions": relation_audit["normalization_only_collision_group_count"]
@@ -648,6 +665,7 @@ def build(v15_path, curation_path, out_dir, manifest_v15_path=None):
             "normalization_only_relation_collisions": relation_audit["normalization_only_collision_group_count"],
             "unique_wordnet_endpoint_terms_not_in_dictionary": relation_audit["unique_endpoint_terms_not_matching_dictionary_count"],
             "unique_synonym_terms_not_in_dictionary": synonym_audit["term_coverage"]["unique_terms_not_matching_dictionary"],
+            "synonym_within_group_normalized_duplicates": synonym_audit["within_group_normalized_duplicate_count"],
             "multi_category_entries": len(category_audit["multi_category_entries"]),
             "repeated_normalized_term_groups": len(repeated),
             "multiword_entries": len(multiword_entries)
