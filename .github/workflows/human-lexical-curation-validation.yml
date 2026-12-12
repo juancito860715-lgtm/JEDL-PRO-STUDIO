@@ -39,3 +39,5 @@ jobs:
           path: output/human-lexical-curation-validation.json
           if-no-files-found: error
           retention-days: 90
+
+# Push-triggered validation workflow; research branch only.
