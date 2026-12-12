@@ -102,7 +102,7 @@ def build(v15p, curp, out):
         "evidence_counts_reconcile":len(generic)+len(other)+len(blank)==len(rows),"multi_category_entries":len(multi),
         "repeated_normalized_term_groups":len(repeated),"multiword_entries":len(mw),
         "passed":len(entries)==443 and len(rows)==534 and len(byid)==443 and all(r.get("entry_id") in byid for r in rows)
-                 and len(generic)+len(other)+len(blank)==len(rows)}}}
+                 and len(generic)+len(other)+len(blank)==len(rows)}}
     v6.pop("integrity",None)
     payload=(json.dumps(v6,ensure_ascii=False,indent=2)+"\n").encode()
     ph=sha(payload)
