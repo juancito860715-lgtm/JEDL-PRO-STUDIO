@@ -48,8 +48,9 @@ def evidence_missing(records):
 
 def duplicate_values(values):
     counter = collections.Counter(values)
-    return [{"value": value, "count": amount}
-            for value, amount in sorted(counter.items()) if amount > 1]
+    return [{"value": list(value) if isinstance(value, tuple) else value, "count": amount}
+            for value, amount in sorted(counter.items(), key=lambda item: str(item[0]))
+            if amount > 1]
 
 
 def unique_ids(records):
@@ -125,6 +126,8 @@ def audit_synonyms(groups, dictionary_terms):
     set_groups = collections.defaultdict(list)
     term_groups = collections.defaultdict(list)
     claims = []
+    term_occurrences = []
+    formulaic_excerpt_count = 0
     for row in groups:
         terms = [row.get("canonical", "")] + list(row.get("variants") or [])
         normalized = [norm(term) for term in terms if norm(term)]
@@ -134,6 +137,9 @@ def audit_synonyms(groups, dictionary_terms):
             term_groups[term].append(row.get("id"))
         evidence = row.get("evidence") or {}
         excerpt = str(evidence.get("excerpt", "")).strip()
+        term_occurrences.extend(normalized)
+        if excerpt.startswith("Sinónimos léxicos extraídos de WordNet"):
+            formulaic_excerpt_count += 1
         claims.append({
             **copy.deepcopy(row),
             "audit": {
@@ -175,6 +181,15 @@ def audit_synonyms(groups, dictionary_terms):
         "duplicate_normalized_term_set_count": len(duplicate_sets),
         "shared_terms_across_groups": shared_terms,
         "shared_term_count": len(shared_terms),
+        "formulaic_excerpt_count": formulaic_excerpt_count,
+        "term_coverage": {
+            "term_occurrences": len(term_occurrences),
+            "term_occurrences_matching_dictionary": sum(term in dictionary_terms for term in term_occurrences),
+            "term_occurrences_not_matching_dictionary": sum(term not in dictionary_terms for term in term_occurrences),
+            "unique_normalized_terms": len(term_groups),
+            "unique_terms_matching_dictionary": len(set(term_groups) & dictionary_terms),
+            "unique_terms_not_matching_dictionary": len(set(term_groups) - dictionary_terms)
+        },
         "independently_verified_group_count": 0,
         "claims": claims,
         "interpretation": (
@@ -200,6 +215,7 @@ def audit_relations(rows, dictionary_terms):
     source_counts = counts((row.get("evidence") or {}).get("source_name", "(missing)")
                            for row in rows)
     triples = collections.defaultdict(list)
+    surface_triples = collections.defaultdict(list)
     claims, conflicts = [], []
     endpoint_terms = []
     mapping_counts = collections.Counter()
@@ -214,6 +230,7 @@ def audit_relations(rows, dictionary_terms):
         excerpt = str(evidence.get("excerpt", "")).strip()
         endpoint_terms.extend([norm(subject), norm(object_)])
         triples[(norm(subject), predicate, norm(object_))].append(row)
+        surface_triples[(subject, predicate, object_)].append(row)
         if excerpt.startswith("Relación ") and "validada por Princeton" in excerpt:
             excerpt_summary_count += 1
         if predicate == "narrower_than" and kind == "Hypernym":
@@ -263,6 +280,23 @@ def audit_relations(rows, dictionary_terms):
                 "disposition": "preserve_source_claims_pending_synset_level_adjudication"
             })
     unique_endpoints = sorted(set(endpoint_terms) - {""})
+    exact_surface_duplicates = [
+        {"subject_term": key[0], "predicate": key[1], "object_term": key[2],
+         "relation_ids": [row.get("id") for row in records]}
+        for key, records in sorted(surface_triples.items()) if len(records) > 1
+    ]
+    normalization_only_collisions = []
+    for key, records in sorted(triples.items()):
+        surface_keys = {(row.get("subject_term"), row.get("predicate"), row.get("object_term"))
+                        for row in records}
+        if len(records) > 1 and len(surface_keys) > 1:
+            normalization_only_collisions.append({
+                "normalized_triple": {"subject_term": key[0], "predicate": key[1], "object_term": key[2]},
+                "surface_variants": [{"subject_term": row.get("subject_term"),
+                                      "predicate": row.get("predicate"),
+                                      "object_term": row.get("object_term"),
+                                      "relation_id": row.get("id")} for row in records]
+            })
     return {
         "relation_count": len(rows), "predicate_counts": predicate_counts,
         "wordnet_locator_type_counts": locator_counts,
@@ -276,6 +310,10 @@ def audit_relations(rows, dictionary_terms):
         "duplicate_ids": duplicate_values(row.get("id") for row in rows),
         "duplicate_triple_groups": duplicate_triples,
         "duplicate_triple_group_count": len(duplicate_triples),
+        "exact_surface_duplicate_triple_groups": exact_surface_duplicates,
+        "exact_surface_duplicate_triple_group_count": len(exact_surface_duplicates),
+        "normalization_only_collision_groups": normalization_only_collisions,
+        "normalization_only_collision_group_count": len(normalization_only_collisions),
         "predicate_mapping_counts": dict(sorted(mapping_counts.items())),
         "direction_conflict_count": len(conflicts),
         "direction_conflicts": conflicts,
@@ -284,6 +322,10 @@ def audit_relations(rows, dictionary_terms):
         "endpoint_term_count": len(endpoint_terms),
         "endpoint_terms_matching_dictionary": sum(term in dictionary_terms
                                                    for term in endpoint_terms),
+        "endpoint_terms_not_matching_dictionary": sum(term not in dictionary_terms
+                                                       for term in endpoint_terms),
+        "unique_endpoint_terms_matching_dictionary": len(set(unique_endpoints) & dictionary_terms),
+        "unique_endpoint_terms_not_matching_dictionary_count": len(set(unique_endpoints) - dictionary_terms),
         "endpoint_terms_not_in_dictionary": sorted(set(unique_endpoints) - dictionary_terms),
         "independently_verified_relation_count": 0,
         "claims": claims,
@@ -509,7 +551,7 @@ def build(v15_path, curation_path, out_dir, manifest_v15_path=None):
                 "Revisar los 176 grupos de sinónimos contra los synsets y lemas OMW/WordNet originales.",
                 "Resolver las 322 relaciones part_of con orientación invertida respecto de los tipos WordNet Meronym.",
                 "Adjudicar los 6 grupos de triples de relación repetidos sin borrar la procedencia de synsets.",
-                "Verificar la pertinencia de los términos WordNet que no forman parte de las 413 formas normalizadas del diccionario.",
+                "Verificar la pertinencia de los 983 términos WordNet normalizados que no forman parte de las 413 formas del diccionario.",
                 "Realizar doble anotación humana independiente y adjudicación antes de calcular acuerdo."
             ],
             "not_claimed": [
@@ -556,7 +598,9 @@ def build(v15_path, curation_path, out_dir, manifest_v15_path=None):
             ),
             "semantic_validation_complete": False,
             "known_semantic_mapping_conflicts": len(relation_audit["direction_conflicts"]),
-            "known_duplicate_relation_triple_groups": relation_audit["duplicate_triple_group_count"]
+            "known_duplicate_relation_triple_groups": relation_audit["duplicate_triple_group_count"],
+            "exact_surface_duplicate_relation_triples": relation_audit["exact_surface_duplicate_triple_group_count"],
+            "normalization_only_relation_collisions": relation_audit["normalization_only_collision_group_count"]
         }
     }
 
@@ -600,6 +644,10 @@ def build(v15_path, curation_path, out_dir, manifest_v15_path=None):
             "wordnet_relation_claims": len(relation_rows),
             "meronym_direction_conflicts": len(relation_audit["direction_conflicts"]),
             "duplicate_relation_triple_groups": relation_audit["duplicate_triple_group_count"],
+            "exact_surface_duplicate_relation_triples": relation_audit["exact_surface_duplicate_triple_group_count"],
+            "normalization_only_relation_collisions": relation_audit["normalization_only_collision_group_count"],
+            "unique_wordnet_endpoint_terms_not_in_dictionary": relation_audit["unique_endpoint_terms_not_matching_dictionary_count"],
+            "unique_synonym_terms_not_in_dictionary": synonym_audit["term_coverage"]["unique_terms_not_matching_dictionary"],
             "multi_category_entries": len(category_audit["multi_category_entries"]),
             "repeated_normalized_term_groups": len(repeated),
             "multiword_entries": len(multiword_entries)
