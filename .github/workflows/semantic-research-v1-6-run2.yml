@@ -1,0 +1,38 @@
+name: Semantic research v1.6 — phase 14 validation run
+on:
+  push:
+    branches:
+      - research/v1-6-phase-14-run2
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-phase14:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download verified v1.5 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48902636526 --repo juancito860715-lgtm/JEDL-PRO-STUDIO \
+            --name semantic-research-v1-5-phases-7-13 --dir input/v15
+          test -s input/v15/v1_5.json
+      - name: Build v1.6 phase 14
+        run: |
+          python scripts/build_phase14.py --v15 input/v15/v1_5.json \
+            --curation data/semantic-dictionary/curation.json --out output
+          python -m json.tool output/v1_6.json >/dev/null
+          python -m json.tool output/manifest-v1_6.json >/dev/null
+      - name: Publish JSON and SHA-256 manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-research-v1-6-phase-14
+          path: |
+            output/v1_6.json
+            output/manifest-v1_6.json
+          if-no-files-found: error
+          retention-days: 90
