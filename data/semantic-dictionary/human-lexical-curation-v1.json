@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "document_type": "human_lexical_curation",
+  "research_scope": "Investigación lingüística y documental del diccionario cultural; no es una integración del motor ni una ejecución de Skills.",
+  "source_audit": {
+    "workflow_run_id": "48907318886",
+    "artifact_id": "16586813829",
+    "wordnet_audit_sha256": "5d3c745939389e92eec5de229409f8fdf9bacd859f72bcfb4e4f5c322971716e",
+    "curation_input_sha256": "d6005b7bcf754284cb0ccd447c56b93f2b9702e8088b71e78a72917b16874b93"
+  },
+  "instructions": [
+    "Los significados siguientes proceden de la aportación humana del investigador.",
+    "Conservar sentidos múltiples; no fusionarlos por compartir una forma léxica.",
+    "No inferir ni completar sentidos que el investigador no haya aportado.",
+    "Las referencias WordNet se conservan como evidencia documental separada y no sustituyen la validación cultural."
+  ],
+  "words": [
+    {
+      "id": "HUM-001",
+      "word": "perverso",
+      "meanings": [
+        "malo",
+        "alguien que hace sufrir",
+        "malintencionado",
+        "atrevido con inclinación a lo malo"
+      ],
+      "categories": [],
+      "human_review_status": "provided"
+    },
+    {
+      "id": "HUM-002",
+      "word": "siniestro",
+      "meanings": [
+        "malicioso",
+        "intención oscura",
+        "ambiente tétrico",
+        "actitud perversa",
+        "oscuro"
+      ],
+      "categories": [],
+      "human_review_status": "provided"
+    },
+    {
+      "id": "HUM-003",
+      "word": "sombrío",
+      "meanings": [
+        "triste",
+        "reservado",
+        "pesimista",
+        "lugar oscuro (la nota original dice «ligar oscuro»; se conserva esta interpretación como probable errata)",
+        "melancólico",
+        "tristeza"
+      ],
+      "categories": [],
+      "human_review_status": "provided"
+    },
+    {
+      "id": "HUM-004",
+      "word": "equilibrado",
+      "meanings": [
+        "controlado",
+        "moderado",
+        "estabilidad",
+        "sensatez"
+      ],
+      "categories": [],
+      "human_review_status": "provided"
+    },
+    {
+      "id": "HUM-005",
+      "word": "irregular",
+      "meanings": [
+        "situación que no cumple las normas",
+        "algo que no está definido correctamente"
+      ],
+      "categories": [],
+      "human_review_status": "provided"
+    },
+    {
+      "id": "HUM-006",
+      "word": "ciego",
+      "meanings": [
+        "persona que no ve"
+      ],
+      "categories": [
+        "persona"
+      ],
+      "human_review_status": "provided"
+    },
+    {
+      "id": "HUM-007",
+      "word": "general",
+      "meanings": [
+        "rango militar"
+      ],
+      "categories": [
+        "rango_militar"
+      ],
+      "human_review_status": "provided"
+    },
+    {
+      "id": "HUM-008",
+      "word": "sereno",
+      "meanings": [
+        "persona que custodia o vigila un lugar",
+        "fenómeno nocturno asociado al rocío que aparece durante la noche y la madrugada"
+      ],
+      "categories": [
+        "persona",
+        "naturaleza"
+      ],
+      "human_review_status": "provided",
+      "polysemy_note": "Mantener los dos sentidos separados y vinculados a categorías distintas."
+    },
+    {
+      "id": "HUM-009",
+      "word": "temporal",
+      "meanings": [
+        "lluvia torrencial que dura varios días",
+        "estado del tiempo"
+      ],
+      "categories": [
+        "meteorologia"
+      ],
+      "human_review_status": "provided"
+    }
+  ],
+  "unresolved_source_questions": [
+    {
+      "word": "perverso",
+      "issue": "No localizado en el synset citado para negro."
+    },
+    {
+      "word": "siniestro",
+      "issue": "No localizado en el synset citado para negro."
+    },
+    {
+      "word": "sombrío",
+      "issue": "No localizado en el synset citado para negro."
+    },
+    {
+      "word": "equilibrado",
+      "issue": "No localizado en el synset citado para sereno."
+    },
+    {
+      "word": "irregular",
+      "issue": "No localizado en el synset citado para temporal."
+    },
+    {
+      "word": "ciego",
+      "issue": "El identificador blind.s.03 no pudo resolverse."
+    },
+    {
+      "word": "general",
+      "issue": "El identificador general.s.05 no pudo resolverse."
+    },
+    {
+      "word": "sereno",
+      "issue": "Los identificadores collected.s.02 y steady.s.06 no pudieron resolverse."
+    },
+    {
+      "word": "temporal",
+      "issue": "Los identificadores irregular.s.07 y temporal.s.05 no pudieron resolverse."
+    }
+  ],
+  "integrity_note": "La validación de GitHub Actions comprobará estructura JSON, recuentos, campos y consistencia básica. No certificará que los significados sean culturalmente correctos; esa validación corresponde a revisión humana."
+}
