@@ -24,6 +24,10 @@ jobs:
         run: |
           python -m py_compile scripts/audit_wordnet_omw.py
           python scripts/audit_wordnet_omw.py --curation data/semantic-dictionary/curation.json --out output/wordnet-source-adjudication
+      - name: Audit existing SemanticEngine and current enriched curation compatibility
+        run: |
+          python -m py_compile scripts/audit_integrated_engine_compatibility.py
+          python scripts/audit_integrated_engine_compatibility.py --source-json data/semantic-dictionary/source.json --curation-json data/semantic-dictionary/curation.json --output output/integrated-engine-compatibility.json
       - name: Validate audit outputs
         run: |
           python -m json.tool output/wordnet-source-adjudication/wordnet-source-adjudication.json >/dev/null
@@ -33,6 +37,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: wordnet-omw-source-adjudication
-          path: output/wordnet-source-adjudication/
+          path: |
+            output/wordnet-source-adjudication/
+            output/integrated-engine-compatibility.json
           if-no-files-found: error
           retention-days: 90
