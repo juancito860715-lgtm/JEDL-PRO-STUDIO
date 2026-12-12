@@ -50,10 +50,11 @@ def audit_synonyms(rows,cache,fail):
   if not names: group="invalid_or_missing_synset_locator"
   elif not canonical_syn: group="canonical_not_found_in_referenced_synsets"
   elif any(t["status"]=="not_found_in_referenced_synsets" for t in termrows): group="one_or_more_terms_not_found"
+  elif any(x.get("status")=="unresolved" for x in synrows): group="partial_synset_locator_resolution"
   elif any(t["status"]=="found_only_in_other_referenced_synset" for t in termrows): group="terms_span_multiple_senses_not_all_synonymous"
   else: group="all_terms_share_at_least_one_referenced_synset"
   counts["groups:"+group]+=1
-  out.append({"id":row.get("id"),"canonical":terms[0],"variants":terms[1:],"locator":loc,"referenced_synset_names":names,"group_status":group,"terms":termrows,"synsets":synrows,"adjudication":"source_match_only_not_cultural_relevance_or_human_approval"})
+  out.append({"id":row.get("id"),"canonical":terms[0],"variants":terms[1:],"locator":loc,"referenced_synset_names":names,"group_status":group,"terms":termrows,"synsets":synrows,"unresolved_synsets":[x["synset"] for x in synrows if x.get("status")=="unresolved"],"adjudication":"source_match_only_not_cultural_relevance_or_human_approval"})
  return out,dict(sorted(counts.items()))
 
 def audit_relations(rows,cache,fail):
@@ -105,6 +106,10 @@ def main():
  out=a.out; out.mkdir(parents=True,exist_ok=True)
  (out/"wordnet-source-adjudication.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  lines=["# WordNet / OMW — cotejo de fuente y adjudicación","",f"- SHA-256 de curation.json: {report['input']['curation_sha256']}",f"- Grupos de sinónimos: {len(syn)}",f"- Relaciones: {len(rel)}","- Fuentes: Princeton WordNet 3.0 y NLTK omw-1.4 (spa).","","## Grupos de sinónimos","","Estados por término: "+json.dumps(sc,ensure_ascii=False,sort_keys=True),"","## Relaciones","","Tipos: "+json.dumps(rt,ensure_ascii=False,sort_keys=True),"","Estados: "+json.dumps(rc,ensure_ascii=False,sort_keys=True),"","## Límites","","- Una coincidencia léxica confirma la presencia de una forma en OMW, no el sentido cultural pretendido.","- Una arista directa confirma la estructura de WordNet, no su pertinencia al diccionario cultural.","- Los casos no encontrados, no directos o no resueltos requieren revisión.","- No se modifica curation.json; las orientaciones sugeridas solo aparecen en el informe.","- No se declara completa la validación semántica ni se sustituye la revisión humana independiente.","","## Fuentes",""]
+ unresolved_groups=[g for g in syn if g["unresolved_synsets"]]
+ lines += ["## Localizadores de synset no resueltos",""]
+ for g in unresolved_groups: lines.append(f"- {g['id']} ({g['canonical']}): "+", ".join(g["unresolved_synsets"]))
+ lines += ["","## Fuentes",""]
  lines += [f"- {k}: {v}" for k,v in SOURCES.items()]
  (out/"WORDNET-OMW-SOURCE-ADJUDICATION.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
  print(json.dumps({"synonym_groups":len(syn),"synonym_term_status_counts":sc,"relations":len(rel),"relation_types":rt,"relation_status_counts":rc,"unresolved_synset_count":len(fail)},ensure_ascii=False,indent=2))
