@@ -1,0 +1,82 @@
+name: Build cumulative semantic archive v1.5 (phases 7-13)
+
+on:
+  push:
+    branches:
+      - research/v1-5-phases-7-13
+  pull_request:
+    branches:
+      - research/v1-4-descriptive-analysis
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-v1-5:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout analysis code and curation source
+        uses: actions/checkout@v4
+
+      - name: Download verified v1.4 archive
+        uses: actions/download-artifact@v4
+        with:
+          name: semantic-research-v1-4
+          path: input-v1-4
+          repository: juancito860715-lgtm/JEDL-PRO-STUDIO
+          run-id: 48901041735
+          github-token: ${{ github.token }}
+
+      - name: Locate inputs and build phases 7-13
+        shell: bash
+        run: |
+          set -euo pipefail
+          V14="$(find input-v1-4 -type f -name 'v1_4.json' -print -quit)"
+          test -n "$V14"
+          test -f data/semantic-dictionary/curation.json
+          python scripts/build_v1_5_phases_7_13.py \
+            --v14 "$V14" \
+            --curation data/semantic-dictionary/curation.json \
+            --output dist/v1_5.json
+
+      - name: Verify embedded and external integrity signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          p=Path("dist/v1_5.json")
+          m=json.loads(Path("dist/manifest-v1_5.json").read_text(encoding="utf-8"))
+          d=p.read_bytes()
+          assert hashlib.sha256(d).hexdigest()==m["output_sha256"]
+          j=json.loads(d.decode("utf-8"))
+          assert j["integrity"]["payload_sha256_excluding_integrity"]==m["payload_sha256_excluding_integrity"]
+          assert m["validation_passed"] is True
+          print("JSON parse: OK")
+          print("Raw file SHA-256:",m["output_sha256"])
+          print("Embedded payload SHA-256:",m["payload_sha256_excluding_integrity"])
+          PY
+
+      - name: Publish v1.5 JSON and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-research-v1-5-phases-7-13
+          path: |
+            dist/v1_5.json
+            dist/manifest-v1_5.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Write run summary
+        if: always()
+        shell: bash
+        run: |
+          if test -f dist/manifest-v1_5.json; then
+            echo '## Semantic archive v1.5' >> "$GITHUB_STEP_SUMMARY"
+            cat dist/manifest-v1_5.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## v1.5 build did not produce a manifest' >> "$GITHUB_STEP_SUMMARY"
+          fi
