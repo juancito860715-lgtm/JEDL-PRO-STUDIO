@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - research/v1-5-phases-7-13
+  pull_request:
+    branches:
+      - research/v1-4-descriptive-analysis
   workflow_dispatch:
 
 permissions:
