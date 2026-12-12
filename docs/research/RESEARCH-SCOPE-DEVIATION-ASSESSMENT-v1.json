@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "document_type": "research_scope_deviation_assessment",
+  "repository": "juancito860715-lgtm/JEDL-PRO-STUDIO",
+  "baseline_objective": "Investigación lingüística y documental del diccionario cultural: clasificación de significados, análisis de relaciones léxicas y semánticas, verificación de fuentes WordNet/OMW y documentación reproducible. No se indicó como objetivo integrar el trabajo en el motor existente ni probar las Skills.",
+  "scope_deviation": {
+    "finding": "La rama de auditoría WordNet incorporó además un diagnóstico de compatibilidad del SemanticEngine y ejecución de Skills SK01–SK16. Ese trabajo no era necesario para responder la pregunta lingüística/documental.",
+    "directly_identified_in_latest_pr39": {
+      "file": "scripts/audit_integrated_engine_compatibility.py",
+      "added_lines": 161,
+      "workflow_step": "Audit existing SemanticEngine and current enriched curation compatibility",
+      "workflow_run_for_latest_head": "No se ha confirmado ejecución de Actions para el head cf1c5883c2cfdfa077d5dd3bcae70ccf0be841d1.",
+      "classification": "Desviación de alcance"
+    },
+    "additional_prior_engine_skill_work": "Existen auditorías históricas del motor/Skills (por ejemplo PR #30 y PR #32), pero sus resultados no prueban la validez de los sentidos culturales ni la calidad de la investigación lingüística.",
+    "quantification_limit": "No se puede expresar una desviación porcentual fiable sin un plan inicial con horas/tareas estimadas y registro de esfuerzo. La medida verificable aquí es funcional: una línea de trabajo de compatibilidad/Skills y 161 líneas de script añadidas en PR #39, ajenas al objetivo documental."
+  },
+  "research_value_added": {
+    "source_audit_run_id": "48907318886",
+    "source_audit_artifact_id": "16586813829",
+    "synonym_groups_examined": 176,
+    "relation_records_examined": 1439,
+    "term_synset_matches_reported": 869,
+    "terms_not_found_in_referenced_synsets": 5,
+    "unresolved_synset_locators": 6,
+    "unresolved_locator_groups": 4,
+    "relation_edges_confirmed_in_stored_orientation": 1117,
+    "meronym_edges_with_reversed_stored_part_of_endpoints": 322,
+    "human_curated_words_received": 9,
+    "interpretation": [
+      "La auditoría permitió distinguir coincidencia de lema/synset de adecuación del sentido cultural.",
+      "Detectó términos y localizadores que requieren adjudicación humana.",
+      "Identificó relaciones meronym/part_of cuyo sentido almacenado está invertido respecto a la dirección directa de WordNet.",
+      "Las nueve definiciones aportadas ahora agregan evidencia cultural humana que la auditoría automática no podía establecer."
+    ],
+    "limits": [
+      "Los conteos de coincidencias con WordNet no equivalen a 869 significados culturalmente validados.",
+      "Los 322 casos son discrepancias de orientación frente a la fuente WordNet; no deben corregirse sin adjudicación del contexto cultural.",
+      "La aportación humana cubre nueve palabras, no toda la curación de 534 registros.",
+      "No se ejecutó todavía una nueva fase de análisis lingüístico integral sobre la curación humana."
+    ]
+  },
+  "verdict": {
+    "deviation": "Real y acotada en el alcance documentado de PR #39; además existe trabajo histórico de motor/Skills separado.",
+    "improvement": "La auditoría de fuentes y las definiciones humanas sí mejoran la trazabilidad y la calidad documental de la investigación.",
+    "net_assessment": "Hay mejora documental concreta, pero no está justificado afirmar que el trabajo de motor/Skills mejoró la investigación lingüística. Debe quedar separado y fuera de los criterios de aceptación de las siguientes fases."
+  },
+  "next_research_phase": [
+    "Integrar las nueve definiciones humanas como anotaciones documentales, manteniendo la procedencia.",
+    "Revisar sentidos culturales de cada grupo WordNet sin imponer sinonimia automática.",
+    "Adjudicar por separado las 322 relaciones part_of con sus evidencias originales.",
+    "Verificar los 503 extractos genéricos de categoría y las 31 evidencias no genéricas contra la fuente primaria.",
+    "Ejecutar nuevas métricas descriptivas de cobertura, polisemia y consistencia semántica en GitHub Actions, sin llamar al motor ni a las Skills."
+  ]
+}
