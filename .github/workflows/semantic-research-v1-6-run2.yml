@@ -1,0 +1,59 @@
+name: Semantic research v1.6 — phase 14 full audit
+on:
+  push:
+    branches:
+      - research/v1-6-phase-14-run2
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-phase14:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download v1.5 JSON and its manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48902636526 --repo juancito860715-lgtm/JEDL-PRO-STUDIO \
+            --name semantic-research-v1-5-phases-7-13 --dir input/v15
+          test -s input/v15/v1_5.json
+          test -s input/v15/manifest-v1_5.json
+      - name: Compile and build full phase 14 audit
+        run: |
+          python -m py_compile scripts/build_phase14.py
+          python scripts/build_phase14.py \
+            --v15 input/v15/v1_5.json \
+            --manifest-v15 input/v15/manifest-v1_5.json \
+            --curation data/semantic-dictionary/curation.json \
+            --out output
+      - name: Validate JSON and external checksums
+        run: |
+          python -m json.tool output/v1_6.json >/dev/null
+          python -m json.tool output/manifest-v1_6.json >/dev/null
+          sha256sum output/v1_6.json output/manifest-v1_6.json
+          python - <<'PY'
+          import hashlib, json, pathlib
+          p = pathlib.Path("output/v1_6.json")
+          m = json.loads(pathlib.Path("output/manifest-v1_6.json").read_text())
+          assert hashlib.sha256(p.read_bytes()).hexdigest() == m["file_sha256"]
+          data = json.loads(p.read_text())
+          integrity = data.pop("integrity")
+          canonical = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+          assert hashlib.sha256(canonical).hexdigest() == integrity["payload_sha256_excluding_integrity"]
+          assert m["structural_validation_passed"] is True
+          assert m["semantic_validation_complete"] is False
+          print("JSON schema parse, full SHA-256, canonical payload SHA-256 and audit status: PASS")
+          PY
+      - name: Publish JSON and SHA-256 manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-research-v1-6-phase-14-full-audit
+          path: |
+            output/v1_6.json
+            output/manifest-v1_6.json
+          if-no-files-found: error
+          retention-days: 90
