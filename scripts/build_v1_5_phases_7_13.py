@@ -264,7 +264,8 @@ def build(v14_path, curation_path, out_path):
     result["integrity"]={"algorithm":"SHA-256",
       "payload_sha256_excluding_integrity":None,
       "payload_hash_definition":"SHA-256 de la serialización UTF-8 canónica del objeto JSON completo sin la clave superior integrity; ensure_ascii=False, sort_keys=True, separators=(',',':')."}
-    canonical=json.dumps(result,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
+    payload_for_hash={k:v for k,v in result.items() if k!="integrity"}
+    canonical=json.dumps(payload_for_hash,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
     result["integrity"]["payload_sha256_excluding_integrity"]=sha(canonical)
     out_bytes=(json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
     Path(out_path).parent.mkdir(parents=True,exist_ok=True)
