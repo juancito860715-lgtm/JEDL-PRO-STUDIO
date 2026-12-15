@@ -16,7 +16,7 @@
   "tests_required": [
     "Ejecutar el Skill Gate con el preflight aprobado y verificar los SHA-256 de las tres Skills consultadas.",
     "Probar clasificación de equilibrio único, conjunto afín infinito y ausencia de equilibrio.",
-    "Probar aritmética racional exacta, dimensiones inválidas y rejección de entradas flotantes.",
+    "Probar aritmética racional exacta, dimensiones inválidas y rechazo de entradas flotantes.",
     "Verificar algebraicamente que un equilibrio instantáneo móvil no es necesariamente una trayectoria solución.",
     "Revisar que la herramienta no ajuste parámetros, no simule ni procese corpus o histórico H-SC."
   ],
