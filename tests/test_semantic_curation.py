@@ -134,6 +134,50 @@ class SemanticCurationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not an allowed relation"):
             audit_curation(source_fixture(), bad_relation)
 
+
+    def test_wordnet_auto_records_remain_candidates_not_active_evidence(self):
+        source = source_fixture()
+        automatic = {
+            **reviewed(reviewed_by="WordNet-Auto"),
+            "evidence": {
+                "source_type": "reference",
+                "source_name": "WordNet 3.0",
+                "locator": "candidate synset reference",
+                "excerpt": "Automatic candidate record; not author-adjudicated.",
+            },
+        }
+        manifest = {
+            "schema_version": "1.0.0",
+            "categories": [],
+            "synonym_groups": [{
+                "id": "syn-auto-001", "canonical": "gato",
+                "variants": ["minino"], **automatic,
+            }],
+            "relations": [{
+                "id": "rel-auto-001", "subject_term": "gato",
+                "predicate": "associated_with", "object_term": "boca",
+                **automatic,
+            }],
+        }
+        report = audit_curation(source, manifest)
+        self.assertEqual(report["approved_synonym_groups"], 0)
+        self.assertEqual(report["automatic_synonym_candidates"], 1)
+        self.assertEqual(report["approved_relations"], 0)
+        self.assertEqual(report["automatic_relation_candidates"], 1)
+
+        with tempfile.TemporaryDirectory() as directory:
+            source_path = Path(directory) / "source.json"
+            curation_path = Path(directory) / "curation.json"
+            source_path.write_text(json.dumps(source), encoding="utf-8")
+            curation_path.write_text(json.dumps(manifest), encoding="utf-8")
+            engine = SemanticEngine.from_json(source_path, curation_path=curation_path)
+            runtime = SkillRuntime(engine)
+            self.assertIsNone(runtime.execute("SK04", {"term": "minino"}))
+            self.assertEqual(engine.curated_relations, [])
+            self.assertFalse(any(item.get("source") == "curated" for item in runtime.execute("SK07")))
+            self.assertEqual(engine.audit()["curated_synonym_terms"], 0)
+            self.assertEqual(engine.audit()["curated_relations"], 0)
+
     def test_source_integrity_is_checked_before_curation(self):
         source = source_fixture()
         source["entry_count"] = 7
