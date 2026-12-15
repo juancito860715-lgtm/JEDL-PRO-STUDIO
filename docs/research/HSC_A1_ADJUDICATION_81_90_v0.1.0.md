@@ -75,7 +75,8 @@ La marca `NO_ADJUDICADO` no significa que la expresión sea dudosa, falsa o care
 
 ## 5. Coincidencias exactas de forma verificadas
 
-No se encontraron pares de coincidencia exacta de forma en este tramo.
+- 36-02 «teatro» ↔ 81-01 «teatro».
+- 53-03 «tragedia» ↔ 83-01 «tragedia».
 
 La coincidencia exacta confirma repetición de la forma textual en el diccionario. No demuestra identidad de acepción, referente, función cultural ni motivo histórico de inclusión. Los núcleos léxicos compartidos con modificadores distintos tampoco se tratan como coincidencias exactas.
 
