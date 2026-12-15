@@ -84,6 +84,7 @@ La marca `NO_ADJUDICADO` no significa que la expresión sea dudosa, falsa o care
 
 ## 5. Coincidencias exactas de forma verificadas
 
+- 26-03 «médico» ↔ 80-01 «médico».
 - 72-03 «serrucho» ↔ 99-01 «serrucho».
 - 77-02 «guerra» ↔ 95-01 «guerra».
 
