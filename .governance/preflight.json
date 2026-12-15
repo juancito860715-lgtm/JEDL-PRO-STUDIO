@@ -1,60 +1,58 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "hsc-affine-linear-systems-audit-v0-1-0",
-  "task": "Auditoría matemática y pruebas exactas de sistemas lineales afines de dimensión finita. No seleccionar modelo H-SC, no estimar parámetros y no procesar secuencias ni candidatos.",
+  "task_id": "hsc-nonlinear-ode-systems-audit-v0-1-0",
+  "task": "Auditoría teórica de sistemas no lineales de EDO: hipótesis, teoremas cualitativos, estabilidad, invariantes, bifurcaciones, ejemplos y límites. Sin pronósticos, selección de modelos ni procesamiento de datos históricos o candidatos.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
     ".governance/preflight.json",
-    "scripts/hsc/affine_linear_systems.py",
-    "tests/hsc/test_affine_linear_systems.py",
-    "docs/research/HSC_AFFINE_LINEAR_SYSTEMS_AUDIT_v0.1.0.md",
-    "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.14.md",
-    ".github/workflows/hsc-affine-linear-audit.yml"
+    "docs/research/HSC_NONLINEAR_ODE_SYSTEMS_AUDIT_v0.1.0.md",
+    "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.15.md",
+    "tests/hsc/test_nonlinear_ode_examples.py",
+    ".github/workflows/hsc-nonlinear-ode-audit.yml"
   ],
   "risk_level": "low",
   "tests_required": [
-    "Ejecutar el Skill Gate con el preflight aprobado y verificar los SHA-256 de las tres Skills consultadas.",
-    "Probar clasificación de equilibrio único, conjunto afín infinito y ausencia de equilibrio.",
-    "Probar aritmética racional exacta, dimensiones inválidas y rechazo de entradas flotantes.",
-    "Verificar algebraicamente que un equilibrio instantáneo móvil no es necesariamente una trayectoria solución.",
-    "Revisar que la herramienta no ajuste parámetros, no simule ni procese corpus o histórico H-SC."
+    "Ejecutar Skill Gate prepare en un archivo temporal aislado y validar la evidencia aprobada con python scripts/skill_gate.py validate.",
+    "Ejecutar los siete tests de consistencia analítica de ejemplos no lineales.",
+    "Revisar que las pruebas sean ilustrativas y no se presenten como demostraciones generales.",
+    "Confirmar que no se modifican source.json, curation.json ni los datos históricos.",
+    "Revisar el diff para asegurar que no se elige una familia ni se realizan pronósticos."
   ],
   "consulted_skills": [
     {
       "id": "software-engineering",
       "path": "skills/core/software-engineering/SKILL.md",
       "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
-      "applied_guidance": "Se mantiene un cambio pequeño y revisable; se separan resultados teóricos de pruebas ejecutadas; se agregan pruebas de casos normales, límites y errores.",
+      "applied_guidance": "Se limita el cambio a una ficha teórica, una suite pequeña de verificaciones ilustrativas, un índice versionado y un workflow reproducible; se separan pruebas computacionales de demostraciones matemáticas.",
       "applies_to": [
-        "scripts/hsc/affine_linear_systems.py",
-        "tests/hsc/test_affine_linear_systems.py",
-        ".github/workflows/hsc-affine-linear-audit.yml"
+        "docs/research/HSC_NONLINEAR_ODE_SYSTEMS_AUDIT_v0.1.0.md",
+        "tests/hsc/test_nonlinear_ode_examples.py",
+        "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.15.md"
       ],
-      "evidence_summary": "Se leyó el archivo completo desde la rama de trabajo. La guía gobierna el alcance de la implementación, las pruebas unitarias y el reporte honesto de CI."
+      "evidence_summary": "Se leyó íntegramente skills/core/software-engineering/SKILL.md desde main. Se aplican criterios de alcance explícito, cambios pequeños, cobertura de casos límite y reporte honesto de CI."
     },
     {
       "id": "python-engineering",
       "path": "skills/core/python-engineering/SKILL.md",
       "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
-      "applied_guidance": "Se usa biblioteca estándar, Fraction para aritmética racional exacta, funciones deterministas con tipos y validación explícita de dimensiones y tipos.",
+      "applied_guidance": "Las pruebas usan solo biblioteca estándar, funciones deterministas y comprobaciones numéricas acotadas de fórmulas cerradas; no agregan dependencias ni leen datos externos.",
       "applies_to": [
-        "scripts/hsc/affine_linear_systems.py",
-        "tests/hsc/test_affine_linear_systems.py"
+        "tests/hsc/test_nonlinear_ode_examples.py",
+        ".github/workflows/hsc-nonlinear-ode-audit.yml"
       ],
-      "evidence_summary": "Se leyó el archivo completo desde la rama de trabajo. La guía gobierna la API pura, la validación de entradas y las pruebas reproducibles sin dependencias externas."
+      "evidence_summary": "Se leyó íntegramente skills/core/python-engineering/SKILL.md desde main. Se aplican reproducibilidad, biblioteca estándar y pruebas explícitas de ejemplos normales y de frontera."
     },
     {
-      "id": "json-contracts",
-      "path": "skills/core/json-contracts/SKILL.md",
-      "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Se preservan los contratos y datos protegidos; no se modifica JSON ni se reinterpretan IDs, fuentes o curadurías; la salida matemática tiene estados explícitos y deterministas.",
+      "id": "security-supply-chain",
+      "path": "skills/core/security-supply-chain/SKILL.md",
+      "sha256": "6ff5f8334b8451f3629fc4ddbcd71dfbbe4632db624f5ae868810c73fdf71750",
+      "applied_guidance": "El workflow tiene permisos mínimos de lectura, no usa secretos ni dependencias nuevas, ejecuta validación antes de tests y conserva la integración por rama y PR sin force push.",
       "applies_to": [
-        "scripts/hsc/affine_linear_systems.py",
-        "tests/hsc/test_affine_linear_systems.py",
-        "docs/research/HSC_AFFINE_LINEAR_SYSTEMS_AUDIT_v0.1.0.md"
+        ".github/workflows/hsc-nonlinear-ode-audit.yml",
+        ".governance/preflight.json"
       ],
-      "evidence_summary": "Se leyó el archivo completo desde la rama de trabajo. La guía se aplica como protección de contratos y separación entre datos semánticos y herramienta matemática auxiliar."
+      "evidence_summary": "Se leyó íntegramente skills/core/security-supply-chain/SKILL.md desde main. Se aplican mínimo privilegio, validación de CI y protección del historial y de los datos fuente."
     }
   ]
 }
