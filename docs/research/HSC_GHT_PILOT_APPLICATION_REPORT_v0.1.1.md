@@ -39,7 +39,9 @@ La prueba sintética n-aria valida el comportamiento del generador, no demuestra
 
 ## 5. Validación y límites
 
-La ejecución CI debe confirmar la construcción, auditoría A.1 y pruebas automatizadas. Su estado, commit, número de ejecución y artefacto se añadirán únicamente después de consultar el resultado real.
+**Preflight estructural estático realizado sobre los archivos de esta rama:** 24 IDs relacionales únicos; 0 relaciones con tipo fuera del esquema/generador, aridad incorrecta, participante desconocido o contexto desconocido; 24 aristas; 24 hiperaristas; 48 incidencias; 25 entradas tensoriales por contexto y 24 IDs de evidencia únicos. En A.1: 443 entradas fuente, 443 filas de registro, 0 diferencias y 0 filas abiertas.
+
+Este preflight compara los datos y las invariantes estructurales; no equivale a ejecutar los tests Python ni a un resultado de GitHub Actions. Para el commit de la rama no se obtuvo un registro de ejecución ni de checks de Actions; por tanto CI permanece **sin verificar** y el PR #41 se mantiene abierto.
 
 La validación G/H/T es estructural para el piloto; no acredita exhaustividad de las relaciones en los 443 registros. La comparación matemática de familias G/H/T permanece conceptual/formal. No se han estimado parámetros B, ajustado trayectorias C, seleccionado ecuaciones ni realizado validación predictiva.
 
