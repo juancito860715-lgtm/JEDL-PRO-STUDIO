@@ -25,4 +25,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: hsc-relation-views-pilot
-          path: build/hsc/relation_views_pilot_v0.1.0.json
+          path: build/hsc/relation_views_pilot_v0.1.2.json
