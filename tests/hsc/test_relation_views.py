@@ -1,7 +1,7 @@
 import json
 import unittest
 from pathlib import Path
-from build_relation_views import build_views, reconstruct_from_view, validate_registry
+from build_relation_views import ALLOWED_RELATION_TYPES, build_views, reconstruct_from_view, validate_registry
 
 ROOT = Path(__file__).resolve().parents[2]
 PILOT = ROOT / "data/semantic-dictionary/relation_instances_v0.1.3.json"
@@ -21,6 +21,8 @@ class RelationViewTests(unittest.TestCase):
     def test_registry_relation_types_match_schema_vocabulary(self):
         schema = json.loads((ROOT / "schemas/hsc_relation_instance_registry.schema.json").read_text(encoding="utf-8"))
         allowed = set(schema["properties"]["relation_instances"]["items"]["properties"]["relation_type"]["enum"])
+        self.assertEqual(ALLOWED_RELATION_TYPES, allowed)
+        self.assertEqual(schema["properties"]["schema_version"]["const"], self.registry["schema_version"])
         self.assertTrue({r["relation_type"] for r in self.expected} <= allowed)
 
     def test_desafio_popular_category_is_canonical(self):
@@ -60,6 +62,7 @@ class RelationViewTests(unittest.TestCase):
         self.assertEqual(accounting["hyperedge_count"], 24)
         self.assertEqual(len({r["evidence_unit_id"] for r in self.view["graph"]["edges"]}), 24)
         self.assertEqual(len({r["evidence_unit_id"] for r in self.view["hypergraph"]["hyperedges"]}), 24)
+        self.assertEqual(len(self.view["tensor"]["entries"]), 25)
         self.assertEqual(len({r["evidence_unit_id"] for r in self.view["tensor"]["entries"]}), 24)
 
     def test_parallel_relations_are_not_collapsed(self):
