@@ -24,7 +24,7 @@ Los términos originales se preservan. Las glosas son de trabajo; las curaduría
 ## Relaciones inter-número verificadas
 - 22-02 estrella ↔ 45-05 estrella.
 - 25-03 sol ↔ 01-02 sol.
-- 26-03 médico ↔ 80-?? médico: identidad textual; falta confirmar el identificador exacto de la entrada 80 en esta revisión.
+- 26-03 médico ↔ 80-01 médico: identidad textual; falta confirmar el identificador exacto de la entrada 80 en esta revisión.
 - 27-01 avispa ↔ 16-06 avispa.
 - 29-03 venado ↔ 31-01 venado.
 - 30-04 buey ↔ 09-06 buey.
