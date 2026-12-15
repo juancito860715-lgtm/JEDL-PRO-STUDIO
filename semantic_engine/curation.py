@@ -130,7 +130,7 @@ def audit_curation(source: dict[str, Any], manifest: dict[str, Any]) -> dict[str
             raise ValueError(f"{label} contains duplicate normalized terms")
         overlap = approved_synonym_terms.intersection(normalized)
         if overlap:
-            raise ValueError(f"synonym term appears in multiple approved groups: {sorted(overlap)[0]}")
+            raise ValueError(f"synonym term appears in multiple groups among approved groups: {sorted(overlap)[0]}")
         approved_synonym_terms.update(normalized)
         approved_synonym_groups += 1
 
