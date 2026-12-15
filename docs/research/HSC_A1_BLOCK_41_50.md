@@ -22,13 +22,13 @@ Los términos originales se preservan. Las glosas son de trabajo; las curaduría
 | 50 | policía; alegría; florero; alcalde; pícaro; árbol | Policía: institución/cuerpo o agente individual, sentidos separados; alegría: emoción; florero: recipiente para flores; alcalde: autoridad municipal; pícaro: persona astuta/traviesa o personaje literario, coincide con 96; árbol: planta leñosa. |
 
 ## Relaciones inter-número y distinciones
-- 43-01 alacrán ↔ 95-?? alacrán: identidad textual.
+- 43-01 alacrán ↔ 95-02 alacrán: identidad textual.
 - 43-04 puerta ↔ 57-04 puerta: identidad textual.
-- 45-04 tranvía ↔ 91-?? tranvía: identidad textual.
+- 45-04 tranvía ↔ 91-01 tranvía: identidad textual.
 - 45-05 estrella ↔ 22-02 estrella.
 - 46-05 baile ↔ 39-04 baile.
 - 48-04 cubo ↔ 09-04 cubo.
-- 50-05 pícaro ↔ 96-?? pícaro: identidad textual.
+- 50-05 pícaro ↔ 96-03 pícaro: identidad textual.
 - 41-04 jubo y 21-01 majá: semejanza zoológica según curaduría, no identidad ni sinonimia.
 - 41-03 pato chico y 42-01 pato: relación por núcleo léxico con modificador conservado; no identidad exacta.
 
