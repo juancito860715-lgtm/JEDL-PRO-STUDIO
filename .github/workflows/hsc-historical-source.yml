@@ -1,0 +1,29 @@
+name: H-SC canonical historical source
+on:
+  push:
+    paths:
+      - "data/historical/Registro_historico_5228.txt"
+      - "scripts/hsc/validate_historical_source.py"
+      - "tests/hsc/test_historical_source.py"
+      - ".github/workflows/hsc-historical-source.yml"
+  pull_request:
+    paths:
+      - "data/historical/Registro_historico_5228.txt"
+      - "scripts/hsc/validate_historical_source.py"
+      - "tests/hsc/test_historical_source.py"
+      - ".github/workflows/hsc-historical-source.yml"
+  workflow_dispatch:
+jobs:
+  validate-canonical-history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate canonical 5,228-occurrence source
+        run: python scripts/hsc/validate_historical_source.py --input data/historical/Registro_historico_5228.txt
+      - name: Run historical-source tests
+        env:
+          PYTHONPATH: scripts/hsc
+        run: python -m unittest discover -s tests/hsc -p "test_historical_source.py" -v
