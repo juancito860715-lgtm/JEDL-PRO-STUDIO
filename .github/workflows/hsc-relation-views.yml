@@ -1,0 +1,28 @@
+name: H-SC relation views
+on:
+  push:
+    paths:
+      - "scripts/hsc/**"
+      - "tests/hsc/**"
+      - "data/semantic-dictionary/relation_instances_v0.1.0.json"
+      - ".github/workflows/hsc-relation-views.yml"
+  workflow_dispatch:
+jobs:
+  pilot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build deterministic pilot views
+        run: python scripts/hsc/build_relation_views.py --input data/semantic-dictionary/relation_instances_v0.1.0.json --output build/hsc/relation_views_pilot_v0.1.0.json
+      - name: Run reconstruction and invariance tests
+        env:
+          PYTHONPATH: scripts/hsc
+        run: python -m unittest discover -s tests/hsc -v
+      - name: Upload generated views
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsc-relation-views-pilot
+          path: build/hsc/relation_views_pilot_v0.1.0.json
