@@ -86,7 +86,8 @@ La ausencia de una curaduría expresa recuperada para las otras 45 filas no nieg
 
 ## 5. Coincidencias exactas de forma verificadas
 
-No se encontraron pares de coincidencia exacta de forma en este tramo.
+- 14-02 «matrimonio» ↔ 62-01 «matrimonio».
+- 38-05 «barril» ↔ 70-04 «barril».
 
 La coincidencia exacta confirma repetición de la forma textual en el diccionario. No demuestra identidad de acepción, referente, función cultural ni motivo histórico de inclusión. Los núcleos léxicos compartidos con modificadores distintos tampoco se tratan como coincidencias exactas.
 
