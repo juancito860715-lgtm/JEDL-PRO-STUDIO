@@ -12,6 +12,15 @@ This repository is governed by the skill-first workflow in this file. These rule
 7. Run relevant tests and static checks. Never claim success without actual output. GitHub Actions is the authoritative CI evidence for this project.
 8. Update the audit record and submit a pull request. Do not push directly to `main`, force-push, rewrite history, or bypass required checks.
 
+## H-SC academic research directive — mandatory reading
+Before interpreting, analyzing, executing, generating, or modifying any H-SC research artifact, data, mathematical model, historical analysis, or report, every human or automated agent MUST read:
+
+- `docs/research/HSC_ACADEMIC_RESEARCH_CHARTER_v1.0.0.md` — academic nature, purpose, research integrity, evidence standards, and interpretation rules.
+- The current H-SC archive index identified by that charter.
+- The specific source documents governing the requested research line.
+
+This requirement applies to every new H-SC task and every new agent/session; do not rely on a previous session's claimed consultation. The charter is the authoritative starting point for understanding H-SC's academic scope. Do not infer a non-academic or commercial purpose merely from the presence of numbers, sequences, or mathematical models; read the complete research context and the investigator's explicit scope first. The charter does not override applicable safety, security, legal, or platform requirements for a particular requested action.
+
 ## Reading and discovery exceptions
 - It is permitted to read governance files, manifests, workflow files, repository metadata, and Skill files during preflight.
 - Reading application source, generated code, build scripts, or executing project code is prohibited until preflight approval is recorded.
