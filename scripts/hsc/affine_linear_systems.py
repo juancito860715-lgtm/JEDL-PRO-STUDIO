@@ -89,6 +89,15 @@ def analyze_affine_equilibria(
             break
 
     rank = len(pivot_columns)
+    free_columns = [c for c in range(n) if c not in pivot_columns]
+    basis: list[tuple[Fraction, ...]] = []
+    for free_column in free_columns:
+        vector = [Fraction(0) for _ in range(n)]
+        vector[free_column] = Fraction(1)
+        for r, pivot_column in enumerate(pivot_columns):
+            vector[pivot_column] = -augmented[r][free_column]
+        basis.append(tuple(vector))
+
     inconsistent = any(
         all(augmented[r][c] == 0 for c in range(n))
         and augmented[r][n] != 0
@@ -100,21 +109,12 @@ def analyze_affine_equilibria(
             rank=rank,
             nullity=n - rank,
             particular_solution=None,
-            nullspace_basis=(),
+            nullspace_basis=tuple(basis),
         )
 
     particular = [Fraction(0) for _ in range(n)]
     for r, column in enumerate(pivot_columns):
         particular[column] = augmented[r][n]
-
-    free_columns = [c for c in range(n) if c not in pivot_columns]
-    basis: list[tuple[Fraction, ...]] = []
-    for free_column in free_columns:
-        vector = [Fraction(0) for _ in range(n)]
-        vector[free_column] = Fraction(1)
-        for r, pivot_column in enumerate(pivot_columns):
-            vector[pivot_column] = -augmented[r][free_column]
-        basis.append(tuple(vector))
 
     status: EquilibriumStatus = "unique" if rank == n else "infinite"
     return EquilibriumAnalysis(
