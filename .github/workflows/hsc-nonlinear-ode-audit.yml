@@ -1,0 +1,39 @@
+name: H-SC nonlinear ODE systems audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".governance/preflight.json"
+      - "docs/research/HSC_NONLINEAR_ODE_SYSTEMS_AUDIT_v0.1.0.md"
+      - "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.15.md"
+      - "tests/hsc/test_nonlinear_ode_examples.py"
+      - ".github/workflows/hsc-nonlinear-ode-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".governance/preflight.json"
+      - "docs/research/HSC_NONLINEAR_ODE_SYSTEMS_AUDIT_v0.1.0.md"
+      - "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.15.md"
+      - "tests/hsc/test_nonlinear_ode_examples.py"
+      - ".github/workflows/hsc-nonlinear-ode-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nonlinear-ode-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reproduce task-specific preflight preparation in an isolated file
+        run: >-
+          python scripts/skill_gate.py prepare
+          --task-id hsc-nonlinear-ode-systems-audit-v0-1-0
+          --task "H-SC theoretical nonlinear ODE audit; mathematical theorems, examples, testing, CI and protected-data preservation; no forecasting or model selection."
+          --output /tmp/hsc-nonlinear-ode-preflight-draft.json
+      - name: Validate approved Skill evidence
+        run: python scripts/skill_gate.py validate
+      - name: Run educational analytic-example checks
+        run: python -m unittest discover -s tests/hsc -p "test_nonlinear_ode_examples.py" -v
