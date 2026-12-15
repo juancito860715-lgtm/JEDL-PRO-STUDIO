@@ -9,6 +9,13 @@ on:
       - "scripts/hsc/a1_closure_audit.py"
       - "tests/hsc/test_a1_closure.py"
       - ".github/workflows/hsc-relation-views.yml"
+  pull_request:
+    paths:
+      - "scripts/hsc/**"
+      - "tests/hsc/**"
+      - "data/semantic-dictionary/relation_instances_v0.1.3.json"
+      - "schemas/hsc_relation_instance_registry.schema.json"
+      - ".github/workflows/hsc-relation-views.yml"
   workflow_dispatch:
 jobs:
   pilot-tests:
