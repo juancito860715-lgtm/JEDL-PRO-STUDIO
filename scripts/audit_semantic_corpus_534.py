@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from semantic_engine import SemanticEngine, SkillRuntime
-from semantic_engine.curation import audit_curation
+from semantic_engine.curation import audit_curation, is_automatic_reference_candidate
 
 EXPECTED_SKILLS = [f"SK{i:02d}" for i in range(1, 17)]
 EXPECTED_CURATION_ASSIGNMENTS = 534
@@ -125,23 +125,35 @@ def build_audit_report(source_path: str | Path, curation_path: str | Path) -> di
             raise AssertionError("SK03 normalization mismatch in full source corpus")
         record("SK03", len(entries), result)
 
-        # SK04: every curated synonym member, or explicit no-match for all terms.
-        synonym_inputs = []
-        for group in curation["synonym_groups"]:
-            synonym_inputs.extend([group["canonical"], *group["variants"]])
+        # SK04: only author-reviewed synonym groups are active; WordNet-Auto remains candidate-only.
+        active_synonym_groups = [
+            group for group in curation["synonym_groups"]
+            if not is_automatic_reference_candidate(group)
+        ]
+        synonym_inputs = [
+            term for group in active_synonym_groups
+            for term in [group["canonical"], *group["variants"]]
+        ]
         if synonym_inputs:
             result = [runtime.execute("SK04", {"term": term}) for term in synonym_inputs]
-            expected = [engine.normalize_term(group["canonical"])
-                        for group in curation["synonym_groups"]
-                        for _ in [group["canonical"], *group["variants"]]]
+            expected = [
+                engine.normalize_term(group["canonical"])
+                for group in active_synonym_groups
+                for _ in [group["canonical"], *group["variants"]]
+            ]
             if result != expected:
-                raise AssertionError("SK04 curated synonym resolution mismatch")
+                raise AssertionError("SK04 author-reviewed synonym resolution mismatch")
             record("SK04", len(synonym_inputs), result)
         else:
-            result = [runtime.execute("SK04", {"term": entry["term"]}) for entry in entries]
+            candidate_inputs = [
+                term for group in curation["synonym_groups"]
+                if is_automatic_reference_candidate(group)
+                for term in [group["canonical"], *group["variants"]]
+            ]
+            result = [runtime.execute("SK04", {"term": term}) for term in candidate_inputs]
             if any(item is not None for item in result):
-                raise AssertionError("SK04 invented synonyms despite an empty synonym manifest")
-            record("SK04", len(entries), result)
+                raise AssertionError("SK04 loaded automatic WordNet candidates as curated synonyms")
+            record("SK04", len(candidate_inputs), result)
 
         # SK05: full-corpus exact polysemy.
         result = runtime.execute("SK05")
@@ -160,11 +172,15 @@ def build_audit_report(source_path: str | Path, curation_path: str | Path) -> di
             raise AssertionError("SK06 classification index mismatch")
         record("SK06", assignment_count, result)
 
-        # SK07: relation inventory and provenance are checked against the manifest.
+        # SK07: only author-reviewed, source-entry-linked relations are active.
         result = runtime.execute("SK07")
         if not isinstance(result, list):
             raise AssertionError("SK07 must return a relation list")
-        for relation in curation["relations"]:
+        active_relations = [
+            relation for relation in curation["relations"]
+            if not is_automatic_reference_candidate(relation)
+        ]
+        for relation in active_relations:
             if not any(
                 item.get("source") == "curated"
                 and item.get("entry_ids") == [
@@ -173,7 +189,9 @@ def build_audit_report(source_path: str | Path, curation_path: str | Path) -> di
                 and item.get("type") == relation["predicate"]
                 for item in result
             ):
-                raise AssertionError(f"SK07 omitted curated relation {relation['id']}")
+                raise AssertionError(f"SK07 omitted author-reviewed relation {relation['id']}")
+        if len(engine.curated_relations) != len(active_relations):
+            raise AssertionError("SK07 loaded automatic reference candidates as curated relations")
         record("SK07", len(result), result)
 
         # SK08: neighbor and connected-component queries for all 100 nodes.
@@ -310,7 +328,7 @@ def build_audit_report(source_path: str | Path, curation_path: str | Path) -> di
     return {
         "schema_version": "1.0.0",
         "audit_type": "full_corpus_descriptive_runtime",
-        "scope": "534 approved category assignments, 443 source entries, 100 numbers, SK01-SK16",
+        "scope": "534 curator-reviewed category assignments, 176 automatic synonym candidates, 1439 automatic relation candidates, 443 source entries, 100 numbers, SK01-SK16",
         "predictive_evaluation": False,
         "historical_draw_data_loaded": False,
         "source": {
@@ -328,7 +346,14 @@ def build_audit_report(source_path: str | Path, curation_path: str | Path) -> di
             "unclassified_entries": curation_audit["entries_without_categories"],
             "category_count": len(engine_audit.get("classifications", {})) if "classifications" in engine_audit else len(runtime.execute("SK06")),
             "synonym_groups": curation_audit["approved_synonym_groups"],
+            "automatic_synonym_candidates": curation_audit["automatic_synonym_candidates"],
+            "automatic_synonym_overlap_terms": curation_audit["automatic_synonym_overlap_terms"],
+            "automatic_synonym_groups_with_internal_duplicates": curation_audit["automatic_synonym_groups_with_internal_duplicates"],
             "relations": curation_audit["approved_relations"],
+            "automatic_relation_candidates": curation_audit["automatic_relation_candidates"],
+            "automatic_relation_duplicate_term_triples": curation_audit["automatic_relation_duplicate_term_triples"],
+            "automatic_relation_candidates_term_only": curation_audit["automatic_relation_candidates_term_only"],
+            "automatic_reference_candidates_loaded": False,
             "audit": curation_audit,
             "sha256_before": curation_hash_before,
             "sha256_after": curation_hash_after,
