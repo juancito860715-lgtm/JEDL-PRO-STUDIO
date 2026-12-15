@@ -10,6 +10,17 @@ import json
 from pathlib import Path
 from typing import Any
 
+ALLOWED_RELATION_TYPES = {
+    "identity_charadera", "cultural_religious_correspondence",
+    "contextual_equivalence", "functional_proximity",
+    "linguistic_synonymy", "linguistic_hypernymy", "part_whole",
+    "agent_activity", "object_function", "attribute", "opposition",
+    "narrative_association", "other", "cultural_popular_opposition",
+    "zoological_resemblance", "lexical_core_with_modifier",
+    "institutional_relation", "contextual_association",
+    "regional_lexical_proximity",
+}
+
 FIELDS = (
     "id", "relation_type", "participants", "arity", "directionality",
     "context_ids", "provenance", "epistemic_status", "record_kind", "notes",
@@ -35,6 +46,8 @@ def validate_registry(data: dict[str, Any]) -> None:
         raise ValueError("Duplicate relation ID")
     known_entities, known_contexts = set(entity_ids), set(context_ids)
     for rel in data["relation_instances"]:
+        if rel.get("relation_type") not in ALLOWED_RELATION_TYPES:
+            raise ValueError(f"Unknown relation type in {rel['id']}: {rel.get('relation_type')}")
         if rel["arity"] != len(rel["participants"]):
             raise ValueError(f"Arity mismatch: {rel['id']}")
         if rel["arity"] < 2:
