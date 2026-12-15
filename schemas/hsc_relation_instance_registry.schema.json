@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "const": "0.1.1"
     },
     "registry_id": {
       "const": "HSC-RELATION-REGISTRY"
@@ -138,7 +138,13 @@
               "attribute",
               "opposition",
               "narrative_association",
-              "other"
+              "other",
+              "cultural_popular_opposition",
+              "zoological_resemblance",
+              "lexical_core_with_modifier",
+              "institutional_relation",
+              "contextual_association",
+              "regional_lexical_proximity"
             ]
           },
           "participants": {
