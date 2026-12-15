@@ -65,7 +65,14 @@ En los documentos consultados para este tramo no se encontró una curaduría aut
 
 ## 5. Coincidencias exactas de forma verificadas
 
-No se encontraron pares de coincidencia exacta de forma en este tramo.
+- 05-04 «periódico» ↔ 96-02 «periódico».
+- 11-02 «lluvia» ↔ 99-03 «lluvia».
+- 35-04 «mosquito» ↔ 97-01 «mosquito».
+- 43-01 «alacrán» ↔ 95-02 «alacrán».
+- 45-04 «tranvía» ↔ 91-01 «tranvía».
+- 50-05 «pícaro» ↔ 96-03 «pícaro».
+- 72-03 «serrucho» ↔ 99-01 «serrucho».
+- 77-02 «guerra» ↔ 95-01 «guerra».
 
 La coincidencia exacta confirma repetición de la forma textual en el diccionario. No demuestra identidad de acepción, referente, función cultural ni motivo histórico de inclusión. Los núcleos léxicos compartidos con modificadores distintos tampoco se tratan como coincidencias exactas.
 
