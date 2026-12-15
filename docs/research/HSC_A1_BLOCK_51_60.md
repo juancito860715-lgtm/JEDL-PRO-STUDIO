@@ -23,7 +23,7 @@ Los términos originales se preservan. Las glosas son de trabajo; las curaduría
 
 ## Relaciones inter-número
 - 51-01 soldado ↔ 04-03 soldado: identidad textual.
-- 53-03 tragedia ↔ 83-?? tragedia: identidad textual.
+- 53-03 tragedia ↔ 83-01 tragedia: identidad textual.
 - 54-03 sueño ↔ 07-02 sueño.
 - 54-05 cañón ↔ 20-02 cañón.
 - 55-01 cangrejo ↔ 30-05 cangrejo.
