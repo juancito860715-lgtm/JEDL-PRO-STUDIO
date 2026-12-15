@@ -120,7 +120,7 @@ def build_views(registry: dict[str, Any]) -> dict[str, Any]:
         "entity_order": [e["id"] for e in entities],
         "relation_type_order": relation_types,
         "context_order": contexts,
-        "graph": {"edges": graph_edges, "nary_policy": "not_projected_as_clique"},
+        "graph": {"edges": graph_edges, "nonprojected_nary_relation_ids": [r["id"] for r in registry["relation_instances"] if r["arity"] > 2], "nary_policy": "not_projected_as_clique"},
         "hypergraph": {"hyperedges": hyperedges, "incidence": incidence},
         "tensor": {
             "shape": [len(entities), len(entities), len(relation_types), len(contexts)],
@@ -130,6 +130,7 @@ def build_views(registry: dict[str, Any]) -> dict[str, Any]:
         },
         "evidence_accounting": {
             "canonical_relation_count": len(registry["relation_instances"]),
+            "nary_relation_count": sum(1 for r in registry["relation_instances"] if r["arity"] > 2),
             "graph_edge_count": len(graph_edges),
             "hyperedge_count": len(hyperedges),
             "incidence_row_count": len(incidence),
