@@ -91,7 +91,7 @@ La correspondencia popular de 96-01 «desafío» en la categoría «tragedia» s
 
 El cierre A.1 no equivale a enumerar todas las relaciones binarias o n-arias posibles. La enumeración de instancias relacionales continúa en el registro canónico, sin inferir relaciones por coaparición y sin convertir `no adjudicado` en ausencia.
 
-## 7. Aplicación G/H/T y cierre A.1 (actualización v0.2.5)
+## 7. Aplicación G/H/T, cierre A.1 y procedencia semántica (actualización v0.2.5)
 
 | Documento | Contenido | Estado |
 |---|---|---|
@@ -105,6 +105,8 @@ El cierre A.1 no equivale a enumerar todas las relaciones binarias o n-arias pos
 La nueva instancia HSC-R-0024 conserva la categoría popular de 96-01 «desafío» como asociación contextual documentada por el investigador. Las vistas G/H/T comparten el mismo ID de evidencia; no se cuentan como tres observaciones.
 
 **Límite de cobertura:** 443 es el número de entradas del corpus, no el número de relaciones. El piloto v0.1.3 contiene 24 instancias expresamente adjudicadas; no pretende enumerar todas las relaciones posibles.
+
+| `SEMANTIC_CURATION_PROVENANCE_AUDIT_v1.0.0.md` | Separación de las 176 agrupaciones y 1.439 relaciones `WordNet-Auto` como candidatos no activos | Política implementada; CI pendiente de resultado verificable |
 
 ## 8. Política de archivo y recuperación de contexto
 
