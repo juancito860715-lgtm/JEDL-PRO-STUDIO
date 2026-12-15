@@ -315,7 +315,7 @@ Se eliminó el duplicado accidental `HSC_DYNAMICAL_SYSTEMS_17_FAMILIES_REVIEW_v0
 
 **Fecha:** 2026-12-15  
 **Documento:** HSC_AFFINE_LINEAR_SYSTEMS_AUDIT_v0.1.0.md  
-**Estado:** análisis matemático general documentado; ejecución de pruebas y gate delegada a GitHub Actions.
+**Estado:** análisis matemático general documentado; Skill Gate y siete pruebas unitarias ejecutados con éxito en GitHub Actions.
 
 ## A. Trabajo incorporado
 
@@ -325,7 +325,7 @@ Se documenta la familia autónoma afín X'=AX+b: existencia y clasificación del
 
 Se incorpora una utilidad independiente con aritmética racional exacta para resolver AX=-b, informar rango/nulidad, una solución particular y una base del núcleo, y calcular el residuo de una curva propuesta. La utilidad no consume ni modifica source.json, curation.json o el histórico; tampoco simula, estima parámetros ni selecciona un modelo.
 
-La suite cubre los casos invertible/único, singular compatible/infinito, singular incompatible/sin equilibrio, residuo de trayectoria móvil, aritmética exacta y entradas inválidas. La ejecución y sus resultados se registran únicamente con el run de Actions correspondiente.
+La suite cubre los casos invertible/único, singular compatible/infinito, singular incompatible/sin equilibrio, residuo de trayectoria móvil, aritmética exacta y entradas inválidas. GitHub Actions run 49634346019 (run #5) concluyó SUCCESS sobre el commit 1c4575978c31b19fe60458a420a60b13cda09dbc: SKILL_GATE_OK y 7/7 pruebas unitarias aprobadas.
 
 ## C. Dictamen H-SC
 
