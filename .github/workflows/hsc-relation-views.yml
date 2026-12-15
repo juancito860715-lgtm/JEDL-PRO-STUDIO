@@ -4,7 +4,7 @@ on:
     paths:
       - "scripts/hsc/**"
       - "tests/hsc/**"
-      - "data/semantic-dictionary/relation_instances_v0.1.1.json"
+      - "data/semantic-dictionary/relation_instances_v0.1.2.json"
       - ".github/workflows/hsc-relation-views.yml"
   workflow_dispatch:
 jobs:
@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Build deterministic pilot views
-        run: python scripts/hsc/build_relation_views.py --input data/semantic-dictionary/relation_instances_v0.1.1.json --output build/hsc/relation_views_pilot_v0.1.1.json
+        run: python scripts/hsc/build_relation_views.py --input data/semantic-dictionary/relation_instances_v0.1.2.json --output build/hsc/relation_views_pilot_v0.1.2.json
       - name: Run reconstruction and invariance tests
         env:
           PYTHONPATH: scripts/hsc
