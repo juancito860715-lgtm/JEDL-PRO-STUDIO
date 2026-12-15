@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jedl-pro-studio.local/schemas/hsc_relation_instance_registry.schema.json",
+  "title": "H-SC Canonical Relation Instance Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "status",
+    "source_snapshots",
+    "contexts",
+    "entities",
+    "relation_instances"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "const": "HSC-RELATION-REGISTRY"
+    },
+    "status": {
+      "enum": [
+        "pilot",
+        "validated"
+      ]
+    },
+    "source_snapshots": {
+      "type": "object",
+      "required": [
+        "source_json_blob_sha",
+        "curation_json_blob_sha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_json_blob_sha": {
+          "type": "string",
+          "minLength": 40
+        },
+        "curation_json_blob_sha": {
+          "type": "string",
+          "minLength": 40
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_type",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "entity_type": {
+            "enum": [
+              "charada_entry",
+              "concept",
+              "cultural_referent"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "source_entry_id": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relation_instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "relation_type",
+          "participants",
+          "arity",
+          "directionality",
+          "context_ids",
+          "provenance",
+          "epistemic_status",
+          "record_kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^HSC-R-[0-9]{4,}$"
+          },
+          "relation_type": {
+            "enum": [
+              "identity_charadera",
+              "cultural_religious_correspondence",
+              "contextual_equivalence",
+              "functional_proximity",
+              "linguistic_synonymy",
+              "linguistic_hypernymy",
+              "part_whole",
+              "agent_activity",
+              "object_function",
+              "attribute",
+              "opposition",
+              "narrative_association",
+              "other"
+            ]
+          },
+          "participants": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "entity_id",
+                "role"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "entity_id": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "arity": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "directionality": {
+            "enum": [
+              "directed",
+              "symmetric",
+              "n_ary_undirected"
+            ]
+          },
+          "context_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "provenance": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "source_type",
+                "source_ref",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "source_type": {
+                  "enum": [
+                    "investigator_curation",
+                    "source_document",
+                    "external_reference",
+                    "analyst_decision"
+                  ]
+                },
+                "source_ref": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            }
+          },
+          "epistemic_status": {
+            "enum": [
+              "documented_by_investigator",
+              "verified_external",
+              "analyst_hypothesis",
+              "unverified",
+              "excluded"
+            ]
+          },
+          "record_kind": {
+            "enum": [
+              "primary",
+              "derived"
+            ]
+          },
+          "derived_from_relation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
