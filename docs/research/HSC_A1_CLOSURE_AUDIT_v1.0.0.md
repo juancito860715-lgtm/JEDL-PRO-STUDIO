@@ -10,6 +10,8 @@ Se cierra la fase A.1 para los 443 registros del diccionario, aplicando los cuat
 
 La fuente primaria de los significados y correspondencias es la curaduría autoral del investigador. WordNet deja de ser requisito de aceptación o cierre. No se afirma que se hayan realizado consultas individuales nuevas.
 
+Los diez bloques A.1 se conservan como instantáneas documentales fechadas. Cualquier frase histórica que indicara que A.1 seguía abierta queda supersedida por el registro vigente v1.3.0 y esta auditoría; no se reescriben los antecedentes.
+
 ## 2. Auditoría de integridad de la fuente y del registro
 
 Corte verificado en GitHub `main` antes de esta actualización:
@@ -60,7 +62,7 @@ La comparación conceptual de grafo multicapa, hipergrafo de incidencia y tensor
 
 La inspección del piloto previo encontró una inconsistencia de vocabulario: seis tipos relacionales presentes en el registro canónico no estaban incluidos en el enum del esquema JSON. El validador manual del generador no detectaba ese desacuerdo. La corrección de esquema y la ampliación de pruebas quedan incluidas en esta actualización.
 
-La nueva versión del piloto incorpora una instancia canónica para la clasificación popular de 96-01 «desafío» en la categoría «tragedia». Se conserva como asociación contextual documentada por el investigador, no como sinonimia.
+La nueva versión del piloto incorpora una instancia canónica para la clasificación popular de 96-01 «desafío» en la categoría «tragedia». Se conserva como asociación contextual documentada por el investigador, no como sinonimia. Al tener dos contextos explícitos, esta instancia produce dos entradas tensoriales; por ello hay 25 entradas tensoriales y 24 IDs de evidencia únicos.
 
 ### 5.3 Límites de lo que se puede declarar validado
 
