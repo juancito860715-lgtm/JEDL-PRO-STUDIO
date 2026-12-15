@@ -28,7 +28,7 @@ class AffineEquilibriumTests(unittest.TestCase):
         result = analyze_affine_equilibria([[-1, 0], [0, 0]], [1, 1])
         self.assertEqual(result.status, "none")
         self.assertIsNone(result.particular_solution)
-        self.assertEqual(result.nullspace_basis, ())
+        self.assertEqual(result.nullspace_basis, ((Fraction(0), Fraction(1)),))
 
     def test_exact_fraction_arithmetic(self):
         result = analyze_affine_equilibria([[2, 0], [0, 3]], [1, 1])
