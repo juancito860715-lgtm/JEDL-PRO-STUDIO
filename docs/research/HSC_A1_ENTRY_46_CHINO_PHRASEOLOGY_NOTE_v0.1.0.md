@@ -21,16 +21,22 @@ Ariel Laurencio Tacoronte, en su tesis *Variación lingüística en el español 
 
 La fuente es especialmente pertinente porque estudia el español de Cuba y recoge la locución exacta «quedarse en China». La entrada no debe reducirse a una relación de sinonimia entre «chino» y «no entender»: el sentido aparece en una unidad fraseológica cuyo componente locativo es «en China».
 
-## 3. Diferencia entre la forma documentada y la forma aportada
+## 3. Jerarquía de evidencia y tratamiento de la curaduría del investigador
 
-La curaduría del investigador dice «se quedó chino». La fuente académica consultada documenta «quedarse en China», no la secuencia exacta «quedarse chino».
+La expresión «se quedó chino» y su significado popular «no entendió / se quedó sin entender» se conservan como **referencia popular-cultural aportada por el investigador**. Su validez como dato del repertorio no depende de que una fuente académica externa reproduzca literalmente la misma forma.
 
-Por tanto:
-- **Documentado:** «quedarse en China» = no entender / quedarse sin entender, uso familiar cubano en la fuente consultada.
-- **Pendiente de cotejo:** «se quedó chino» como variante elíptica, forma alternativa o variante local. No se debe normalizar automáticamente como idéntica a «se quedó en China» sin ejemplos de uso o testimonio.
-- **Sentido independiente:** «chino» como gentilicio o sustantivo referido a una persona natural de China. No debe confundirse con la locución fraseológica ni definirse mediante ella.
+La tesis de Laurencio Tacoronte (2012) registra «quedarse en China» con un significado cercano. Esa referencia se conserva únicamente como **paralelo fraseológico documentado en una investigación anterior**. No sustituye, corrige ni invalida la forma «se quedó chino» aportada por el investigador.
 
-Esta distinción preserva la forma exacta que aportó el investigador y evita atribuir a la tesis una variante que no aparece en el pasaje localizado.
+La diferencia formal entre «se quedó chino» y «quedarse en China» se registra para mantener la precisión bibliográfica: la tesis respalda la existencia de una expresión relacionada en el español cubano documentado en 2012, pero no es la fuente de la expresión exacta aportada aquí. Tampoco permite concluir que el uso popular haya permanecido invariable entre 2012 y 2026.
+
+El sentido de «chino» como gentilicio se conserva como acepción léxica independiente. La locución y el gentilicio no se fusionan como sinónimos; pueden coexistir en el repertorio sin que una acepción tenga que derivarse de la otra.
+
+**Estado de adjudicación:**
+- «Se quedó chino» = «no entendió / se quedó sin entender»: **referencia popular-cultural del investigador; aceptada y preservada como curaduría de autor**.
+- «Quedarse en China» = «no entender»: **paralelo fraseológico documentado por Laurencio Tacoronte (2012)**; referencia contextual, no criterio de corrección de la curaduría.
+- «Chino» = gentilicio: **sentido léxico independiente**.
+
+La ausencia de una fuente externa que registre la forma exacta «se quedó chino» no la convierte en dudosa ni pendiente. Se identifica con transparencia su procedencia, que es la del investigador y su referencia popular-cultural.
 
 ## 4. Adjudicación propuesta para A.1
 
@@ -61,4 +67,4 @@ Repositorio institucional: https://dspace.cuni.cz/bitstream/handle/20.500.11956/
 
 ## 7. Efecto sobre el expediente
 
-La nota permite marcar como documentado el significado cubano de la locución «quedarse en China». La forma exacta «se quedó chino» se conserva como aportación del investigador pendiente de cotejo, no como cita literal de la fuente. La entrada 46 sigue abierta para la adjudicación de su relación con la charada y para documentar variantes regionales, generacionales y de uso. A.1 global continúa abierta.
+La acepción «se quedó chino» = «no entendió / se quedó sin entender» queda aceptada y preservada como referencia popular-cultural aportada por el investigador. La tesis de 2012 se mantiene como paralelo fraseológico contextual y no como fuente que deba validar o corregir esa curaduría. El gentilicio se mantiene como sentido independiente. La entrada 46 puede seguir abierta a nuevas variantes y testimonios, pero la acepción aportada por el investigador no queda pendiente de cotejo bibliográfico externo. A.1 global continúa abierta.
