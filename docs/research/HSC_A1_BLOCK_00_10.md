@@ -3,7 +3,7 @@ Fecha: 2026-12-14
 Estado: bloque revisado; A.1 global continúa abierta.
 
 ## Alcance y fuente
-Se recuperaron directamente los 51 registros de los números 00–10 desde `data/semantic-dictionary/source.json` (incluyendo 00, que aparece al final del archivo).
+Se recuperaron directamente los 54 registros de los números 00–10 desde `data/semantic-dictionary/source.json` (incluyendo 00, que aparece al final del archivo).
 Blob SHA de la fuente: `88ba6432fa90c4d3e3ed539a6ccb0cd5d1208f40`.
 
 Se preservan los términos originales y sus modificadores. Las glosas son descripciones de trabajo para desambiguación, no afirmaciones de que cada acepción sea la razón histórica de la inclusión en la charada.
@@ -60,4 +60,4 @@ Se incorporan como curaduría del investigador, sin convertirlas en hechos unive
 5. No se definen condiciones iniciales, parámetros, ecuaciones, trayectorias, puntuaciones ni ordenamientos.
 
 ## Resultado
-El bloque 00–10 queda revisado en su inventario y en las coincidencias léxicas exactas disponibles. La relación soldado–militar queda condicional. Las posibles asociaciones narrativas quedan sin adjudicar. A.1 global NO está completa; se continuará con el bloque 11–20.
+El bloque 00–10 queda revisado en su inventario (54 registros; conteo corregido tras cotejo completo con la fuente) y en las coincidencias léxicas exactas disponibles. La relación soldado–militar queda condicional. Las posibles asociaciones narrativas quedan sin adjudicar. A.1 global NO está completa; se continuará con el bloque 11–20.
