@@ -24,9 +24,10 @@ A reference image is not automatically a rigged 3D character and cannot guarante
 - [CameraTrack 0.1.0 schema](contracts/camera-track/0.1.0/schema.json)
 - [Style and camera contract design](docs/architecture/HITO4_STYLE_CAMERA_CONTRACTS.md)
 - [StoryScript schema](contracts/storyscript/0.1.0/schema.json)
+- [H-SC academic research charter](docs/research/HSC_ACADEMIC_RESEARCH_CHARTER_v1.0.0.md)
 
 ## Governance
-`skills/core` contains maintained reference guidance; `skills/pending-review` remains untrusted. Skills are not automatically executed. Every coding task follows AGENTS.md and preflight. CI is authoritative; work proceeds through PRs, never direct main writes.
+`skills/core` contains maintained reference guidance; `skills/pending-review` remains untrusted. Skills are not automatically executed. Every coding task follows AGENTS.md and preflight. CI is authoritative; work proceeds through PRs, never direct main writes. H-SC agents must read its academic research charter and current archive index before any H-SC task, as required by AGENTS.md.
 
 ## Current status
 - Hito 1: architecture and StoryScript contract merged.
