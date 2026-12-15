@@ -72,7 +72,11 @@ No se selecciona ninguna ecuación ni se estiman parámetros como consecuencia d
 
 ## 6. Evidencia reproducible
 
-La ejecución de GitHub Actions de esta rama debe validar:
+**Preflight estático ejecutado sobre la rama:** la conciliación fuente/registro devuelve 443 entradas, 443 IDs únicos, 0 discrepancias, 0 filas abiertas y 10 bloques presentes. La inspección del registro G/H/T devuelve 24 IDs únicos, 45 entidades, 14 contextos, 0 referencias inválidas, 24 aristas, 24 hiperaristas, 48 incidencias, 25 entradas tensoriales y 24 IDs de evidencia tensorial únicos.
+
+Esta comprobación estructural no se presenta como ejecución del programa Python ni como CI. No se recibió un registro de GitHub Actions para el commit de esta rama; el PR #41 sigue abierto y CI permanece sin verificar.
+
+La ejecución de GitHub Actions configurada debe validar:
 - integridad de los 443 registros y concordancia exacta entre fuente y registro A.1;
 - estados cerrados de todos los registros y reconciliación de las cinco entradas;
 - vocabulario relacional del esquema y del registro canónico;
