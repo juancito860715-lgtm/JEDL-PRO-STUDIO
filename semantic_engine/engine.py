@@ -88,7 +88,7 @@ class SemanticEngine:
         curated_synonym_terms = []
         if curation_path is not None:
             curation = json.loads(Path(curation_path).read_text(encoding="utf-8"))
-            from .curation import audit_curation
+            from .curation import audit_curation, is_automatic_reference_candidate
             audit_curation(data, curation)
             categories_by_entry = {}
             for record in curation["categories"]:
@@ -96,9 +96,14 @@ class SemanticEngine:
             for row in entries:
                 row["curated_categories"] = categories_by_entry.get(row.get("id"), [])
             for group in curation["synonym_groups"]:
+                if is_automatic_reference_candidate(group):
+                    continue
                 merged_synonyms.setdefault(group["canonical"], []).extend(group["variants"])
                 curated_synonym_terms.extend([group["canonical"], *group["variants"]])
-            curated_relations = list(curation["relations"])
+            curated_relations = [
+                record for record in curation["relations"]
+                if not is_automatic_reference_candidate(record)
+            ]
         return cls(entries, merged_synonyms, observations_path, curated_relations, curated_synonym_terms)
 
     @classmethod
