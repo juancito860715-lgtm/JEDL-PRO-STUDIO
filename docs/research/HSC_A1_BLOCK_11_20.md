@@ -3,7 +3,7 @@ Fecha: 2026-12-14
 Estado: bloque revisado; A.1 global continúa abierta.
 
 ## Alcance y fuente
-Se recuperaron 49 registros de los números 11–20 desde `data/semantic-dictionary/source.json`.
+Se recuperaron 48 registros de los números 11–20 desde `data/semantic-dictionary/source.json`.
 Blob SHA de la fuente: `88ba6432fa90c4d3e3ed539a6ccb0cd5d1208f40`.
 Se preservan los términos originales y los modificadores. Las glosas son descripciones de trabajo; las curadurías manuales se identifican expresamente.
 
@@ -26,7 +26,6 @@ Se preservan los términos originales y los modificadores. Las glosas son descri
 
 ### Identidad léxica exacta
 - 11-02 lluvia ↔ 99-03 lluvia.
-- 12-01 mujer mala y 17-02 mujer buena: oposición dentro de la clasificación popular de la charada, no una afirmación objetiva sobre las personas.
 - 14-02 matrimonio ↔ 62-01 matrimonio.
 - 16-06 avispa ↔ 27-01 avispa.
 - 17-01 luna ↔ 03-02 luna.
@@ -34,6 +33,9 @@ Se preservan los términos originales y los modificadores. Las glosas son descri
 - 20-02 cañón ↔ 54-05 cañón.
 
 La oposición «mujer mala»/«mujer buena» se clasifica como oposición cultural/popular de etiquetas dentro del repertorio, no como antónimos objetivos aplicables a personas reales. La repetición de «cañón» exige desambiguar sus sentidos en ambos registros.
+
+### Oposición cultural/popular
+- 12-01 «mujer mala» ↔ 17-02 «mujer buena»: oposición dentro de la taxonomía popular de la charada. No es una valoración objetiva ni universal de las mujeres.
 
 ### Relaciones internas que no deben forzarse
 - 14-03 «sartén y cementerio»: dos conceptos coordinados; no se crea arista entre ellos por compartir entrada.
