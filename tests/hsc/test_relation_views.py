@@ -4,7 +4,7 @@ from pathlib import Path
 from build_relation_views import build_views, reconstruct_from_view, validate_registry
 
 ROOT = Path(__file__).resolve().parents[2]
-PILOT = ROOT / "data/semantic-dictionary/relation_instances_v0.1.2.json"
+PILOT = ROOT / "data/semantic-dictionary/relation_instances_v0.1.3.json"
 
 class RelationViewTests(unittest.TestCase):
     @classmethod
@@ -13,10 +13,22 @@ class RelationViewTests(unittest.TestCase):
         cls.view = build_views(cls.registry)
         cls.expected = cls.registry["relation_instances"]
 
-    def test_pilot_has_23_unique_canonical_relations(self):
+    def test_pilot_has_24_unique_canonical_relations(self):
         ids = [r["id"] for r in self.expected]
-        self.assertEqual(len(ids), 23)
+        self.assertEqual(len(ids), 24)
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_registry_relation_types_match_schema_vocabulary(self):
+        schema = json.loads((ROOT / "schemas/hsc_relation_instance_registry.schema.json").read_text(encoding="utf-8"))
+        allowed = set(schema["properties"]["relation_instances"]["items"]["properties"]["relation_type"]["enum"])
+        self.assertTrue({r["relation_type"] for r in self.expected} <= allowed)
+
+    def test_desafio_popular_category_is_canonical(self):
+        relation = next(r for r in self.expected if r["id"] == "HSC-R-0024")
+        self.assertEqual(relation["relation_type"], "contextual_association")
+        self.assertEqual(relation["participants"][0]["entity_id"], "entry:96-01")
+        self.assertEqual(relation["participants"][1]["entity_id"], "concept:tragedia")
+        self.assertEqual(relation["epistemic_status"], "documented_by_investigator")
 
     def test_registry_integrity(self):
         validate_registry(self.registry)
@@ -42,13 +54,13 @@ class RelationViewTests(unittest.TestCase):
 
     def test_no_double_count_across_projection_families(self):
         accounting = self.view["evidence_accounting"]
-        self.assertEqual(accounting["canonical_relation_count"], 23)
+        self.assertEqual(accounting["canonical_relation_count"], 24)
         self.assertEqual(accounting["nary_relation_count"], 0)
-        self.assertEqual(accounting["graph_edge_count"], 23)
-        self.assertEqual(accounting["hyperedge_count"], 23)
-        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["graph"]["edges"]}), 23)
-        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["hypergraph"]["hyperedges"]}), 23)
-        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["tensor"]["entries"]}), 23)
+        self.assertEqual(accounting["graph_edge_count"], 24)
+        self.assertEqual(accounting["hyperedge_count"], 24)
+        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["graph"]["edges"]}), 24)
+        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["hypergraph"]["hyperedges"]}), 24)
+        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["tensor"]["entries"]}), 24)
 
     def test_parallel_relations_are_not_collapsed(self):
         mar_relations = [r for r in self.expected if r["participants"][0]["entity_id"] == "entry:05-02"]
