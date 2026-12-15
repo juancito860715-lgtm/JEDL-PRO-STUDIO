@@ -1,56 +1,60 @@
 {
   "schema_version": "1.0.0",
-  "task_id": "semantic-534-corpus-runtime-audit",
-  "task": "Auditar las 534 anotaciones de curaduría y ejecutar SK01-SK16 sobre el diccionario completo de 443 entradas mediante GitHub Actions.",
+  "task_id": "hsc-affine-linear-systems-audit-v0-1-0",
+  "task": "Auditoría matemática y pruebas exactas de sistemas lineales afines de dimensión finita. No seleccionar modelo H-SC, no estimar parámetros y no procesar secuencias ni candidatos.",
   "status": "approved",
   "exception_reason": "",
   "intended_changes": [
     ".governance/preflight.json",
-    "tests/test_semantic_corpus_534.py",
-    "scripts/audit_semantic_corpus_534.py",
-    ".github/workflows/semantic-engine.yml"
+    "scripts/hsc/affine_linear_systems.py",
+    "tests/hsc/test_affine_linear_systems.py",
+    "docs/research/HSC_AFFINE_LINEAR_SYSTEMS_AUDIT_v0.1.0.md",
+    "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.14.md",
+    ".github/workflows/hsc-affine-linear-audit.yml"
   ],
-  "risk_level": "medium",
+  "risk_level": "low",
   "tests_required": [
-    "Validar las 534 anotaciones, IDs únicos, estados aprobados, evidencia y referencias contra source.json sin modificarlo.",
-    "Ejecutar SK01-SK16 sobre el corpus completo: todos los números 00-99 y las 443 entradas; verificar las 534 asignaciones individualmente.",
-    "Verificar clasificación, relaciones, sinónimos, polisemia, grafo, búsqueda, narrativa, lotes y persistencia temporal aislada.",
-    "Ejecutar las suites existentes de motor, runtime y curación; generar JSON de auditoría como artefacto de Actions."
+    "Ejecutar el Skill Gate con el preflight aprobado y verificar los SHA-256 de las tres Skills consultadas.",
+    "Probar clasificación de equilibrio único, conjunto afín infinito y ausencia de equilibrio.",
+    "Probar aritmética racional exacta, dimensiones inválidas y rechazo de entradas flotantes.",
+    "Verificar algebraicamente que un equilibrio instantáneo móvil no es necesariamente una trayectoria solución.",
+    "Revisar que la herramienta no ajuste parámetros, no simule ni procese corpus o histórico H-SC."
   ],
   "consulted_skills": [
     {
       "id": "software-engineering",
       "path": "skills/core/software-engineering/SKILL.md",
       "sha256": "56a7b521562be0860d47fcf898be2d22491eb0be5cf7a82c592e63f65b05f221",
-      "applied_guidance": "Reproducir fallos con pruebas de regresión; cubrir unitarias e integración; revisar cambios y reportar solo resultados ejecutados.",
+      "applied_guidance": "Se mantiene un cambio pequeño y revisable; se separan resultados teóricos de pruebas ejecutadas; se agregan pruebas de casos normales, límites y errores.",
       "applies_to": [
-        "tests/test_semantic_corpus_534.py",
-        "scripts/audit_semantic_corpus_534.py",
-        ".github/workflows/semantic-engine.yml"
+        "scripts/hsc/affine_linear_systems.py",
+        "tests/hsc/test_affine_linear_systems.py",
+        ".github/workflows/hsc-affine-linear-audit.yml"
       ],
-      "evidence_summary": "Documento completo leído desde la ruta registrada en skill-registry.json; orientación aplicada a los tests exhaustivos y al reporte reproducible."
+      "evidence_summary": "Se leyó el archivo completo desde la rama de trabajo. La guía gobierna el alcance de la implementación, las pruebas unitarias y el reporte honesto de CI."
     },
     {
       "id": "python-engineering",
       "path": "skills/core/python-engineering/SKILL.md",
       "sha256": "9b00e0bdf894237667b7822344c10edcabdb8591c1c5e16258acdce2c6ebafcd",
-      "applied_guidance": "Usar Python del proyecto y biblioteca estándar; validar entradas, tipos y límites; aislar persistencia temporal y cubrir fallos.",
+      "applied_guidance": "Se usa biblioteca estándar, Fraction para aritmética racional exacta, funciones deterministas con tipos y validación explícita de dimensiones y tipos.",
       "applies_to": [
-        "tests/test_semantic_corpus_534.py",
-        "scripts/audit_semantic_corpus_534.py"
+        "scripts/hsc/affine_linear_systems.py",
+        "tests/hsc/test_affine_linear_systems.py"
       ],
-      "evidence_summary": "Documento completo leído desde la ruta registrada en skill-registry.json; orientación aplicada a los tests exhaustivos y al reporte reproducible."
+      "evidence_summary": "Se leyó el archivo completo desde la rama de trabajo. La guía gobierna la API pura, la validación de entradas y las pruebas reproducibles sin dependencias externas."
     },
     {
       "id": "json-contracts",
       "path": "skills/core/json-contracts/SKILL.md",
       "sha256": "f5faf7540045f924cb4d27d997eecd4548e04874cc97cb7dab365fbf958e0f0e",
-      "applied_guidance": "Tratar source y curation como contratos versionados; verificar IDs, referencias, enums y evidencia sin inferir ni alterar el origen.",
+      "applied_guidance": "Se preservan los contratos y datos protegidos; no se modifica JSON ni se reinterpretan IDs, fuentes o curadurías; la salida matemática tiene estados explícitos y deterministas.",
       "applies_to": [
-        "tests/test_semantic_corpus_534.py",
-        "scripts/audit_semantic_corpus_534.py"
+        "scripts/hsc/affine_linear_systems.py",
+        "tests/hsc/test_affine_linear_systems.py",
+        "docs/research/HSC_AFFINE_LINEAR_SYSTEMS_AUDIT_v0.1.0.md"
       ],
-      "evidence_summary": "Documento completo leído desde la ruta registrada en skill-registry.json; orientación aplicada a los tests exhaustivos y al reporte reproducible."
+      "evidence_summary": "Se leyó el archivo completo desde la rama de trabajo. La guía se aplica como protección de contratos y separación entre datos semánticos y herramienta matemática auxiliar."
     }
   ]
 }

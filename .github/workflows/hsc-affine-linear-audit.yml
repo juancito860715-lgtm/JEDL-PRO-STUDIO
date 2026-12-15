@@ -1,0 +1,41 @@
+name: H-SC affine linear systems audit
+on:
+  pull_request:
+    paths:
+      - ".governance/preflight.json"
+      - "scripts/hsc/affine_linear_systems.py"
+      - "tests/hsc/test_affine_linear_systems.py"
+      - "docs/research/HSC_AFFINE_LINEAR_SYSTEMS_AUDIT_v0.1.0.md"
+      - "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.14.md"
+      - ".github/workflows/hsc-affine-linear-audit.yml"
+  push:
+    paths:
+      - ".governance/preflight.json"
+      - "scripts/hsc/affine_linear_systems.py"
+      - "tests/hsc/test_affine_linear_systems.py"
+      - "docs/research/HSC_AFFINE_LINEAR_SYSTEMS_AUDIT_v0.1.0.md"
+      - "docs/research/HSC_RESEARCH_ARCHIVE_INDEX_v0.2.14.md"
+      - ".github/workflows/hsc-affine-linear-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  affine-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reproduce task-specific preflight preparation in an isolated file
+        run: >-
+          python scripts/skill_gate.py prepare
+          --task-id hsc-affine-linear-systems-audit-v0-1-0
+          --task "Auditoría matemática y pruebas exactas de sistemas lineales afines; sin selección de modelo ni aplicación a datos H-SC."
+          --output /tmp/hsc-affine-preflight-draft.json
+      - name: Validate approved task-specific Skill evidence
+        run: python scripts/skill_gate.py validate
+      - name: Run exact-rational affine-system tests
+        env:
+          PYTHONPATH: scripts/hsc
+        run: python -m unittest discover -s tests/hsc -p "test_affine_linear_systems.py" -v
