@@ -2,7 +2,7 @@
 
 **Versión:** 0.2.5  
 **Fecha:** 2026-12-15  
-**Estado:** A.1 cerrada para 443/443 registros; cero excepciones abiertas; piloto G/H/T v0.1.3 ampliado a 24 relaciones canónicas y auditoría automatizada incorporada.  
+**Estado:** A.1 cerrada para 443/443 registros; cero excepciones abiertas; piloto G/H/T v0.1.3 ampliado a 24 relaciones canónicas; preflight estático sin inconsistencias; CI de la rama aún sin verificar.  
 **Repositorio:** `juancito860715-lgtm/JEDL-PRO-STUDIO`, rama `main`.
 
 ## 1. Propósito
