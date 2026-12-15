@@ -2,7 +2,7 @@
 
 **Versión:** 0.1.0  
 **Fecha:** 2026-12-15  
-**Estado:** desarrollo teórico archivado y verificación algebraica automatizada propuesta; compatibilidad con H-SC no demostrada.  
+**Estado:** desarrollo teórico archivado y verificación algebraica automatizada ejecutada en GitHub Actions; compatibilidad con H-SC no demostrada.  
 **Alcance:** teoría general de sistemas diferenciales lineales afines de dimensión finita. No selecciona una familia para H-SC, no estima parámetros y no procesa secuencias ni candidatos.
 
 ## 1. Pregunta y objeto matemático
@@ -193,3 +193,15 @@ PYTHONPATH=scripts/hsc python -m unittest discover -s tests/hsc -p "test_affine_
 ```
 
 La integración continua ejecuta además el preflight y el validador de Skills. El resultado definitivo de las pruebas y del gate se consigna únicamente después de que GitHub Actions los ejecute.
+
+
+## 13. Evidencia de ejecución CI
+
+- Workflow: H-SC affine linear systems audit.
+- GitHub Actions run: 49634346019 (run #5), conclusión SUCCESS.
+- Commit comprobado por el runner: 1c4575978c31b19fe60458a420a60b13cda09dbc.
+- Skill Gate: salida exacta SKILL_GATE_OK; tarea hsc-affine-linear-systems-audit-v0-1-0; 3 Skills consultadas.
+- Pruebas unitarias: 7 ejecutadas, 7 aprobadas (unittest, Python 3.11.18).
+- Pasos de preparación aislada, validación del preflight y pruebas finalizaron en SUCCESS.
+
+Esta evidencia verifica la implementación algebraica y su gobernanza en el commit indicado. No demuestra compatibilidad con H-SC, no constituye validación semántica y no selecciona un modelo.
