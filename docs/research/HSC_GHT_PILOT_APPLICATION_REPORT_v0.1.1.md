@@ -2,7 +2,7 @@
 
 **Versión:** 0.1.1  
 **Fecha:** 2026-12-15  
-**Estado:** piloto ampliado a 24 relaciones canónicas; vocabulario del esquema reconciliado; CI pendiente de resultado verificable.
+**Estado:** piloto ampliado a 24 relaciones canónicas; vocabulario del esquema reconciliado; CI pendiente de resultado verificable; preflight estático de integridad estructural sin errores.
 
 ## 1. Alcance
 
@@ -32,7 +32,7 @@ Esta versión incorpora la corrección de A.1 y vuelve a examinar el piloto G/H/
 | Aristas de grafo | 24 |
 | Hiperaristas | 24 |
 | Incidencias | 48 |
-| Coordenadas tensoriales | 24 |
+| Entradas tensoriales por contexto | 25 |
 | Relaciones n-arias reales | 0 |
 
 La prueba sintética n-aria valida el comportamiento del generador, no demuestra que el corpus real contenga relaciones n-arias.
