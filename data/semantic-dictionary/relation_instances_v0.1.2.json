@@ -1,0 +1,1021 @@
+{
+  "schema_version": "0.1.2",
+  "registry_id": "HSC-RELATION-REGISTRY",
+  "status": "expanded_pilot",
+  "source_snapshots": {
+    "source_json_blob_sha": "88ba6432fa90c4d3e3ed539a6ccb0cd5d1208f40",
+    "curation_json_blob_sha": "f610ea9753eab5b38c69748a2dbbdce339b7741e",
+    "note": "El registro piloto conserva relaciones explícitas de procedencia investigadora. No importa las relaciones automáticas de curation.json."
+  },
+  "contexts": [
+    {
+      "id": "charada_comun",
+      "label": "Charada común",
+      "description": "Marco de correspondencias de la charada común estudiada; no incluye otras variantes."
+    },
+    {
+      "id": "context:duplicate_mapping",
+      "label": "Identidad de correspondencia",
+      "description": "Comparación documental de dos registros que conservan la misma expresión y correspondencia charadera."
+    },
+    {
+      "id": "context:functional_activity",
+      "label": "Actividad/función compartida",
+      "description": "Contexto funcional delimitado para diferenciar proximidad funcional de sinonimia."
+    },
+    {
+      "id": "context:taza_mierda",
+      "label": "Taza en contexto de mierda",
+      "description": "Uso contextual de taza como inodoro, según la curaduría del investigador."
+    },
+    {
+      "id": "context:taza_bebida",
+      "label": "Taza en contexto de bebida",
+      "description": "Uso de taza como recipiente para beber."
+    },
+    {
+      "id": "context:camello_animal",
+      "label": "Camello como animal",
+      "description": "Sentido zoológico de la expresión camello."
+    },
+    {
+      "id": "context:camello_transport",
+      "label": "Camello como transporte",
+      "description": "Uso cubano de camello para designar un vehículo de transporte."
+    },
+    {
+      "id": "context:popular_opposition",
+      "label": "Oposición cultural/popular",
+      "description": "Oposición interna del sistema de etiquetas de la charada; no es valoración objetiva de personas."
+    },
+    {
+      "id": "context:zoological_resemblance",
+      "label": "Semejanza zoológica",
+      "description": "Semejanza descrita por curaduría; no identidad taxonómica ni sinonimia."
+    },
+    {
+      "id": "context:lexical_modifier_relation",
+      "label": "Núcleo léxico y modificador",
+      "description": "Relación de núcleo léxico compartido con modificador conservado."
+    },
+    {
+      "id": "context:institutional_relation",
+      "label": "Relación institucional",
+      "description": "Relación institucional entre matrimonio y divorcio; no sinonimia."
+    },
+    {
+      "id": "context:storm_phenomena",
+      "label": "Fenómenos de tormenta",
+      "description": "Fenómenos asociados que se distinguen entre sí; no se afirma causalidad."
+    },
+    {
+      "id": "context:regional_lexical_proximity",
+      "label": "Proximidad léxica/regional",
+      "description": "Proximidad léxica regional sin afirmar equivalencia total."
+    }
+  ],
+  "entities": [
+    {
+      "id": "entry:01-02",
+      "entity_type": "charada_entry",
+      "label": "sol",
+      "source_entry_id": "01-02"
+    },
+    {
+      "id": "entry:25-03",
+      "entity_type": "charada_entry",
+      "label": "sol",
+      "source_entry_id": "25-03"
+    },
+    {
+      "id": "entry:02-04",
+      "entity_type": "charada_entry",
+      "label": "caracol",
+      "source_entry_id": "02-04"
+    },
+    {
+      "id": "entry:07-01",
+      "entity_type": "charada_entry",
+      "label": "caracol",
+      "source_entry_id": "07-01"
+    },
+    {
+      "id": "entry:03-02",
+      "entity_type": "charada_entry",
+      "label": "luna",
+      "source_entry_id": "03-02"
+    },
+    {
+      "id": "entry:17-01",
+      "entity_type": "charada_entry",
+      "label": "luna",
+      "source_entry_id": "17-01"
+    },
+    {
+      "id": "entry:03-05",
+      "entity_type": "charada_entry",
+      "label": "muerto",
+      "source_entry_id": "03-05"
+    },
+    {
+      "id": "entry:08-01",
+      "entity_type": "charada_entry",
+      "label": "muerto",
+      "source_entry_id": "08-01"
+    },
+    {
+      "id": "entry:05-04",
+      "entity_type": "charada_entry",
+      "label": "periódico",
+      "source_entry_id": "05-04"
+    },
+    {
+      "id": "entry:96-02",
+      "entity_type": "charada_entry",
+      "label": "periódico",
+      "source_entry_id": "96-02"
+    },
+    {
+      "id": "entry:05-06",
+      "entity_type": "charada_entry",
+      "label": "lombriz",
+      "source_entry_id": "05-06"
+    },
+    {
+      "id": "entry:19-01",
+      "entity_type": "charada_entry",
+      "label": "lombriz",
+      "source_entry_id": "19-01"
+    },
+    {
+      "id": "entry:04-03",
+      "entity_type": "charada_entry",
+      "label": "soldado",
+      "source_entry_id": "04-03"
+    },
+    {
+      "id": "entry:04-06",
+      "entity_type": "charada_entry",
+      "label": "militar",
+      "source_entry_id": "04-06"
+    },
+    {
+      "id": "entry:02-01",
+      "entity_type": "charada_entry",
+      "label": "mariposa",
+      "source_entry_id": "02-01"
+    },
+    {
+      "id": "entry:05-02",
+      "entity_type": "charada_entry",
+      "label": "mar",
+      "source_entry_id": "05-02"
+    },
+    {
+      "id": "entry:08-02",
+      "entity_type": "charada_entry",
+      "label": "león",
+      "source_entry_id": "08-02"
+    },
+    {
+      "id": "entry:08-03",
+      "entity_type": "charada_entry",
+      "label": "calabaza",
+      "source_entry_id": "08-03"
+    },
+    {
+      "id": "entry:03-03",
+      "entity_type": "charada_entry",
+      "label": "taza",
+      "source_entry_id": "03-03"
+    },
+    {
+      "id": "entry:01-04",
+      "entity_type": "charada_entry",
+      "label": "camello",
+      "source_entry_id": "01-04"
+    },
+    {
+      "id": "referent:obba",
+      "entity_type": "cultural_referent",
+      "label": "Obba"
+    },
+    {
+      "id": "referent:yemaya",
+      "entity_type": "cultural_referent",
+      "label": "Yemayá"
+    },
+    {
+      "id": "referent:olokun",
+      "entity_type": "cultural_referent",
+      "label": "Olokun"
+    },
+    {
+      "id": "referent:chango",
+      "entity_type": "cultural_referent",
+      "label": "Changó"
+    },
+    {
+      "id": "referent:ochun",
+      "entity_type": "cultural_referent",
+      "label": "Ochún"
+    },
+    {
+      "id": "concept:toilet_bowl",
+      "entity_type": "concept",
+      "label": "inodoro / taza sanitaria"
+    },
+    {
+      "id": "concept:drinking_cup",
+      "entity_type": "concept",
+      "label": "recipiente para beber"
+    },
+    {
+      "id": "concept:camel_animal",
+      "entity_type": "concept",
+      "label": "camello (animal)"
+    },
+    {
+      "id": "concept:camel_transport_vehicle",
+      "entity_type": "concept",
+      "label": "vehículo de transporte denominado camello"
+    },
+    {
+      "id": "entry:12-01",
+      "entity_type": "charada_entry",
+      "label": "mujer mala",
+      "source_entry_id": "12-01"
+    },
+    {
+      "id": "entry:17-02",
+      "entity_type": "charada_entry",
+      "label": "mujer buena",
+      "source_entry_id": "17-02"
+    },
+    {
+      "id": "entry:41-04",
+      "entity_type": "charada_entry",
+      "label": "jubo",
+      "source_entry_id": "41-04"
+    },
+    {
+      "id": "entry:21-01",
+      "entity_type": "charada_entry",
+      "label": "majá",
+      "source_entry_id": "21-01"
+    },
+    {
+      "id": "entry:41-03",
+      "entity_type": "charada_entry",
+      "label": "pato chico",
+      "source_entry_id": "41-03"
+    },
+    {
+      "id": "entry:42-01",
+      "entity_type": "charada_entry",
+      "label": "pato",
+      "source_entry_id": "42-01"
+    },
+    {
+      "id": "entry:66-01",
+      "entity_type": "charada_entry",
+      "label": "divorcio",
+      "source_entry_id": "66-01"
+    },
+    {
+      "id": "entry:62-01",
+      "entity_type": "charada_entry",
+      "label": "matrimonio",
+      "source_entry_id": "62-01"
+    },
+    {
+      "id": "entry:65-05",
+      "entity_type": "charada_entry",
+      "label": "trueno",
+      "source_entry_id": "65-05"
+    },
+    {
+      "id": "entry:72-06",
+      "entity_type": "charada_entry",
+      "label": "relámpago",
+      "source_entry_id": "72-06"
+    },
+    {
+      "id": "entry:85-02",
+      "entity_type": "charada_entry",
+      "label": "espejo",
+      "source_entry_id": "85-02"
+    },
+    {
+      "id": "entry:90-02",
+      "entity_type": "charada_entry",
+      "label": "el espejo grande",
+      "source_entry_id": "90-02"
+    },
+    {
+      "id": "entry:88-01",
+      "entity_type": "charada_entry",
+      "label": "espejuelos",
+      "source_entry_id": "88-01"
+    },
+    {
+      "id": "entry:51-03",
+      "entity_type": "charada_entry",
+      "label": "anteojos",
+      "source_entry_id": "51-03"
+    }
+  ],
+  "relation_instances": [
+    {
+      "id": "HSC-R-0001",
+      "relation_type": "identity_charadera",
+      "participants": [
+        {
+          "entity_id": "entry:01-02",
+          "role": "record_a"
+        },
+        {
+          "entity_id": "entry:25-03",
+          "role": "record_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:duplicate_mapping"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "Los registros 01-02 y 25-03 conservan la misma expresión «sol» y la misma correspondencia charadera. Se mantienen los dos IDs originales.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Los registros 01-02 y 25-03 conservan la misma expresión «sol» y la misma correspondencia charadera. Se mantienen los dos IDs originales."
+    },
+    {
+      "id": "HSC-R-0002",
+      "relation_type": "identity_charadera",
+      "participants": [
+        {
+          "entity_id": "entry:02-04",
+          "role": "record_a"
+        },
+        {
+          "entity_id": "entry:07-01",
+          "role": "record_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:duplicate_mapping"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "Los registros 02-04 y 07-01 conservan la misma expresión «caracol» y la misma correspondencia charadera. Se mantienen los dos IDs originales.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Los registros 02-04 y 07-01 conservan la misma expresión «caracol» y la misma correspondencia charadera. Se mantienen los dos IDs originales."
+    },
+    {
+      "id": "HSC-R-0003",
+      "relation_type": "identity_charadera",
+      "participants": [
+        {
+          "entity_id": "entry:03-02",
+          "role": "record_a"
+        },
+        {
+          "entity_id": "entry:17-01",
+          "role": "record_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:duplicate_mapping"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "Los registros 03-02 y 17-01 conservan la misma expresión «luna» y la misma correspondencia charadera. Se mantienen los dos IDs originales.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Los registros 03-02 y 17-01 conservan la misma expresión «luna» y la misma correspondencia charadera. Se mantienen los dos IDs originales."
+    },
+    {
+      "id": "HSC-R-0004",
+      "relation_type": "identity_charadera",
+      "participants": [
+        {
+          "entity_id": "entry:03-05",
+          "role": "record_a"
+        },
+        {
+          "entity_id": "entry:08-01",
+          "role": "record_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:duplicate_mapping"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "Los registros 03-05 y 08-01 conservan la misma expresión «muerto» y la misma correspondencia charadera. Se mantienen los dos IDs originales.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Los registros 03-05 y 08-01 conservan la misma expresión «muerto» y la misma correspondencia charadera. Se mantienen los dos IDs originales."
+    },
+    {
+      "id": "HSC-R-0005",
+      "relation_type": "identity_charadera",
+      "participants": [
+        {
+          "entity_id": "entry:05-04",
+          "role": "record_a"
+        },
+        {
+          "entity_id": "entry:96-02",
+          "role": "record_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:duplicate_mapping"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "Los registros 05-04 y 96-02 conservan la misma expresión «periódico» y la misma correspondencia charadera. Se mantienen los dos IDs originales.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Los registros 05-04 y 96-02 conservan la misma expresión «periódico» y la misma correspondencia charadera. Se mantienen los dos IDs originales."
+    },
+    {
+      "id": "HSC-R-0006",
+      "relation_type": "identity_charadera",
+      "participants": [
+        {
+          "entity_id": "entry:05-06",
+          "role": "record_a"
+        },
+        {
+          "entity_id": "entry:19-01",
+          "role": "record_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:duplicate_mapping"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "Los registros 05-06 y 19-01 conservan la misma expresión «lombriz» y la misma correspondencia charadera. Se mantienen los dos IDs originales.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Los registros 05-06 y 19-01 conservan la misma expresión «lombriz» y la misma correspondencia charadera. Se mantienen los dos IDs originales."
+    },
+    {
+      "id": "HSC-R-0007",
+      "relation_type": "functional_proximity",
+      "participants": [
+        {
+          "entity_id": "entry:04-03",
+          "role": "expression_a"
+        },
+        {
+          "entity_id": "entry:04-06",
+          "role": "expression_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:functional_activity"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "«Soldado» y «militar» comparten/solapan actividad según el investigador; no son idénticos ni sinónimos exactos.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Proximidad funcional documentada; preservar el alcance léxico propio de cada expresión."
+    },
+    {
+      "id": "HSC-R-0008",
+      "relation_type": "cultural_religious_correspondence",
+      "participants": [
+        {
+          "entity_id": "entry:02-01",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "referent:obba",
+          "role": "assigned_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "charada_comun"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "«Mariposa» tiene correspondencia cultural-religiosa con Obba dentro de la charada común.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "No es sinonimia lingüística."
+    },
+    {
+      "id": "HSC-R-0009",
+      "relation_type": "cultural_religious_correspondence",
+      "participants": [
+        {
+          "entity_id": "entry:05-02",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "referent:yemaya",
+          "role": "assigned_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "charada_comun"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "«Mar» tiene correspondencia con Yemayá dentro de la charada común.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Correspondencia separada de la relación lingüística entre mar y Yemayá."
+    },
+    {
+      "id": "HSC-R-0010",
+      "relation_type": "cultural_religious_correspondence",
+      "participants": [
+        {
+          "entity_id": "entry:05-02",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "referent:olokun",
+          "role": "assigned_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "charada_comun"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "«Mar» tiene también correspondencia con Olokun dentro de la charada común.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Instancia distinta de la correspondencia con Yemayá; no fusionar por compartir expresión de origen."
+    },
+    {
+      "id": "HSC-R-0011",
+      "relation_type": "cultural_religious_correspondence",
+      "participants": [
+        {
+          "entity_id": "entry:08-02",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "referent:chango",
+          "role": "assigned_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "charada_comun"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "«León» tiene correspondencia con Changó dentro de la charada común.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "No implica sinonimia ni equivalencia zoológica."
+    },
+    {
+      "id": "HSC-R-0012",
+      "relation_type": "cultural_religious_correspondence",
+      "participants": [
+        {
+          "entity_id": "entry:08-03",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "referent:ochun",
+          "role": "assigned_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "charada_comun"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "«Calabaza» tiene correspondencia con Ochún dentro de la charada común.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Correspondencia cultural-religiosa atribuida al investigador."
+    },
+    {
+      "id": "HSC-R-0013",
+      "relation_type": "contextual_equivalence",
+      "participants": [
+        {
+          "entity_id": "entry:03-03",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "concept:toilet_bowl",
+          "role": "contextual_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "context:taza_mierda"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "En el contexto indicado por el investigador, «taza» representa el inodoro.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Equivalencia contextual; no sinonimia universal."
+    },
+    {
+      "id": "HSC-R-0014",
+      "relation_type": "contextual_equivalence",
+      "participants": [
+        {
+          "entity_id": "entry:03-03",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "concept:drinking_cup",
+          "role": "contextual_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "context:taza_bebida"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "En el contexto de bebida, «taza» representa un recipiente para beber.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Sentido distinto del uso contextual de «taza» como inodoro."
+    },
+    {
+      "id": "HSC-R-0015",
+      "relation_type": "contextual_equivalence",
+      "participants": [
+        {
+          "entity_id": "entry:01-04",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "concept:camel_animal",
+          "role": "contextual_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "context:camello_animal"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "«Camello» designa al animal.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Sentido zoológico diferenciado."
+    },
+    {
+      "id": "HSC-R-0016",
+      "relation_type": "contextual_equivalence",
+      "participants": [
+        {
+          "entity_id": "entry:01-04",
+          "role": "source_expression"
+        },
+        {
+          "entity_id": "concept:camel_transport_vehicle",
+          "role": "contextual_referent"
+        }
+      ],
+      "arity": 2,
+      "directionality": "directed",
+      "context_ids": [
+        "context:camello_transport"
+      ],
+      "provenance": [
+        {
+          "source_type": "investigator_curation",
+          "source_ref": "conversation:2026-12-14",
+          "description": "En el uso cubano aportado, «camello» también designa un vehículo de transporte.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_by_investigator",
+      "record_kind": "primary",
+      "notes": "Polisemia contextual; no confundir con el sentido zoológico."
+    },
+    {
+      "id": "HSC-R-0017",
+      "relation_type": "cultural_popular_opposition",
+      "participants": [
+        {
+          "entity_id": "entry:12-01",
+          "role": "label_a"
+        },
+        {
+          "entity_id": "entry:17-02",
+          "role": "label_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:popular_opposition"
+      ],
+      "provenance": [
+        {
+          "source_type": "A1_block_adjudication",
+          "source_ref": "docs/research/HSC_A1_BLOCK_11_20.md#L35",
+          "description": "Oposición cultural/popular de etiquetas dentro del repertorio; no antónimos objetivos aplicables a personas.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_in_A1_block",
+      "record_kind": "primary",
+      "notes": "Conservar el carácter interno y cultural del sistema de etiquetas."
+    },
+    {
+      "id": "HSC-R-0018",
+      "relation_type": "zoological_resemblance",
+      "participants": [
+        {
+          "entity_id": "entry:41-04",
+          "role": "expression_a"
+        },
+        {
+          "entity_id": "entry:21-01",
+          "role": "expression_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:zoological_resemblance"
+      ],
+      "provenance": [
+        {
+          "source_type": "A1_block_adjudication",
+          "source_ref": "docs/research/HSC_A1_BLOCK_41_50.md#L32",
+          "description": "Semejanza zoológica según curaduría; no identidad ni sinonimia.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_in_A1_block",
+      "record_kind": "primary",
+      "notes": "Relación de semejanza documentada; no convertirla en equivalencia."
+    },
+    {
+      "id": "HSC-R-0019",
+      "relation_type": "lexical_core_with_modifier",
+      "participants": [
+        {
+          "entity_id": "entry:41-03",
+          "role": "modified_expression"
+        },
+        {
+          "entity_id": "entry:42-01",
+          "role": "base_expression"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:lexical_modifier_relation"
+      ],
+      "provenance": [
+        {
+          "source_type": "A1_block_adjudication",
+          "source_ref": "docs/research/HSC_A1_BLOCK_41_50.md#L33",
+          "description": "Relación por núcleo léxico con modificador conservado; no identidad exacta.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_in_A1_block",
+      "record_kind": "primary",
+      "notes": "Preservar «chico» como modificador de la primera expresión."
+    },
+    {
+      "id": "HSC-R-0020",
+      "relation_type": "institutional_relation",
+      "participants": [
+        {
+          "entity_id": "entry:66-01",
+          "role": "dissolution_term"
+        },
+        {
+          "entity_id": "entry:62-01",
+          "role": "institution_term"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:institutional_relation"
+      ],
+      "provenance": [
+        {
+          "source_type": "A1_block_adjudication",
+          "source_ref": "docs/research/HSC_A1_BLOCK_61_70.md#L63",
+          "description": "Relación institucional/contraria por disolución entre divorcio y matrimonio; no sinonimia.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_in_A1_block",
+      "record_kind": "primary",
+      "notes": "No inferir una relación causal ni convertirla en equivalencia léxica."
+    },
+    {
+      "id": "HSC-R-0021",
+      "relation_type": "contextual_association",
+      "participants": [
+        {
+          "entity_id": "entry:65-05",
+          "role": "phenomenon_a"
+        },
+        {
+          "entity_id": "entry:72-06",
+          "role": "phenomenon_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:storm_phenomena"
+      ],
+      "provenance": [
+        {
+          "source_type": "A1_block_adjudication",
+          "source_ref": "docs/research/HSC_A1_BLOCK_61_70.md#L64",
+          "description": "Trueno y relámpago son fenómenos asociados dentro de una tormenta, pero manifestaciones distintas.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_in_A1_block",
+      "record_kind": "primary",
+      "notes": "Asociación contextual; no afirmar causalidad ni identidad."
+    },
+    {
+      "id": "HSC-R-0022",
+      "relation_type": "lexical_core_with_modifier",
+      "participants": [
+        {
+          "entity_id": "entry:85-02",
+          "role": "base_expression"
+        },
+        {
+          "entity_id": "entry:90-02",
+          "role": "modified_expression"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:lexical_modifier_relation"
+      ],
+      "provenance": [
+        {
+          "source_type": "A1_block_adjudication",
+          "source_ref": "docs/research/HSC_A1_BLOCK_81_90.md#L58",
+          "description": "Mismo núcleo nominal; la segunda expresión añade el modificador «grande».",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_in_A1_block",
+      "record_kind": "primary",
+      "notes": "Preservar la expresión completa «el espejo grande»."
+    },
+    {
+      "id": "HSC-R-0023",
+      "relation_type": "regional_lexical_proximity",
+      "participants": [
+        {
+          "entity_id": "entry:88-01",
+          "role": "regional_term_a"
+        },
+        {
+          "entity_id": "entry:51-03",
+          "role": "regional_term_b"
+        }
+      ],
+      "arity": 2,
+      "directionality": "symmetric",
+      "context_ids": [
+        "context:regional_lexical_proximity"
+      ],
+      "provenance": [
+        {
+          "source_type": "A1_block_adjudication",
+          "source_ref": "docs/research/HSC_A1_BLOCK_81_90.md#L59",
+          "description": "Proximidad léxica/regional entre espejuelos y anteojos.",
+          "date": "2026-12-14"
+        }
+      ],
+      "epistemic_status": "documented_in_A1_block",
+      "record_kind": "primary",
+      "notes": "La fuente no afirma equivalencia total; conservar ese límite."
+    }
+  ],
+  "expansion_note": "v0.1.2 incorpora siete relaciones adicionales explícitamente documentadas en bloques A.1. No representa la totalidad de relaciones posibles ni todas las instancias de los 438 registros elegibles. Se excluyó una agrupación de familia léxica que solo estaba sugerida por descripciones individuales y no contaba con adjudicación relacional explícita."
+}
