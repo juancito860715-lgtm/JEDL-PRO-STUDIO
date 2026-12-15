@@ -1,7 +1,7 @@
 # H-SC — Nota de evidencia A.1: entrada 46, «Chino» y la locución «quedarse en China»
 Versión: 0.1.0
 Fecha: 2026-12-14
-Estado: sentido fraseológico documentado; variante exacta de la curaduría pendiente de cotejo.
+Estado: curaduría popular-cultural del investigador aceptada; paralelo fraseológico académico contextual.
 
 ## 1. Objeto y alcance
 
