@@ -4,7 +4,7 @@ from pathlib import Path
 from build_relation_views import build_views, reconstruct_from_view, validate_registry
 
 ROOT = Path(__file__).resolve().parents[2]
-PILOT = ROOT / "data/semantic-dictionary/relation_instances_v0.1.0.json"
+PILOT = ROOT / "data/semantic-dictionary/relation_instances_v0.1.1.json"
 
 class RelationViewTests(unittest.TestCase):
     @classmethod
@@ -15,7 +15,7 @@ class RelationViewTests(unittest.TestCase):
 
     def test_pilot_has_16_unique_canonical_relations(self):
         ids = [r["id"] for r in self.expected]
-        self.assertEqual(len(ids), 16)
+        self.assertEqual(len(ids), 24)
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_registry_integrity(self):
@@ -25,8 +25,9 @@ class RelationViewTests(unittest.TestCase):
         self.assertEqual(reconstruct_from_view(self.view, "hypergraph"), self.expected)
 
     def test_graph_exact_reconstruction_for_binary_pilot(self):
-        self.assertTrue(all(r["arity"] == 2 for r in self.expected))
-        self.assertEqual(reconstruct_from_view(self.view, "graph"), self.expected)
+        binary_expected = [r for r in self.expected if r["arity"] == 2]
+        self.assertEqual(reconstruct_from_view(self.view, "graph"), binary_expected)
+        self.assertEqual(len(self.view["graph"]["nonprojected_nary_relation_ids"]), 1)
 
     def test_tensor_exact_reconstruction(self):
         self.assertEqual(reconstruct_from_view(self.view, "tensor"), self.expected)
@@ -41,12 +42,13 @@ class RelationViewTests(unittest.TestCase):
 
     def test_no_double_count_across_projection_families(self):
         accounting = self.view["evidence_accounting"]
-        self.assertEqual(accounting["canonical_relation_count"], 16)
-        self.assertEqual(accounting["graph_edge_count"], 16)
-        self.assertEqual(accounting["hyperedge_count"], 16)
-        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["graph"]["edges"]}), 16)
-        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["hypergraph"]["hyperedges"]}), 16)
-        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["tensor"]["entries"]}), 16)
+        self.assertEqual(accounting["canonical_relation_count"], 24)
+        self.assertEqual(accounting["nary_relation_count"], 1)
+        self.assertEqual(accounting["graph_edge_count"], 23)
+        self.assertEqual(accounting["hyperedge_count"], 24)
+        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["graph"]["edges"]}), 23)
+        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["hypergraph"]["hyperedges"]}), 24)
+        self.assertEqual(len({r["evidence_unit_id"] for r in self.view["tensor"]["entries"]}), 24)
 
     def test_parallel_relations_are_not_collapsed(self):
         mar_relations = [r for r in self.expected if r["participants"][0]["entity_id"] == "entry:05-02"]
