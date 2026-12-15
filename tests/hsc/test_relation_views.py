@@ -13,7 +13,7 @@ class RelationViewTests(unittest.TestCase):
         cls.view = build_views(cls.registry)
         cls.expected = cls.registry["relation_instances"]
 
-    def test_pilot_has_16_unique_canonical_relations(self):
+    def test_pilot_has_23_unique_canonical_relations(self):
         ids = [r["id"] for r in self.expected]
         self.assertEqual(len(ids), 23)
         self.assertEqual(len(ids), len(set(ids)))
