@@ -24,9 +24,9 @@ Los términos originales se preservan. Las glosas son de trabajo; las curaduría
 ## Relaciones inter-número
 - 31-01 venado ↔ 29-03 venado.
 - 35-04 mosquito ↔ 97-?? mosquito: identidad textual; revisar ID de destino al consolidar el índice.
-- 36-02 teatro ↔ 81-?? teatro: identidad textual; revisar ID de destino al consolidar el índice.
+- 36-02 teatro ↔ 81-01 teatro: identidad textual; revisar ID de destino al consolidar el índice.
 - 38-01 dinero ↔ 10-05 dinero.
-- 38-05 barril ↔ 70-?? barril: identidad textual; revisar ID de destino al consolidar el índice.
+- 38-05 barril ↔ 70-04 barril: identidad textual; revisar ID de destino al consolidar el índice.
 - 39-04 baile ↔ 46-05 baile.
 
 ## Asociaciones culturales y cautelas
