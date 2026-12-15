@@ -39,9 +39,9 @@ class NonlinearODEExampleTests(unittest.TestCase):
         self.assertClose(derivative, x ** 3)
 
     def test_same_zero_jacobian_does_not_determine_nonlinear_stability(self):
-        self.assertClose(0.0, 0.0)  # f(x)=0 has derivative zero at the origin.
-        self.assertClose(-3.0 * 0.0 ** 2, 0.0)  # f(x)=-x^3.
-        self.assertClose(3.0 * 0.0 ** 2, 0.0)  # f(x)=x^3.
+        derivatives = [lambda x: 0.0, lambda x: -3.0 * x * x, lambda x: 3.0 * x * x]
+        for derivative in derivatives:
+            self.assertClose(derivative(0.0), 0.0)
 
     def test_rotation_conserves_quadratic_lyapunov_candidate(self):
         x, y = 1.25, -0.75
