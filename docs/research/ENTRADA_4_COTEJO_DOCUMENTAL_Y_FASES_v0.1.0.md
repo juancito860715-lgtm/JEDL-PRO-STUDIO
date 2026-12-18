@@ -105,7 +105,7 @@ Se recuperó nuevamente desde GitHub para verificar que el archivo está present
 - Tamaño recuperado: 21,711 bytes.
 - Líneas: 383.
 - Git blob SHA-1: 3a3ece466747aded373662a43148ab6b069f5c81.
-- SHA-256: e0f845f02d984b4c52af9cd53a449a85dce9d01b5ccd1aad5ed5aa682c608da0.
+- SHA-256: 6ba3ee93d3892ead6230b67370ab21428e0dbe7255f1de1acac1cb9733e7d8ec.
 - Archivo sidecar: ENTRADA_4_AUDITORIA_MAPAS_SISTEMAS_DIFERENCIAS_v0.1.0.md.sha256.
 
 La huella SHA-256 corresponde al contenido UTF-8 recuperado desde GitHub. La huella Git blob SHA-1 es un identificador de objeto distinto y no debe confundirse con SHA-256.
