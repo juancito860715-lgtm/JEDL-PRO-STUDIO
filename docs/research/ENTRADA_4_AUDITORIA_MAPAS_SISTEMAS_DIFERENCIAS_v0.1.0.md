@@ -327,12 +327,12 @@ Identificar los dos puntos de un ciclo de período dos puede convertir el ciclo 
 2. Jachymski, J., Jóźwik, I. y Terepeta, M. (2024). “The Banach Fixed Point Theorem: selected topics from its hundred-year history”. *Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales. Serie A. Matemáticas*, 118, artículo 140. Teorema de Banach.
 3. Bullo, F., Cortés, J. y Martínez, S. (2009). *Distributed Control of Robotic Networks: A Mathematical Approach to Motion Coordination Algorithms*. Princeton University Press. Principio de invariancia discreto de LaSalle.
 4. Kuznetsov, Y. A. (1998). *Elements of Applied Bifurcation Theory*, 2.ª ed. Springer, Applied Mathematical Sciences 112. DOI: 10.1007/b98848. Bifurcaciones discretas y formas normales.
-5. University of California, Davis. *One Dimensional Dynamical Systems*, capítulo 2, sección 2.13, teorema 2.16, pp. 28–29. Condiciones diferenciales para transcritical y pitchfork. **Autoría y fecha de las notas pendientes de completar.**
-6. Glendinning, P. A. y Simpson, D. J. W. (2023). “Normal Forms, Differentiable Conjugacies, and Elementary Bifurcations of Maps”. *SIAM Journal on Applied Mathematics*, 83(2), 816–836. DOI: 10.1137/22M1503701.
-7. Banks, J., Brooks, J., Cairns, G., Davis, G. y Stacey, P. (1992). “On Devaney’s Definition of Chaos”. *The American Mathematical Monthly*, 99(4), 332–334. DOI: 10.2307/2324899.
-8. Li, T.-Y. y Yorke, J. A. (1975). “Period Three Implies Chaos”. *The American Mathematical Monthly*, 82(10), 985–992. DOI: 10.1080/00029890.1975.11994008.
-9. Lorenz, J. (2026). *Nonlinear Dynamics and Chaos*, Universidad de Nuevo México, capítulo 15, sección 15.2.
-10. Knill, O. (2005; documento actualizado en 2019). *Dynamical Systems*, Universidad de Harvard, sección “The Logistic Map”.
+5. Hunter, J. K. (s. f.). *Introduction to Dynamical Systems*. Department of Mathematics, University of California, Davis. Capítulo 2, “One Dimensional Dynamical Systems”, §2.13 “Bifurcations of fixed points”, teorema 2.16, pp. 30–31. La copia consultada no muestra año de publicación; por rigor se registra como s. f. y no se infiere una fecha a partir de la antigüedad del archivo. Fuente: https://www.math.ucdavis.edu/~hunter/m207/m207.pdf.
+6. Glendinning, P. A. y Simpson, D. J. W. (2023). “Normal Forms, Differentiable Conjugacies, and Elementary Bifurcations of Maps”. *SIAM Journal on Applied Mathematics*, 83(2), 816–836. DOI: https://doi.org/10.1137/22M1503701.
+7. Banks, J., Brooks, J., Cairns, G., Davis, G. y Stacey, P. (1992). “On Devaney’s Definition of Chaos”. *The American Mathematical Monthly*, 99(4), 332–334. DOI: https://doi.org/10.2307/2324899.
+8. Li, T.-Y. y Yorke, J. A. (1975). “Period Three Implies Chaos”. *The American Mathematical Monthly*, 82(10), 985–992 (diciembre de 1975). DOI: https://doi.org/10.1080/00029890.1975.11994008.
+9. Lorenz, J. (2026). *Nonlinear Dynamics and Chaos*. Math 412, Spring 2026. Department of Mathematics and Statistics, University of New Mexico. Jens Lorenz, 20 de enero de 2026. Capítulo 15, §15.2 “The Logistic Map”, pp. 85–86. Fuente: https://www.math.unm.edu/~lorenz/412/h.pdf.
+10. Knill, O. (2005). *Dynamical Systems*. Math 118r, Harvard University, Spring 2005. Handout “2/7/2005: The Logistic Map”, fechado el 7 de febrero de 2005, en el archivo de materiales del curso. El documento general de apuntes incluye una nota de actualización de agosto de 2019 y declara el material en dominio público. Fuentes: https://legacy-www.math.harvard.edu/archive/118r_spring_05/handouts/text.pdf y https://people.math.harvard.edu/~knill/teaching/math118/118_dynamicalsystems.pdf.
 11. Bruin, H. (2024). *Notes on Topological Entropy*.
 12. Universidad de Utrecht. *Constructions of Topological Spaces: Quotients*, proposición 3.2.
 
@@ -373,8 +373,8 @@ Esta versión consolida cinco fases de teoría matemática discreta y registra l
 No se declara que este documento sea una revisión literal de un original no encontrado. La comparación exacta queda sustituida, por ahora, por una reconstrucción trazable desde el desarrollo conversacional y por la identificación de antecedentes relacionados.
 
 Pendientes:
-1. Completar los metadatos bibliográficos de las notas de UC Davis y comprobar la edición exacta de las notas de Lorenz y Knill.
-2. Añadir páginas o números de teorema a las referencias cuando la edición consultada lo permita.
+1. La fecha de publicación de las notas de Hunter no aparece en la copia consultada; se registra “s. f.” en lugar de inventarla. Los metadatos de Hunter, Glendinning–Simpson, Li–Yorke, Lorenz y Knill se han cotejado con las fuentes enlazadas.
+2. Verificar si se requiere añadir páginas o números de teorema adicionales para BIB-01 a BIB-04 y BIB-09.
 3. Incorporar demostraciones completas en el documento si se requiere una versión didáctica integral; este consolidado conserva los resultados, hipótesis y argumentos centrales ya desarrollados.
 4. Revisar editorialmente notación, numeración y enlaces bibliográficos.
 5. Si aparece posteriormente el original, cotejarlo sección por sección sin eliminar contenido que no requiera corrección.
