@@ -73,15 +73,29 @@ La formulación consolidada no exige que el espacio carezca de puntos aislados. 
 | BIB-02 | 2 | Jachymski, Jóźwik y Terepeta, teorema de Banach. |
 | BIB-03 | 2 | Bullo, Cortés y Martínez, LaSalle discreto; criterios Lyapunov. |
 | BIB-04 | 3 | Kuznetsov, bifurcaciones discretas y condiciones de no degeneración. |
-| BIB-05 | 3 | Notas UC Davis, sección 2.13; Glendinning y Simpson, formas normales de mapas. |
+| BIB-05 | 3 | John K. Hunter, *Introduction to Dynamical Systems*, cap. 2, §2.13, teorema 2.16, pp. 30–31 (año no indicado); Glendinning–Simpson (2023), SIAM J. Appl. Math. 83(2), 816–836, DOI 10.1137/22M1503701. |
 | BIB-06 | 4 | Banks et al. (1992), formulación original sin añadir la condición de ausencia de puntos aislados. |
-| BIB-07 | 4 | Li y Yorke (1975), período tres y conjunto scrambled. |
-| BIB-08 | 4 | Lorenz, Universidad de Nuevo México; Knill, Harvard; mapa logístico. |
+| BIB-07 | 4 | Li–Yorke (1975), *American Mathematical Monthly* 82(10), 985–992, DOI 10.1080/00029890.1975.11994008. |
+| BIB-08 | 4 | Jens Lorenz (2026), UNM Math 412, cap. 15, §15.2, pp. 85–86; Oliver Knill (2005), Harvard Math 118r, handout del 7-02-2005; apuntes generales actualizados en agosto de 2019. |
 | BIB-09 | 5 | Universidad de Utrecht, propiedad universal de la topología cociente. |
 
-La autoría y fecha de las notas de UC Davis permanecen pendientes de completar. Esa limitación se declara en la bibliografía del documento y no se oculta con metadatos inferidos.
+El cotejo ha identificado a John K. Hunter como autor de las notas de UC Davis. La copia no muestra año de publicación, por lo que la referencia se registra como “s. f.”, sin inferir una fecha. La sección 2.13 y el teorema 2.16 aparecen en las pp. 30–31 de la paginación impresa. Se verificaron además los datos editoriales de Glendinning–Simpson (2023), Li–Yorke (1975), Lorenz (20-01-2026; Math 412, UNM; cap. 15, §15.2, pp. 85–86) y Knill (Math 118r, Harvard, Spring 2005; handout de 07-02-2005; actualización del documento general en agosto de 2019).
 
-## 6. Verificación de archivo y huellas
+## 6. Cotejo bibliográfico de los registros pendientes
+
+### BIB-05
+
+Se confirmó la autoría de John K. Hunter en la portada de *Introduction to Dynamical Systems* y la afiliación a University of California, Davis. La copia consultada no declara año; se usa “s. f.”. El índice sitúa la sección 2.13 en la p. 30 y el teorema 2.16 continúa en la p. 31. El teorema contiene las condiciones de derivadas incorporadas en la Fase 3. Como referencia complementaria, Glendinning y Simpson publicaron el artículo en *SIAM Journal on Applied Mathematics*, 83(2), 816–836 (2023), DOI 10.1137/22M1503701.
+
+### BIB-07
+
+Se confirmó la referencia de Li y Yorke: *The American Mathematical Monthly*, vol. 82, núm. 10, diciembre de 1975, pp. 985–992, DOI 10.1080/00029890.1975.11994008. El alcance atribuido en la Entrada 4 se limita al mapa continuo de un intervalo y a la consecuencia del período mínimo tres; no se extiende a espacios arbitrarios.
+
+### BIB-08
+
+Se identificó la referencia de UNM como Jens Lorenz, *Nonlinear Dynamics and Chaos*, apuntes de Math 412, Spring 2026, fechados el 20 de enero de 2026; cap. 15, §15.2, pp. 85–86. Para Harvard, el autor es Oliver Knill; el curso es Math 118r, Spring 2005, y el handout del mapa logístico está fechado el 7 de febrero de 2005. El documento general de apuntes consigna actualización en agosto de 2019 y dominio público. Los dos materiales se citan como fuentes distintas, no como una sola edición.
+
+## 7. Verificación de archivo y huellas
 
 Archivo consolidado:
 docs/research/ENTRADA_4_AUDITORIA_MAPAS_SISTEMAS_DIFERENCIAS_v0.1.0.md
@@ -96,8 +110,8 @@ Se recuperó nuevamente desde GitHub para verificar que el archivo está present
 
 La huella SHA-256 corresponde al contenido UTF-8 recuperado desde GitHub. La huella Git blob SHA-1 es un identificador de objeto distinto y no debe confundirse con SHA-256.
 
-## 7. Dictamen
+## 8. Dictamen
 
 La búsqueda no localizó el original exacto. Los documentos cercanos se identificaron, clasificaron y conservaron sin cambios. La Entrada 4 se creó como reconstrucción autónoma, con estructura, cinco fases, bibliografía y registro de cambios explícitos. La reconstrucción permite continuar el trabajo, pero no sustituye una futura comparación literal si el original aparece en otra ubicación o bajo otro nombre.
 
-No se afirma que el documento haya sido fusionado en main. Se encuentra archivado en la rama de trabajo indicada, con commit verificable.
+No se afirma que el documento haya sido fusionado en main. Se encuentra archivado en la rama de trabajo indicada, con commit verificable. La búsqueda de original se repitió en los árboles completos de `main` y de la rama: `main` contiene 1.106 rutas y no presenta coincidencias por nombre; la rama contiene 1.110 rutas y solo aparecen los cuatro archivos añadidos para esta Entrada 4. La búsqueda de código del título y de expresiones equivalentes tampoco devolvió resultados. Por tanto, el cotejo literal sigue sin poder realizarse.
